@@ -18,6 +18,7 @@ package detector
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/arduino/arduino-cli/internal/arduino/builder/internal/runner"
@@ -164,5 +165,32 @@ func (c *detectorCache) Save(cacheFile *paths.Path) error {
 	if err != nil {
 		return err
 	}
-	return cacheFile.WriteFile(data)
+	return writeFileAtomic(cacheFile, data)
+}
+
+// writeFileAtomic writes data to the target file atomically: the content is
+// first written to a temporary file in the same directory, which is then
+// renamed over the target. This way an interrupted build can never leave a
+// truncated cache file behind.
+func writeFileAtomic(target *paths.Path, data []byte) error {
+	tmp, err := paths.MkTempFile(target.Parent(), target.Base()+".tmp-")
+	if err != nil {
+		return err
+	}
+	tmpPath := paths.New(tmp.Name())
+	// Remove the temp file on failure; on success it has been renamed away,
+	// so the Remove is a no-op.
+	defer tmpPath.Remove()
+	if err := tmp.Chmod(os.FileMode(0644)); err != nil {
+		tmp.Close()
+		return err
+	}
+	if _, err := tmp.Write(data); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	return tmpPath.Rename(target)
 }

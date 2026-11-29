@@ -270,6 +270,32 @@ func (l *SketchLibrariesDetector) FindIncludes(
 	return err
 }
 
+// loadCachedIncludeFolders loads the libraries resolution cache from the given path.
+// It returns the cached include folders and whether they should be used instead of
+// running a full discovery (only with --skip-libraries-discovery and a valid cache).
+// A missing or (in normal mode) corrupted cache is not an error: it returns nil folders
+// so the caller falls through to a full discovery, which rebuilds the cache.
+func (l *SketchLibrariesDetector) loadCachedIncludeFolders(cachePath *paths.Path) (paths.PathList, bool, error) {
+	if !cachePath.Exist() {
+		return nil, false, nil
+	}
+	var cachedIncludeFolders paths.PathList
+	d, err := cachePath.ReadFile()
+	if err == nil {
+		err = json.Unmarshal(d, &cachedIncludeFolders)
+	}
+	if err != nil {
+		// With --skip-libraries-discovery the cache cannot be rebuilt, so keep failing,
+		// but with an error that names the file and tells how to recover.
+		if l.useCachedLibrariesResolution {
+			return nil, false, errors.New(i18n.Tr("Failed to load cached libraries resolution from %[1]s: %[2]s. Delete the build path or re-run without --skip-libraries-discovery to rebuild the cache.", cachePath, err))
+		}
+		l.logger.Warn(i18n.Tr("Failed to load libraries resolution cache %[1]s: %[2]s. Rebuilding.", cachePath, err))
+		return nil, false, nil
+	}
+	return cachedIncludeFolders, l.useCachedLibrariesResolution, nil
+}
+
 func (l *SketchLibrariesDetector) findIncludes(
 	ctx context.Context,
 	buildPath *paths.Path,
@@ -283,22 +309,16 @@ func (l *SketchLibrariesDetector) findIncludes(
 	jobs int,
 ) error {
 	librariesResolutionCachePath := buildPath.Join("libraries.cache")
-	var cachedIncludeFolders paths.PathList
-	if librariesResolutionCachePath.Exist() {
-		d, err := librariesResolutionCachePath.ReadFile()
-		if err != nil {
-			return err
+	cachedIncludeFolders, useCache, err := l.loadCachedIncludeFolders(librariesResolutionCachePath)
+	if err != nil {
+		return err
+	}
+	if useCache {
+		l.includeFolders = cachedIncludeFolders
+		if l.logger.VerbosityLevel() == logger.VerbosityVerbose {
+			l.logger.Info("Using cached library discovery: " + librariesResolutionCachePath.String())
 		}
-		if err := json.Unmarshal(d, &cachedIncludeFolders); err != nil {
-			return err
-		}
-		if l.useCachedLibrariesResolution {
-			l.includeFolders = cachedIncludeFolders
-			if l.logger.VerbosityLevel() == logger.VerbosityVerbose {
-				l.logger.Info("Using cached library discovery: " + librariesResolutionCachePath.String())
-			}
-			return nil
-		}
+		return nil
 	}
 
 	cachePath := buildPath.Join("includes.cache")
@@ -408,7 +428,7 @@ func (l *SketchLibrariesDetector) findIncludes(
 
 	if d, err := json.Marshal(l.includeFolders); err != nil {
 		return err
-	} else if err := librariesResolutionCachePath.WriteFile(d); err != nil {
+	} else if err := writeFileAtomic(librariesResolutionCachePath, d); err != nil {
 		return err
 	}
 	l.detectedChangeInLibraries = !slices.Equal(
