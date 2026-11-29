@@ -401,7 +401,7 @@ func (b *Builder) build() error {
 	}
 	b.Progress.CompleteStep()
 
-	if err := b.RunRecipe("recipe.hooks.sketch.postbuild", ".pattern", true); err != nil {
+	if err := b.RunRecipe("recipe.hooks.sketch.postbuild", ".pattern", false); err != nil {
 		return err
 	}
 	b.Progress.CompleteStep()
@@ -422,7 +422,7 @@ func (b *Builder) build() error {
 	}
 	b.Progress.CompleteStep()
 
-	if err := b.RunRecipe("recipe.hooks.libraries.postbuild", ".pattern", true); err != nil {
+	if err := b.RunRecipe("recipe.hooks.libraries.postbuild", ".pattern", false); err != nil {
 		return err
 	}
 	b.Progress.CompleteStep()
@@ -438,7 +438,7 @@ func (b *Builder) build() error {
 	}
 	b.Progress.CompleteStep()
 
-	if err := b.RunRecipe("recipe.hooks.core.postbuild", ".pattern", true); err != nil {
+	if err := b.RunRecipe("recipe.hooks.core.postbuild", ".pattern", false); err != nil {
 		return err
 	}
 	b.Progress.CompleteStep()

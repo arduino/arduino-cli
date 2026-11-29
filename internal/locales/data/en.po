@@ -1288,10 +1288,12 @@ msgstr "Invalid vid value: '%s'"
 #: cli/compile/compile.go:111
 msgid ""
 "Just produce the compilation database, without actually compiling. All build"
-" commands are skipped except pre* hooks."
+" commands are skipped except pre* hooks and the sketch, libraries and core"
+" post* hooks."
 msgstr ""
 "Just produce the compilation database, without actually compiling. All build"
-" commands are skipped except pre* hooks."
+" commands are skipped except pre* hooks and the sketch, libraries and core"
+" post* hooks."
 
 #: cli/lib/list.go:42
 msgid "LIBNAME"
