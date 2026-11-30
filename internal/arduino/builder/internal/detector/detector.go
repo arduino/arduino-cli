@@ -68,6 +68,8 @@ type SketchLibrariesDetector struct {
 	preRunner                     *runner.Runner
 	detectedChangeInLibraries     bool
 	sketchIsUnchanged             bool
+	mergedSketch                  sourceFile
+	mergedSketchIncludes          paths.PathList // the include folders used in the gcc-run that generated the merged sketch, nil when no pass ran.
 }
 
 // NewSketchLibrariesDetector todo
@@ -231,6 +233,42 @@ func (l *SketchLibrariesDetector) IsSketchDepsUnchanged() bool {
 	return l.sketchIsUnchanged
 }
 
+// SketchPreprocessedFile returns the merged sketch as the GCC preprocessor left it in the last
+// pass of detection. It returns nil when no pass ran, or if the include folders have changed
+// since that pass.
+func (l *SketchLibrariesDetector) SketchPreprocessedFile() *paths.Path {
+	if l.mergedSketchIncludes == nil || !slices.Equal(l.mergedSketchIncludes.AsStrings(), l.includeFolders.AsStrings()) {
+		return nil
+	}
+	return l.sketchPreprocessedPath(l.mergedSketchIncludes)
+}
+
+// sketchPreprocessedPath is where a pass on the merged sketch writes its output: one file for
+// each set of include folders, since the passes of a detection may run at the same time.
+// The file is named only by the number of include folders, so two passes with different folders
+// but the same count share it. This is safe because the pre-runner is always cancelled (and
+// Runner.Cancel waits for its workers) before the main pass runs again with those folders.
+// The one exception is the cache-hit path where a library cannot be resolved: the pass runs
+// there while the pre-runner may still write the same file, but the detection then fails and
+// the file is never read. Keep this in mind before reading the file on that path.
+func (l *SketchLibrariesDetector) sketchPreprocessedPath(includes paths.PathList) *paths.Path {
+	return paths.New(fmt.Sprintf("%s.%d.ii", l.mergedSketch.SourcePath, len(includes)))
+}
+
+// RemoveSketchPreprocessedFiles removes the output the passes on the merged sketch left behind.
+func (l *SketchLibrariesDetector) RemoveSketchPreprocessedFiles() {
+	if l.mergedSketch.SourcePath == nil {
+		return
+	}
+	outputs, _ := l.mergedSketch.SourcePath.Parent().ReadDir(paths.AndFilter(
+		paths.FilterPrefixes(l.mergedSketch.SourcePath.Base()+"."),
+		paths.FilterSuffixes(".ii"),
+	))
+	for _, output := range outputs {
+		_ = output.Remove()
+	}
+}
+
 // addIncludeFolder add the given folder to the include path.
 func (l *SketchLibrariesDetector) addIncludeFolder(folder *paths.Path) {
 	logrus.Tracef("[LD] INCLUDE-PATH: %s", folder.String())
@@ -314,6 +352,7 @@ func (l *SketchLibrariesDetector) findIncludes(
 	if err != nil {
 		return err
 	}
+	l.mergedSketch = mergedSketch
 	l.sketchIsUnchanged, _ = mergedSketch.ObjFileIsUpToDate(logrus.WithField("runner", "sketchcheck"))
 
 	// Pre-run cache entries
@@ -428,7 +467,12 @@ func (l *SketchLibrariesDetector) gccPreprocessTask(sourceFile sourceFile, build
 	}
 
 	_ = sourceFile.PrepareBuildPath()
-	return preprocessor.GCC(sourceFile.SourcePath, paths.NullPath(), includeFolders, buildProperties, sourceFile.DepfilePath)
+	// The merged sketch keeps the output of its passes: the last one feeds the prototype generation
+	target := paths.NullPath()
+	if sourceFile.Equals(l.mergedSketch) {
+		target = l.sketchPreprocessedPath(includeFolders)
+	}
+	return preprocessor.GCC(sourceFile.SourcePath, target, includeFolders, buildProperties, sourceFile.DepfilePath)
 }
 
 func (l *SketchLibrariesDetector) findMissingIncludesInCompilationUnit(
@@ -504,6 +548,9 @@ func (l *SketchLibrariesDetector) findMissingIncludesInCompilationUnit(
 			if preprocErr == nil {
 				// Preprocessor successful, done
 				missingIncludeH = ""
+				if sourceFile.Equals(l.mergedSketch) {
+					l.mergedSketchIncludes = l.includeFolders.Clone()
+				}
 			} else if _, isExitErr := errors.AsType[*exec.ExitError](preprocErr); isExitErr && len(preprocResult.Stderr) > 0 {
 				missingIncludeH = IncludesFinderWithRegExp(string(preprocResult.Stderr))
 				if missingIncludeH == "" && l.logger.VerbosityLevel() == logger.VerbosityVerbose {
