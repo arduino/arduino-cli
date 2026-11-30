@@ -64,6 +64,9 @@ func PreprocessSketchWithCtags(
 		if err := gccPreprocessedFile.CopyTo(ctagsTarget); err != nil {
 			return nil, err
 		}
+		if verbose {
+			fmt.Fprintln(stdout, i18n.Tr("Using the preprocessed sketch from the library detection: %[1]s", gccPreprocessedFile))
+		}
 	} else {
 		result = GCC(unpreprocessedSourceFile, ctagsTarget, includes, buildProperties, nil).Run(ctx)
 	}
