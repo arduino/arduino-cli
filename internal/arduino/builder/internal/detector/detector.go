@@ -233,9 +233,9 @@ func (l *SketchLibrariesDetector) IsSketchDepsUnchanged() bool {
 	return l.sketchIsUnchanged
 }
 
-// SketchPreprocessedFile returns the merged sketch as the GCC preprocessor left it in the pass
-// that ended its detection. It returns nil when no pass ran, or when the detection went on to
-// other include folders than that pass had: the prototype generation then needs its own pass.
+// SketchPreprocessedFile returns the merged sketch as the GCC preprocessor left it in the last
+// pass of detection. It returns nil when no pass ran, or if the include folders have changed
+// since that pass.
 func (l *SketchLibrariesDetector) SketchPreprocessedFile() *paths.Path {
 	if l.mergedSketchIncludes == nil || !slices.Equal(l.mergedSketchIncludes.AsStrings(), l.includeFolders.AsStrings()) {
 		return nil
@@ -245,6 +245,12 @@ func (l *SketchLibrariesDetector) SketchPreprocessedFile() *paths.Path {
 
 // sketchPreprocessedPath is where a pass on the merged sketch writes its output: one file for
 // each set of include folders, since the passes of a detection may run at the same time.
+// The file is named only by the number of include folders, so two passes with different folders
+// but the same count share it. This is safe because the pre-runner is always cancelled (and
+// Runner.Cancel waits for its workers) before the main pass runs again with those folders.
+// The one exception is the cache-hit path where a library cannot be resolved: the pass runs
+// there while the pre-runner may still write the same file, but the detection then fails and
+// the file is never read. Keep this in mind before reading the file on that path.
 func (l *SketchLibrariesDetector) sketchPreprocessedPath(includes paths.PathList) *paths.Path {
 	return paths.New(fmt.Sprintf("%s.%d.ii", l.mergedSketch.SourcePath, len(includes)))
 }
