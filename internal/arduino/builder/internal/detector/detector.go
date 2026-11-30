@@ -69,9 +69,7 @@ type SketchLibrariesDetector struct {
 	detectedChangeInLibraries     bool
 	sketchIsUnchanged             bool
 	mergedSketch                  sourceFile
-	// sketchPassIncludes are the include folders of the pass that ended the detection on the
-	// merged sketch, nil when no pass ran.
-	sketchPassIncludes paths.PathList
+	mergedSketchIncludes          paths.PathList // the include folders used in the gcc-run that generated the merged sketch, nil when no pass ran.
 }
 
 // NewSketchLibrariesDetector todo
@@ -239,10 +237,10 @@ func (l *SketchLibrariesDetector) IsSketchDepsUnchanged() bool {
 // that ended its detection. It returns nil when no pass ran, or when the detection went on to
 // other include folders than that pass had: the prototype generation then needs its own pass.
 func (l *SketchLibrariesDetector) SketchPreprocessedFile() *paths.Path {
-	if l.sketchPassIncludes == nil || !slices.Equal(l.sketchPassIncludes.AsStrings(), l.includeFolders.AsStrings()) {
+	if l.mergedSketchIncludes == nil || !slices.Equal(l.mergedSketchIncludes.AsStrings(), l.includeFolders.AsStrings()) {
 		return nil
 	}
-	return l.sketchPreprocessedPath(l.sketchPassIncludes)
+	return l.sketchPreprocessedPath(l.mergedSketchIncludes)
 }
 
 // sketchPreprocessedPath is where a pass on the merged sketch writes its output: one file for
@@ -545,7 +543,7 @@ func (l *SketchLibrariesDetector) findMissingIncludesInCompilationUnit(
 				// Preprocessor successful, done
 				missingIncludeH = ""
 				if sourceFile.Equals(l.mergedSketch) {
-					l.sketchPassIncludes = l.includeFolders.Clone()
+					l.mergedSketchIncludes = l.includeFolders.Clone()
 				}
 			} else if _, isExitErr := errors.AsType[*exec.ExitError](preprocErr); isExitErr && len(preprocResult.Stderr) > 0 {
 				missingIncludeH = IncludesFinderWithRegExp(string(preprocResult.Stderr))
