@@ -194,9 +194,7 @@ jobs:
           path: ${{ env.DIST_DIR }}/${{ env.PACKAGE_FILENAME }}
 
   create-windows-installer:
-    runs-on:
-      group: WindowsSignPC-Enterprise
-      labels: windows-sign-qualcomm
+    runs-on: windows-sign-qualcomm
     needs: create-nightly-artifacts
 
     defaults:
