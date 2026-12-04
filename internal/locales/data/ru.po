@@ -292,7 +292,7 @@ msgstr ""
 "Сборки ядер и скетчей сохраняются по этому пути для кэширования и повторного"
 " использования."
 
-#: internal/arduino/resources/index.go:71
+#: internal/arduino/resources/index.go:83
 msgid "Can't create data directory %s"
 msgstr "Не удается создать каталог данных %s"
 
@@ -711,13 +711,13 @@ msgstr ""
 msgid "Downloading %s"
 msgstr "Скачивание %s"
 
-#: internal/arduino/resources/index.go:149
+#: internal/arduino/resources/index.go:176
 msgid "Downloading index signature: %s"
 msgstr "Скачивание индексной сигнатуры: %s"
 
 #: commands/instances.go:650 commands/instances.go:668
 #: commands/instances.go:682 commands/instances.go:699
-#: internal/arduino/resources/index.go:93
+#: internal/arduino/resources/index.go:112
 msgid "Downloading index: %s"
 msgstr "Скачивание индекса: %s"
 
@@ -830,11 +830,11 @@ msgstr "Ошибка скачивания %[1]s: %[2]v"
 msgid "Error downloading %s"
 msgstr "Ошибка скачивания %s"
 
-#: commands/instances.go:747 internal/arduino/resources/index.go:94
+#: commands/instances.go:747 internal/arduino/resources/index.go:113
 msgid "Error downloading index '%s'"
 msgstr "Ошибка скачивания индекса '%s'"
 
-#: internal/arduino/resources/index.go:150
+#: internal/arduino/resources/index.go:177
 msgid "Error downloading index signature '%s'"
 msgstr "Ошибка скачивания индексной сигнатуры '%s'"
 
@@ -887,8 +887,8 @@ msgstr "Ошибка во время удаления: %v"
 msgid "Error during upgrade: %v"
 msgstr "Ошибка во время обновления: %v"
 
-#: internal/arduino/resources/index.go:116
-#: internal/arduino/resources/index.go:135
+#: internal/arduino/resources/index.go:137
+#: internal/arduino/resources/index.go:158
 msgid "Error extracting %s"
 msgstr "Ошибка извлечения %s"
 
@@ -996,7 +996,7 @@ msgstr "Ошибка загрузки аппаратной платформы"
 msgid "Error loading index %s"
 msgstr "Ошибка при загрузке индекса %s"
 
-#: internal/arduino/resources/index.go:110
+#: internal/arduino/resources/index.go:131
 msgid "Error opening %s"
 msgstr "Ошибка при открытии %s"
 
@@ -1036,15 +1036,15 @@ msgstr "Ошибка при извлечении списка ядер: %v"
 msgid "Error rolling-back changes: %s"
 msgstr "Ошибка при откате изменений: %s"
 
-#: internal/arduino/resources/index.go:177
-#: internal/arduino/resources/index.go:189
-#: internal/arduino/resources/index.go:192
+#: internal/arduino/resources/index.go:203
+#: internal/arduino/resources/index.go:215
+#: internal/arduino/resources/index.go:218
 msgid "Error saving downloaded index"
 msgstr "Ошибка при сохранении загруженного индекса"
 
-#: internal/arduino/resources/index.go:184
-#: internal/arduino/resources/index.go:196
-#: internal/arduino/resources/index.go:199
+#: internal/arduino/resources/index.go:210
+#: internal/arduino/resources/index.go:222
+#: internal/arduino/resources/index.go:225
 msgid "Error saving downloaded index signature"
 msgstr "Ошибка сохранения загруженной индексной сигнатуры"
 
@@ -1092,8 +1092,8 @@ msgstr "Ошибка при обновлении библиотек"
 msgid "Error upgrading platform: %s"
 msgstr "Ошибка при обновлении платформы: %s"
 
-#: internal/arduino/resources/index.go:159
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:186
+#: internal/arduino/resources/index.go:192
 msgid "Error verifying signature"
 msgstr "Ошибка проверки сигнатуры"
 
@@ -1407,7 +1407,7 @@ msgstr "Неверный URL-адрес"
 msgid "Invalid additional URL: %v"
 msgstr "Неверный дополнительный URL-адрес: %v"
 
-#: internal/arduino/resources/index.go:122
+#: internal/arduino/resources/index.go:145
 msgid "Invalid archive: file %[1]s not found in archive %[2]s"
 msgstr "Неверный архив: файл %[1]s не найден в архиве %[2]s"
 
@@ -3346,7 +3346,7 @@ msgstr "получение информации об архиве: %s"
 #: internal/arduino/resources/checksums.go:66
 #: internal/arduino/resources/checksums.go:89
 #: internal/arduino/resources/download.go:36
-#: internal/arduino/resources/helpers.go:39
+#: internal/arduino/resources/helpers.go:45
 #: internal/arduino/resources/install.go:67
 msgid "getting archive path: %s"
 msgstr "получение пути к архиву: %s"
@@ -3426,6 +3426,11 @@ msgstr "неверная пустая версия библиотеки: %s"
 #: internal/arduino/cores/board.go:145
 msgid "invalid empty option found"
 msgstr "найден неверный пустой параметр"
+
+#: internal/arduino/resources/filename.go:36
+#: internal/arduino/resources/filename.go:49
+msgid "invalid file name: %q"
+msgstr ""
 
 #: internal/arduino/libraries/librariesmanager/install.go:279
 #: internal/arduino/libraries/librariesmanager/install.go:282
@@ -3639,7 +3644,7 @@ msgstr "отсутствует релиз платформы %[1]s:%[2]s на к
 msgid "missing platform release %[1]s:%[2]s referenced by board %[3]s"
 msgstr "отсутствует релиз платформы %[1]s:%[2]s на которую ссылается %[3]s"
 
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:192
 msgid "missing signature"
 msgstr "отсутствует сигнатура"
 

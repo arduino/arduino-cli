@@ -278,7 +278,7 @@ msgid ""
 "reused."
 msgstr ""
 
-#: internal/arduino/resources/index.go:71
+#: internal/arduino/resources/index.go:83
 msgid "Can't create data directory %s"
 msgstr "无法新建 %s 数据目录"
 
@@ -678,13 +678,13 @@ msgstr ""
 msgid "Downloading %s"
 msgstr "正在下载 %s"
 
-#: internal/arduino/resources/index.go:149
+#: internal/arduino/resources/index.go:176
 msgid "Downloading index signature: %s"
 msgstr "正在下载 %s 索引签名"
 
 #: commands/instances.go:650 commands/instances.go:668
 #: commands/instances.go:682 commands/instances.go:699
-#: internal/arduino/resources/index.go:93
+#: internal/arduino/resources/index.go:112
 msgid "Downloading index: %s"
 msgstr "正在下载 %s 索引"
 
@@ -795,11 +795,11 @@ msgstr "下载 %[1]s 时出错：%[2]v"
 msgid "Error downloading %s"
 msgstr "下载 %s 时出错"
 
-#: commands/instances.go:747 internal/arduino/resources/index.go:94
+#: commands/instances.go:747 internal/arduino/resources/index.go:113
 msgid "Error downloading index '%s'"
 msgstr "下载 ‘%s’ 索引时出错"
 
-#: internal/arduino/resources/index.go:150
+#: internal/arduino/resources/index.go:177
 msgid "Error downloading index signature '%s'"
 msgstr "下载 ‘%s’ 索引签名时出错"
 
@@ -852,8 +852,8 @@ msgstr "卸载时出错：%v"
 msgid "Error during upgrade: %v"
 msgstr "升级时出错：%v"
 
-#: internal/arduino/resources/index.go:116
-#: internal/arduino/resources/index.go:135
+#: internal/arduino/resources/index.go:137
+#: internal/arduino/resources/index.go:158
 msgid "Error extracting %s"
 msgstr "提取 %s 时出错"
 
@@ -959,7 +959,7 @@ msgstr "加载硬件平台时出错"
 msgid "Error loading index %s"
 msgstr "加载 %s 索引时出错"
 
-#: internal/arduino/resources/index.go:110
+#: internal/arduino/resources/index.go:131
 msgid "Error opening %s"
 msgstr "打开 %s 时出错"
 
@@ -999,15 +999,15 @@ msgstr "检索内核列表时出错：%v"
 msgid "Error rolling-back changes: %s"
 msgstr "回滚更改时出错：%s"
 
-#: internal/arduino/resources/index.go:177
-#: internal/arduino/resources/index.go:189
-#: internal/arduino/resources/index.go:192
+#: internal/arduino/resources/index.go:203
+#: internal/arduino/resources/index.go:215
+#: internal/arduino/resources/index.go:218
 msgid "Error saving downloaded index"
 msgstr "保存下载的索引时出错"
 
-#: internal/arduino/resources/index.go:184
-#: internal/arduino/resources/index.go:196
-#: internal/arduino/resources/index.go:199
+#: internal/arduino/resources/index.go:210
+#: internal/arduino/resources/index.go:222
+#: internal/arduino/resources/index.go:225
 msgid "Error saving downloaded index signature"
 msgstr "保存已下载的索引签名时出错"
 
@@ -1055,8 +1055,8 @@ msgstr "升级库时出错"
 msgid "Error upgrading platform: %s"
 msgstr "更新平台时出错：%s"
 
-#: internal/arduino/resources/index.go:159
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:186
+#: internal/arduino/resources/index.go:192
 msgid "Error verifying signature"
 msgstr "验证签名时出错"
 
@@ -1347,7 +1347,7 @@ msgstr "无效的地址"
 msgid "Invalid additional URL: %v"
 msgstr "无效的附加地址：%v"
 
-#: internal/arduino/resources/index.go:122
+#: internal/arduino/resources/index.go:145
 msgid "Invalid archive: file %[1]s not found in archive %[2]s"
 msgstr ""
 
@@ -3173,7 +3173,7 @@ msgstr "正在获取存档信息：%s"
 #: internal/arduino/resources/checksums.go:66
 #: internal/arduino/resources/checksums.go:89
 #: internal/arduino/resources/download.go:36
-#: internal/arduino/resources/helpers.go:39
+#: internal/arduino/resources/helpers.go:45
 #: internal/arduino/resources/install.go:67
 msgid "getting archive path: %s"
 msgstr "正在获取存档路径：%s"
@@ -3253,6 +3253,11 @@ msgstr "无效的空库版本：%s"
 #: internal/arduino/cores/board.go:145
 msgid "invalid empty option found"
 msgstr "发现无效的空选项"
+
+#: internal/arduino/resources/filename.go:36
+#: internal/arduino/resources/filename.go:49
+msgid "invalid file name: %q"
+msgstr ""
 
 #: internal/arduino/libraries/librariesmanager/install.go:279
 #: internal/arduino/libraries/librariesmanager/install.go:282
@@ -3461,7 +3466,7 @@ msgstr "缺少 %[1]s 平台：%[2]s 被开发板 %[3]s 引用"
 msgid "missing platform release %[1]s:%[2]s referenced by board %[3]s"
 msgstr "缺少平台 %[1]s 发行版本：%[2]s 被开发板 %[3]s 引用"
 
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:192
 msgid "missing signature"
 msgstr "缺少签名"
 
