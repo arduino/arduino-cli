@@ -1,12 +1,12 @@
 ---
 name: github.com/pjbgf/sha1cd/internal/cpu
-version: v0.7.0
+version: v0.8.0
 type: go
 summary: Package cpu detects the CPU features that sha1cd dispatches on.
 homepage: https://pkg.go.dev/github.com/pjbgf/sha1cd/internal/cpu
 license: apache-2.0
 licenses:
-- sources: sha1cd@v0.7.0/LICENSE
+- sources: sha1cd@v0.8.0/LICENSE
   text: |2
                                      Apache License
                                Version 2.0, January 2004
