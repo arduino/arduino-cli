@@ -30,7 +30,6 @@ import (
 	"github.com/arduino/arduino-cli/internal/i18n"
 	"github.com/arduino/go-paths-helper"
 	"github.com/marcinbor85/gohex"
-	"go.bug.st/f"
 )
 
 var (
@@ -199,7 +198,10 @@ func writeIfDifferent(source []byte, destPath *paths.Path) error {
 
 // buildSketch fixdoc
 func (b *Builder) buildSketch(includesFolders paths.PathList) error {
-	includes := f.Map(includesFolders.AsStrings(), cpp.WrapWithHyphenI)
+	includes, err := cpp.WrapAllWithHyphenI(includesFolders.AsStrings())
+	if err != nil {
+		return err
+	}
 
 	if err := b.sketchBuildPath.MkdirAll(); err != nil {
 		return err

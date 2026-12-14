@@ -39,7 +39,13 @@ func GCC(
 	gccBuildProperties.SetPath("source_file", sourceFilePath)
 	gccBuildProperties.SetPath("preprocessed_file_path", targetFilePath)
 
-	includesStrings := f.Map(includes.AsStrings(), cpp.WrapWithHyphenI)
+	if err := cpp.ValidateRecipePathProperties(gccBuildProperties); err != nil {
+		return runner.NewFailedTask(err)
+	}
+	includesStrings, err := cpp.WrapAllWithHyphenI(includes.AsStrings())
+	if err != nil {
+		return runner.NewFailedTask(err)
+	}
 	gccBuildProperties.Set("includes", strings.Join(includesStrings, " "))
 
 	const gccPreprocRecipeProperty = "recipe.preproc.macros"

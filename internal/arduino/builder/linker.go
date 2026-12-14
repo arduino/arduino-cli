@@ -18,10 +18,10 @@ package builder
 import (
 	"strings"
 
+	"github.com/arduino/arduino-cli/internal/arduino/builder/cpp"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/logger"
 	"github.com/arduino/arduino-cli/internal/i18n"
 	"github.com/arduino/go-paths-helper"
-	"go.bug.st/f"
 )
 
 // link fixdoc
@@ -43,8 +43,21 @@ func (b *Builder) link() error {
 		return err
 	}
 
-	wrapWithDoubleQuotes := func(value string) string { return "\"" + value + "\"" }
-	objectFileList := strings.Join(f.Map(objectFiles.AsStrings(), wrapWithDoubleQuotes), " ")
+	wrapWithDoubleQuotes := func(values []string) (string, error) {
+		quoted := make([]string, 0, len(values))
+		for _, value := range values {
+			q, err := cpp.QuoteRecipePath(value)
+			if err != nil {
+				return "", err
+			}
+			quoted = append(quoted, q)
+		}
+		return strings.Join(quoted, " "), nil
+	}
+	objectFileList, err := wrapWithDoubleQuotes(objectFiles.AsStrings())
+	if err != nil {
+		return err
+	}
 
 	// If command line length is too big (> 30000 chars), try to collect the object files into archives
 	// and use that archives to complete the build.
@@ -79,7 +92,10 @@ func (b *Builder) link() error {
 		// Put everything together
 		allArchives := existingArchives.Clone()
 		allArchives.AddAll(newArchives)
-		objectFileList = strings.Join(f.Map(allArchives.AsStrings(), wrapWithDoubleQuotes), " ")
+		objectFileList, err = wrapWithDoubleQuotes(allArchives.AsStrings())
+		if err != nil {
+			return err
+		}
 		objectFileList = "-Wl,--whole-archive " + objectFileList + " -Wl,--no-whole-archive"
 	}
 

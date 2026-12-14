@@ -17,6 +17,7 @@ package sketch_test
 
 import (
 	"encoding/json"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -168,4 +169,65 @@ profiles:
 			{"name": "MyLib", "install_dir": ` + string(libInsideJson) + `},
 			{"name": "MyLibOutside", "install_dir": ` + string(libOutsideJson) + `}
 		]`)
+}
+
+func TestProfileLibraryDirWithQuotes(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Windows does not allow double quotes in file names")
+	}
+
+	env, cli := integrationtest.CreateArduinoCLIWithEnvironment(t)
+	t.Cleanup(env.CleanUp)
+
+	_, _, err := cli.Run("core", "install", "arduino:avr@1.8.6")
+	require.NoError(t, err)
+
+	tmpDir, err := paths.MkTempDir("", "")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = tmpDir.RemoveAll() })
+
+	// A sketch shipping a library whose folder name contains double quotes.
+	sketch := tmpDir.Join("QuotedSketch")
+	require.NoError(t, sketch.MkdirAll())
+	require.NoError(t, sketch.Join("QuotedSketch.ino").WriteFile([]byte("#include <Quoted.h>\nvoid setup() {}\nvoid loop() {}\n")))
+	quotedName := `Quoted" -DEXTRA_FLAG -I"`
+	quotedLib := sketch.Join(quotedName)
+	require.NoError(t, quotedLib.MkdirAll())
+	require.NoError(t, quotedLib.Join("Quoted.h").WriteFile([]byte("#pragma once\n")))
+	require.NoError(t, quotedLib.Join("library.properties").WriteFile([]byte("name=Quoted\nversion=1.0.0\n")))
+
+	t.Run("ProfileDirIsRejected", func(t *testing.T) {
+		require.NoError(t, sketch.Join("sketch.yaml").WriteFile([]byte(`profiles:
+  p:
+    fqbn: arduino:avr:uno
+    platforms:
+      - platform: arduino:avr (1.8.6)
+    libraries:
+      - dir: './`+quotedName+`'
+default_profile: p
+`)))
+		t.Cleanup(func() { _ = sketch.Join("sketch.yaml").Remove() })
+
+		stdout, stderr, err := cli.Run("compile", "-v", sketch.String())
+		require.Error(t, err)
+		require.Contains(t, string(stderr), "invalid library reference")
+		require.NotContains(t, string(stdout), "-DEXTRA_FLAG")
+		require.NotContains(t, string(stdout), "avr-g++")
+	})
+
+	t.Run("UnsafeLibraryPathIsRejectedAtBuild", func(t *testing.T) {
+		// Same library loaded from a libraries folder (no profile involved): the
+		// build must fail with a clear error before running the compiler.
+		libs := tmpDir.Join("libs")
+		require.NoError(t, libs.MkdirAll())
+		require.NoError(t, quotedLib.CopyDirTo(libs.Join(quotedName)))
+		stdout, stderr, err := cli.Run("compile", "-v", "-b", "arduino:avr:uno", "--libraries", libs.String(), sketch.String())
+		require.Error(t, err)
+		require.Contains(t, string(stderr), "path contains characters not allowed in build commands")
+		for _, line := range strings.Split(string(stdout), "\n") {
+			if strings.Contains(line, "avr-g++") {
+				require.NotContains(t, line, "-DEXTRA_FLAG")
+			}
+		}
+	})
 }

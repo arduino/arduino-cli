@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	"github.com/arduino/arduino-cli/internal/arduino/builder/cpp"
+	"github.com/arduino/go-properties-orderedmap"
 	"github.com/stretchr/testify/require"
 )
 
@@ -70,5 +71,40 @@ func TestQuoteString(t *testing.T) {
 	}
 	for input, expected := range cases {
 		require.Equal(t, expected, cpp.QuoteString(input))
+	}
+}
+
+func TestValidateRecipePath(t *testing.T) {
+	for _, p := range []string{
+		"/path/to/lib",
+		"/path with spaces/lib",
+		"C:\\path\\to\\lib",
+		"/home/ççç/lib",
+		"/path/$(echo)/`x`;|&",
+	} {
+		require.NoError(t, cpp.ValidateRecipePath(p), p)
+		res, err := cpp.WrapWithHyphenI(p)
+		require.NoError(t, err)
+		require.Equal(t, `"-I`+p+`"`, res)
+	}
+	for _, p := range []string{
+		`/tmp/sketch/Quoted" -DEXTRA_FLAG -I"`,
+		`/tmp/sketch/Quoted' -DEXTRA_FLAG -I'`,
+		"/tmp/sketch/Quoted\x00",
+		"/tmp/sketch/Quoted\n-DEXTRA_FLAG",
+		"/tmp/sketch/Quoted\r-DEXTRA_FLAG",
+	} {
+		require.Error(t, cpp.ValidateRecipePath(p), "%q", p)
+		_, err := cpp.WrapWithHyphenI(p)
+		require.Error(t, err, "%q", p)
+		_, err = cpp.QuoteRecipePath(p)
+		require.Error(t, err, "%q", p)
+		_, err = cpp.WrapAllWithHyphenI([]string{"/ok", p})
+		require.Error(t, err, "%q", p)
+
+		props := properties.NewMap()
+		props.Set("build.path", "/ok")
+		props.Set("source_file", p)
+		require.Error(t, cpp.ValidateRecipePathProperties(props), "%q", p)
 	}
 }
