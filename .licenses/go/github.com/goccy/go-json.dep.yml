@@ -1,8 +1,8 @@
 ---
 name: github.com/goccy/go-json
-version: v0.11.2
+version: v0.12.0
 type: go
-summary: 
+summary:
 homepage: https://pkg.go.dev/github.com/goccy/go-json
 license: mit
 licenses:
