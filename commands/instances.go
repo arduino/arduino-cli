@@ -400,6 +400,9 @@ func (s *arduinoCoreServerImpl) Init(req *rpc.InitRequest, stream rpc.ArduinoCor
 						Message: i18n.Tr("Invalid library directory in sketch project: %s", libraryRef.InstallDir),
 					}
 				}
+				if inside, err := libDir.Canonical().IsInsideDir(profileSketchFullPath.Canonical()); err != nil || !inside {
+					logrus.Warn(i18n.Tr("Library directory %s in sketch project is outside the sketch folder", libDir))
+				}
 				lmb.AddLibrariesDir(librariesmanager.LibrariesDir{
 					Path:            libDir,
 					Location:        libraries.Profile,

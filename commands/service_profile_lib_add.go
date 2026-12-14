@@ -25,6 +25,7 @@ import (
 	"github.com/arduino/arduino-cli/internal/arduino/libraries/librariesindex"
 	"github.com/arduino/arduino-cli/internal/arduino/sketch"
 	"github.com/arduino/arduino-cli/internal/arduino/utils"
+	"github.com/arduino/arduino-cli/internal/i18n"
 	rpc "github.com/arduino/arduino-cli/rpc/cc/arduino/cli/commands/v1"
 	paths "github.com/arduino/go-paths-helper"
 	"go.bug.st/f"
@@ -53,6 +54,9 @@ func (s *arduinoCoreServerImpl) ProfileLibAdd(ctx context.Context, req *rpc.Prof
 	var skippedLibs []*sketch.ProfileLibraryReference
 	if reqLocalLib := req.GetLibrary().GetLocalLibrary(); reqLocalLib != nil {
 		// Add a local library
+		if err := sketch.ValidateLibraryDir(reqLocalLib.GetPath()); err != nil {
+			return nil, &cmderrors.InvalidArgumentError{Message: i18n.Tr("invalid library path"), Cause: err}
+		}
 		path := paths.New(reqLocalLib.GetPath())
 		if path == nil {
 			return nil, &cmderrors.InvalidArgumentError{Message: "invalid library path"}

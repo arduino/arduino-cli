@@ -24,6 +24,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 
 	"github.com/arduino/arduino-cli/commands/cmderrors"
 	"github.com/arduino/arduino-cli/internal/arduino/utils"
@@ -400,6 +401,16 @@ type ProfileLibraryReference struct {
 	InstallDir   *paths.Path
 }
 
+// ValidateLibraryDir checks if the given path is acceptable as a library
+// directory in a sketch profile. Paths containing quotes or control characters
+// are rejected because they may break quoting in the build commands.
+func ValidateLibraryDir(dir string) error {
+	if dir == "" || strings.ContainsAny(dir, "\"'") || strings.IndexFunc(dir, unicode.IsControl) >= 0 {
+		return fmt.Errorf("%s: %q", i18n.Tr("invalid library reference"), dir)
+	}
+	return nil
+}
+
 // UnmarshalYAML decodes a ProfileLibraryReference from YAML source.
 func (l *ProfileLibraryReference) UnmarshalYAML(unmarshal func(any) error) error {
 	var dataMap map[string]any
@@ -408,6 +419,8 @@ func (l *ProfileLibraryReference) UnmarshalYAML(unmarshal func(any) error) error
 		if installDir, ok := dataMap["dir"]; ok {
 			if installDir, ok := installDir.(string); !ok {
 				return fmt.Errorf("%s: %s", i18n.Tr("invalid library reference"), dataMap)
+			} else if err := ValidateLibraryDir(installDir); err != nil {
+				return err
 			} else {
 				l.InstallDir = paths.New(installDir)
 				l.Library = l.InstallDir.Base()
