@@ -93,6 +93,12 @@ nav:
       - lib upgrade: commands/arduino-cli_lib_upgrade.md
       - monitor: commands/arduino-cli_monitor.md
       - outdated: commands/arduino-cli_outdated.md
+      - profile: commands/arduino-cli_profile.md
+      - profile create: commands/arduino-cli_profile_create.md
+      - profile lib: commands/arduino-cli_profile_lib.md
+      - profile lib add: commands/arduino-cli_profile_lib_add.md
+      - profile lib remove: commands/arduino-cli_profile_lib_remove.md
+      - profile set-default: commands/arduino-cli_profile_set-default.md
       - sketch: commands/arduino-cli_sketch.md
       - sketch archive: commands/arduino-cli_sketch_archive.md
       - sketch new: commands/arduino-cli_sketch_new.md
