@@ -396,8 +396,8 @@ Libraries placed in the `libraries` subfolder of the sketchbook folder (AKA "use
 all boards, which may include multiple different processor architectures. To provide architecture-specific code or
 optimizations, library authors can use the `ARDUINO_ARCH_XXX` preprocessor macro (`#define`), where XXX is the name of
 the architecture (as determined by the name of the
-[architecture folder](platform-specification.md#hardware-folders-structure) of the board's platform). For example,
-`ARDUINO_ARCH_AVR` will be defined when compiling for AVR-based boards.
+[architecture folder](platform-specification.md#platform-installation-directories) of the board's platform). For
+example, `ARDUINO_ARCH_AVR` will be defined when compiling for AVR-based boards.
 
 An example:
 

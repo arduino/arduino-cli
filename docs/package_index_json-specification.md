@@ -62,8 +62,8 @@ The root of the JSON index is an array of `packages`:
 The metadata fields are:
 
 - `name`: the folder used for the installed cores. The
-  [vendor folder](platform-specification.md#hardware-folders-structure) name of the installed package is determined by
-  this field
+  [vendor folder](platform-specification.md#platform-installation-directories) name of the installed package is
+  determined by this field
   - The value must not contain any characters other than the letters `A`-`Z` and `a`-`z`, numbers (`0`-`9`), underscores
     (`_`), dashes (`-`), and dots (`.`).
 - `maintainer`: the extended name of the vendor that is displayed on the Arduino IDE Boards Manager GUI
@@ -267,7 +267,7 @@ Each PLATFORM describes a core for a specific architecture. The fields needed ar
 
 - `name`: the extended name of the platform that is displayed on the Boards Manager GUI
 - `architecture`: is the architecture of the platform (avr, sam, etc...). It must match the architecture of the core as
-  explained in the [Arduino platform specification](platform-specification.md#hardware-folders-structure)
+  explained in the [Arduino platform specification](platform-specification.md#platform-installation-directories)
   - The value must not contain any characters other than the letters `A`-`Z` and `a`-`z`, numbers (`0`-`9`), underscores
     (`_`), dashes (`-`), and dots (`.`).
 - `version`: the version of the platform.

@@ -5,6 +5,8 @@ Platforms add support for new boards to the Arduino development software. They a
 [Boards Manager](package_index_json-specification.md) or manual installation to the _hardware_ folder of Arduino's
 sketchbook folder (AKA "user directory").<br> A platform may consist of as little as a single configuration file.
 
+<a name="hardware-folders-structure"></a>
+
 ## Platform installation directories
 
 If the platforms are installed using the Board Manager the installation directory location will be as follow:
