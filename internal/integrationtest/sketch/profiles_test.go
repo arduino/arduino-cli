@@ -182,9 +182,7 @@ func TestProfileLibraryDirWithQuotes(t *testing.T) {
 	_, _, err := cli.Run("core", "install", "arduino:avr@1.8.6")
 	require.NoError(t, err)
 
-	tmpDir, err := paths.MkTempDir("", "")
-	require.NoError(t, err)
-	t.Cleanup(func() { _ = tmpDir.RemoveAll() })
+	tmpDir := paths.New(t.TempDir())
 
 	// A sketch shipping a library whose folder name contains double quotes.
 	sketch := tmpDir.Join("QuotedSketch")
