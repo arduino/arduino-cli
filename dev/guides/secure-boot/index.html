@@ -2287,6 +2287,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure boot
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2303,6 +2321,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#create-secure-image-bin-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create secure image (bin file)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2363,6 +2411,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#create-secure-image-bin-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create secure image (bin file)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -2393,35 +2460,33 @@ binary by using <code>recipe.hooks.objcopy.postobjcopy.NUMBER.pattern</code> key
 <a href="../../platform-specification/#platformtxt"><code>platform.txt</code></a>. The security keys used are defined in the
 <a href="../../platform-specification/#boardstxt"><code>boards.txt</code></a> file, this way there could be different keys for different
 boards.</p>
-<div class="highlight"><pre><span></span><code>[...]
-## Create secure image (bin file)
-recipe.hooks.objcopy.postobjcopy.1.pattern={build.postbuild.cmd}
-
-#
-# IMGTOOL
-#
-tools.imgtool.cmd=imgtool
-tools.imgtool.flags=sign --key &quot;{build.keys.keychain}/{build.keys.sign_key}&quot; --encrypt &quot;{build.keys.keychain}/{build.keys.encrypt_key}&quot; &quot;{build.path}/{build.project_name}.bin&quot; &quot;{build.path}/{build.project_name}.bin&quot; --align {build.alignment} --max-align {build.alignment} --version {build.version} --header-size {build.header_size} --pad-header --slot-size {build.slot_size}
-[...]
-</code></pre></div>
+<p>```
+[...]</p>
+<h2 id="create-secure-image-bin-file">Create secure image (bin file)<a class="headerlink" href="#create-secure-image-bin-file" title="Permanent link">&para;</a></h2>
+<p>recipe.hooks.objcopy.postobjcopy.1.pattern={build.postbuild.cmd}</p>
+<h1 id="_1"><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="imgtool">IMGTOOL<a class="headerlink" href="#imgtool" title="Permanent link">&para;</a></h1>
+<h1 id="_2"><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h1>
+<p>tools.imgtool.cmd=imgtool
+tools.imgtool.flags=sign --key "{build.keys.keychain}/{build.keys.sign_key}" --encrypt "{build.keys.keychain}/{build.keys.encrypt_key}" "{build.path}/{build.project_name}.bin" "{build.path}/{build.project_name}.bin" --align {build.alignment} --max-align {build.alignment} --version {build.version} --header-size {build.header_size} --pad-header --slot-size {build.slot_size}
+[...]</p>
+<p>```</p>
 <p>By having only <code>tools.TOOL_NAME.cmd</code> and <code>tools.TOOL_NAME.flags</code>, we can customize the behavior with a
 <a href="../../platform-specification/#custom-board-options">custom board option</a>. Then in the
 <a href="../../platform-specification/#boardstxt"><code>boards.txt</code></a> we can define the new option to use a different
 <code>build.postbuild.cmd</code>:</p>
-<div class="highlight"><pre><span></span><code>[...]
-menu.security=Security setting
-
-envie_m7.menu.security.none=None
-envie_m7.menu.security.sien=Signature + Encryption
-
-envie_m7.menu.security.sien.build.postbuild.cmd=&quot;{tools.imgtool.path}/{tools.imgtool.cmd}&quot; {tools.imgtool.flags}
-envie_m7.menu.security.none.build.postbuild.cmd=&quot;{tools.imgtool.path}/{tools.imgtool.cmd}&quot; exit
-
-envie_m7.menu.security.sien.build.keys.keychain={runtime.platform.path}/libraries/MCUboot/default_keys
+<p>```
+[...]
+menu.security=Security setting</p>
+<p>envie_m7.menu.security.none=None
+envie_m7.menu.security.sien=Signature + Encryption</p>
+<p>envie_m7.menu.security.sien.build.postbuild.cmd="{tools.imgtool.path}/{tools.imgtool.cmd}" {tools.imgtool.flags}
+envie_m7.menu.security.none.build.postbuild.cmd="{tools.imgtool.path}/{tools.imgtool.cmd}" exit</p>
+<p>envie_m7.menu.security.sien.build.keys.keychain={runtime.platform.path}/libraries/MCUboot/default_keys
 envie_m7.menu.security.sien.build.keys.sign_key=default-signing-priv-key.pem
 envie_m7.menu.security.sien.build.keys.encrypt_key=default-encrypt-pub-key.pem
 [...]
-</code></pre></div>
+```</p>
 <p>The security keys can be added with:</p>
 <ul>
 <li><code>build.keys.keychain</code> indicates the path of the dir where to search for the custom keys to sign and encrypt a binary.</li>
@@ -2433,8 +2498,7 @@ envie_m7.menu.security.sien.build.keys.encrypt_key=default-encrypt-pub-key.pem
 <code>--keys-keychain</code>, <code>--sign-key</code> and <code>--encrypt-key</code> Arduino CLI <a href="../../commands/arduino-cli_compile/">compile flags</a>.</p>
 <p>For example, by using the following command, the sketch is compiled and the resulting binary is signed and encrypted
 with the specified keys located in <code>/home/user/Arduino/keys</code> directory:</p>
-<div class="highlight"><pre><span></span><code>arduino-cli compile -b arduino:mbed_portenta:envie_m7:security=sien --keys-keychain /home/user/Arduino/keys --sign-key ecdsa-p256-signing-priv-key.pem --encrypt-key ecdsa-p256-encrypt-pub-key.pem /home/user/Arduino/MySketch
-</code></pre></div>
+<p><code>arduino-cli compile -b arduino:mbed_portenta:envie_m7:security=sien --keys-keychain /home/user/Arduino/keys --sign-key ecdsa-p256-signing-priv-key.pem --encrypt-key ecdsa-p256-encrypt-pub-key.pem /home/user/Arduino/MySketch</code></p>
 
 
 

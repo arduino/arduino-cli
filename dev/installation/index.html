@@ -2625,9 +2625,9 @@
 <p>Several options are available for installation of Arduino CLI. Instructions for each are provided below:</p>
 <h2 id="install-via-homebrew-macoslinux">Install via Homebrew (macOS/Linux)<a class="headerlink" href="#install-via-homebrew-macoslinux" title="Permanent link">&para;</a></h2>
 <p>The Arduino CLI is available as a Homebrew formula since version <code>0.5.0</code>:</p>
-<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>update
-brew<span class="w"> </span>install<span class="w"> </span>arduino-cli
-</code></pre></div>
+<p><code>sh
+brew update
+brew install arduino-cli</code></p>
 <h3 id="command-line-completion">Command line completion<a class="headerlink" href="#command-line-completion" title="Permanent link">&para;</a></h3>
 <p><a href="../command-line-completion/#brew">Command line completion</a> files are already bundled in the homebrew installation.</p>
 <h2 id="use-the-install-script">Use the install script<a class="headerlink" href="#use-the-install-script" title="Permanent link">&para;</a></h2>
@@ -2635,18 +2635,15 @@ brew<span class="w"> </span>install<span class="w"> </span>arduino-cli
 though it is available as part of <a href="https://gitforwindows.org/">Git for Windows</a> (Git Bash). If you don't have <code>sh</code>
 available, use the <a href="#download">"Download" installation option</a>.</p>
 <p>This script will install the latest version of Arduino CLI to <code>$PWD/bin</code>:</p>
-<div class="highlight"><pre><span></span><code>curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
-</code></pre></div>
+<p><code>curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh</code></p>
 <p>If you want to target a different directory, for example <code>~/local/bin</code>, set the <code>BINDIR</code> environment variable like this:</p>
-<div class="highlight"><pre><span></span><code>curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/local/bin sh
-</code></pre></div>
+<p><code>curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/local/bin sh</code></p>
 <p>If you would like to use the <code>arduino-cli</code> command from any location, install Arduino CLI to a directory already in your
 <a href="https://en.wikipedia.org/wiki/PATH%5F%28variable%29"><code>PATH</code></a> or add the Arduino CLI installation path to your <code>PATH</code>
 environment variable.</p>
 <p>If you want to download a specific Arduino CLI version, for example <code>0.9.0</code> or <code>nightly-latest</code>, pass the version number
 as a parameter like this:</p>
-<div class="highlight"><pre><span></span><code>curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh -s 0.9.0
-</code></pre></div>
+<p><code>curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh -s 0.9.0</code></p>
 <p>Arduino CLI checks for new releases every 24 hours. If you don't like this behaviour you can disable it by setting the
 <a href="../configuration/#configuration-keys"><code>updater.enable_notification</code> config</a> or the
 <a href="../configuration/#environment-variables">env var <code>ARDUINO_UPDATER_ENABLE_NOTIFICATION</code></a> to <code>false</code>.</p>

@@ -2279,6 +2279,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#include" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        include
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="include">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#see-also" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2286,6 +2298,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2776,6 +2793,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#include" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        include
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="include">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#see-also" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2783,6 +2812,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2805,8 +2839,6 @@
   
   
 
-
-  <h1>Sketch specification</h1>
 
 <p>This is the specification for Arduino sketches.</p>
 <p>The programs that run on Arduino boards are called "sketches". This term was inherited from
@@ -2890,7 +2922,7 @@ sketch file. This is hidden when viewing the sketch in Arduino Web Editor.</p>
 <p>Image and text files in common formats which are present in the sketch root folder are displayed in tabs in the Arduino
 Web Editor.</p>
 <h3 id="sketch-file-structure-example">Sketch file structure example<a class="headerlink" href="#sketch-file-structure-example" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>Foo
+<p><code>Foo
 |_ arduino_secrets.h
 |_ Abc.ino
 |_ Def.cpp
@@ -2908,8 +2940,7 @@ Web Editor.</p>
       |_ library.properties
       |_ src
          |_ SomeLib.h
-         |_ SomeLib.cpp
-</code></pre></div>
+         |_ SomeLib.cpp</code></p>
 <h2 id="sketchbook">Sketchbook<a class="headerlink" href="#sketchbook" title="Permanent link">&para;</a></h2>
 <p>The Arduino IDE provides a "sketchbook" folder (analogous to Arduino CLI's "user directory"). In addition to being the
 place where user libraries and manually installed platforms are installed, the sketchbook is a convenient place to store
@@ -2918,14 +2949,14 @@ no requirement to store sketches in the sketchbook folder.</p>
 <h2 id="libraryboards-manager-links">Library/Boards Manager links<a class="headerlink" href="#libraryboards-manager-links" title="Permanent link">&para;</a></h2>
 <p><strong>(available in Arduino IDE &gt;=1.6.9 &lt;2.x || &gt;=2.0.1)</strong></p>
 <p>A URI in a comment in the form:</p>
-<div class="highlight"><pre><span></span><code>http://librarymanager[/TYPE_FILTER[/TOPIC_FILTER]][#SEARCH_KEYWORDS]
-</code></pre></div>
+<p><code>text
+http://librarymanager[/TYPE_FILTER[/TOPIC_FILTER]][#SEARCH_KEYWORDS]</code></p>
 <p>will open a search in
 <a href="https://docs.arduino.cc/software/ide-v1/tutorials/installing-libraries#using-the-library-manager">Library Manager</a> when
 clicked in the Arduino IDE.</p>
 <p>A URI in a comment in the form:</p>
-<div class="highlight"><pre><span></span><code>http://boardsmanager[/TYPE_FILTER][#SEARCH_KEYWORDS]
-</code></pre></div>
+<p><code>text
+http://boardsmanager[/TYPE_FILTER][#SEARCH_KEYWORDS]</code></p>
 <p>will open a search in <a href="https://docs.arduino.cc/learn/starting-guide/cores">Boards Manager</a> when clicked in the Arduino
 IDE.</p>
 <p>These links can be used to offer the user an easy way to install dependencies of the sketch.</p>
@@ -2944,13 +2975,13 @@ function in all other respects.</p>
 <p>This feature is only available when using the Arduino IDE, so be sure to provide supplementary documentation to help the
 users of other development software install the sketch dependencies.</p>
 <h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="c1">// install the Arduino SAMD Boards platform to add support for your MKR WiFi 1010 board</span>
-<span class="c1">// if using the Arduino IDE, click here: http://boardsmanager/Arduino#SAMD</span>
-
-<span class="c1">// install the WiFiNINA library via Library Manager</span>
-<span class="c1">// if using the Arduino IDE, click here: http://librarymanager/Arduino/Communication#WiFiNINA</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFiNINA.h&gt;</span>
-</code></pre></div>
+<p>```c++
+// install the Arduino SAMD Boards platform to add support for your MKR WiFi 1010 board
+// if using the Arduino IDE, click here: <a href="http://boardsmanager/Arduino#SAMD">http://boardsmanager/Arduino#SAMD</a></p>
+<p>// install the WiFiNINA library via Library Manager
+// if using the Arduino IDE, click here: <a href="http://librarymanager/Arduino/Communication#WiFiNINA">http://librarymanager/Arduino/Communication#WiFiNINA</a></p>
+<h1 id="include">include <WiFiNINA.h><a class="headerlink" href="#include" title="Permanent link">&para;</a></h1>
+<p>```</p>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../sketch-build-process/">Sketch build process documentation</a></li>

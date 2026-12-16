@@ -2570,16 +2570,14 @@
 <p>Open a communication port with a board.</p>
 <h3 id="synopsis">Synopsis<a class="headerlink" href="#synopsis" title="Permanent link">&para;</a></h3>
 <p>Open a communication port with a board.</p>
-<div class="highlight"><pre><span></span><code>arduino-cli monitor [flags]
-</code></pre></div>
+<p><code>arduino-cli monitor [flags]</code></p>
 <h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>  arduino-cli monitor -p /dev/ttyACM0
+<p><code>arduino-cli monitor -p /dev/ttyACM0
   arduino-cli monitor -p /dev/ttyACM0 -b arduino:avr:uno
   arduino-cli monitor -p /dev/ttyACM0 --config 115200
-  arduino-cli monitor -p /dev/ttyACM0 --describe
-</code></pre></div>
+  arduino-cli monitor -p /dev/ttyACM0 --describe</code></p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>      --board-options strings        List of board options separated by commas. Or can be used multiple times for multiple options.
+<p><code>--board-options strings        List of board options separated by commas. Or can be used multiple times for multiple options.
   -c, --config strings               Configure communication port settings. The format is &lt;ID&gt;=&lt;value&gt;[,&lt;ID&gt;=&lt;value&gt;]...
       --describe                     Show all the settings of the communication port.
       --discovery-timeout duration   Max time to wait for port discovery, e.g.: 30s, 1m (default 1s)
@@ -2590,19 +2588,17 @@
   -l, --protocol string              Upload port protocol, e.g: serial
   -q, --quiet                        Run in silent mode, show only monitor input and output.
       --raw                          Set terminal in raw mode (unbuffered).
-      --timestamp                    Timestamp each incoming line.
-</code></pre></div>
+      --timestamp                    Timestamp each incoming line.</code></p>
 <h3 id="options-inherited-from-parent-commands">Options inherited from parent commands<a class="headerlink" href="#options-inherited-from-parent-commands" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>      --additional-urls strings   Comma-separated list of additional URLs for the Boards Manager.
+<p><code>--additional-urls strings   Comma-separated list of additional URLs for the Boards Manager.
       --config-dir string         Sets the default data directory (Arduino CLI will look for configuration file in this directory).
       --config-file string        The custom config file (if not specified the default will be used).
       --json                      Print the output in JSON format.
       --log                       Print the logs on the standard output.
       --log-file string           Path to the file where logs will be written.
-      --log-format string         The output format for the logs, can be: text, json (default &quot;text&quot;)
-      --log-level string          Messages with this level and above will be logged. Valid levels are: trace, debug, info, warn, error, fatal, panic (default &quot;info&quot;)
-      --no-color                  Disable colored output.
-</code></pre></div>
+      --log-format string         The output format for the logs, can be: text, json (default "text")
+      --log-level string          Messages with this level and above will be logged. Valid levels are: trace, debug, info, warn, error, fatal, panic (default "info")
+      --no-color                  Disable colored output.</code></p>
 <h3 id="see-also">SEE ALSO<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="../arduino-cli/">arduino-cli</a>  - Arduino CLI.</li>

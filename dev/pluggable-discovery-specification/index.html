@@ -2317,7 +2317,73 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Board identification">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-programming-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Programming Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-native-usb-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Native USB Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        --------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-mkr1000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino MKR1000
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -----------------------
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="-----------------------">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2656,7 +2722,73 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Board identification">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-programming-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Programming Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-native-usb-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Native USB Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        --------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-mkr1000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino MKR1000
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -----------------------
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="-----------------------">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2706,8 +2838,6 @@
   
 
 
-  <h1>Pluggable discovery specification</h1>
-
 <p>Discovery tools are a special kind of tool used to find supported boards, a platform developer can create their own
 following the specification below. These tools must be in the form of executables that can be launched as a subprocess
 using a <code>platform.txt</code> command line recipe. They communicate to the parent process via stdin/stdout, accepting commands
@@ -2735,12 +2865,12 @@ pluggable discovery protocol that the client/IDE supports. The syntax of the com
 <li><code>HELLO 1 "arduino-cli 1.2.3"</code></li>
 </ul>
 <p>the response to the command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hello&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;protocolVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "hello",
+  "protocolVersion": 1,
+  "message": "OK"
+}</code></p>
 <p>The <code>protocolVersion</code> field represents the protocol version that will be used in the rest of the communication. There
 are three possible cases:</p>
 <ul>
@@ -2756,56 +2886,56 @@ are three possible cases:</p>
 <h4 id="start-command">START command<a class="headerlink" href="#start-command" title="Permanent link">&para;</a></h4>
 <p>The <code>START</code> command initializes and starts the discovery internal subroutines. This command must be called before
 <code>LIST</code>. The response to the start command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start",
+  "message": "OK"
+}</code></p>
 <p>If the discovery could not start, for any reason, it must report the error with:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Permission error&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start",
+  "error": true,
+  "message": "Permission error"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <h4 id="stop-command">STOP command<a class="headerlink" href="#stop-command" title="Permanent link">&para;</a></h4>
 <p>The <code>STOP</code> command stops the discovery internal subroutines and possibly frees the internally used resources. This
 command should be called if the client wants to pause the discovery for a while. The response to the command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stop&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "stop",
+  "message": "OK"
+}</code></p>
 <p>If an error occurs:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stop&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource busy&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "stop",
+  "error": true,
+  "message": "Resource busy"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <h4 id="quit-command">QUIT command<a class="headerlink" href="#quit-command" title="Permanent link">&para;</a></h4>
 <p>The <code>QUIT</code> command terminates the discovery. The response to <code>QUIT</code> is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;quit&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "quit",
+  "message": "OK"
+}</code></p>
 <p>after this output the discovery exits. This command is supposed to always succeed.</p>
 <h4 id="list-command">LIST command<a class="headerlink" href="#list-command" title="Permanent link">&para;</a></h4>
 <p>The <code>LIST</code> command executes an enumeration of the ports and returns a list of the available ports at the moment of the
 call. The format of the response is the following:</p>
-<div class="highlight"><pre><span></span><code>{
-  &quot;eventType&quot;: &quot;list&quot;,
-  &quot;ports&quot;: [
+<p><code>{
+  "eventType": "list",
+  "ports": [
     {
-      &quot;address&quot;:       &lt;-- THE ADDRESS OF THE PORT
-      &quot;label&quot;:         &lt;-- HOW THE PORT IS DISPLAYED ON THE GUI
-      &quot;protocol&quot;:      &lt;-- THE PROTOCOL USED BY THE BOARD
-      &quot;protocolLabel&quot;: &lt;-- HOW THE PROTOCOL IS DISPLAYED ON THE GUI
-      &quot;hardwareId&quot;:    &lt;-- A STRING THAT UNIQUELY IDENTIFIES A BOARD INSTANCE
-      &quot;properties&quot;: {
+      "address":       &lt;-- THE ADDRESS OF THE PORT
+      "label":         &lt;-- HOW THE PORT IS DISPLAYED ON THE GUI
+      "protocol":      &lt;-- THE PROTOCOL USED BY THE BOARD
+      "protocolLabel": &lt;-- HOW THE PROTOCOL IS DISPLAYED ON THE GUI
+      "hardwareId":    &lt;-- A STRING THAT UNIQUELY IDENTIFIES A BOARD INSTANCE
+      "properties": {
                        &lt;-- A LIST OF PROPERTIES OF THE PORT
       }
     },
@@ -2813,8 +2943,7 @@ call. The format of the response is the following:</p>
       ...              &lt;-- OTHER PORTS...
     }
   ]
-}
-</code></pre></div>
+}</code></p>
 <p>The <code>ports</code> field contains a list of the available ports.</p>
 <p>Each port has:</p>
 <ul>
@@ -2836,25 +2965,25 @@ call. The format of the response is the following:</p>
 <li><code>properties</code> is a list of key/value pairs that represent information relative to the specific port.</li>
 </ul>
 <p>To make the above more clear let's show an example output from the <code>serial-discovery</code> builtin in the Arduino CLI:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;list&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;ports&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;serial&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;protocolLabel&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Serial Port (USB)&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;hardwareId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;pid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x804e&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;vid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x2341&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;serialNumber&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "list",
+  "ports": [
+    {
+      "address": "/dev/ttyACM0",
+      "label": "ttyACM0",
+      "protocol": "serial",
+      "protocolLabel": "Serial Port (USB)",
+      "hardwareId": "EBEABFD6514D32364E202020FF10181E",
+      "properties": {
+        "pid": "0x804e",
+        "vid": "0x2341",
+        "serialNumber": "EBEABFD6514D32364E202020FF10181E",
+        "name": "ttyACM0"
+      }
+    }
+  ]
+}</code></p>
 <p>In this case the serial port metadata comes from a USB serial converter. Inside the <code>properties</code> we have all the
 properties of the port, and some of them may be useful for product identification (in this case only USB VID/PID is
 useful to identify the board model).</p>
@@ -2866,74 +2995,74 @@ without any additional delay.</p>
 require some seconds to receive the broadcasts from all available clients) in that case it is fine to answer with an
 empty or incomplete list.</p>
 <p>If an error occurs and the discovery can't complete the enumeration, it must report the error with:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;list&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource busy&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "list",
+  "error": true,
+  "message": "Resource busy"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <h4 id="start_sync-command">START_SYNC command<a class="headerlink" href="#start_sync-command" title="Permanent link">&para;</a></h4>
 <p>The <code>START_SYNC</code> command puts the tool in "events" mode: the discovery will send <code>add</code> and <code>remove</code> events each time a
 new port is detected or removed respectively. If the discovery goes into "events" mode successfully the response to this
 command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start_sync&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start_sync",
+  "message": "OK"
+}</code></p>
 <p>After this message the discovery will send <code>add</code> and <code>remove</code> events asynchronously (more on that later). If an error
 occurs and the discovery can't go in "events" mode the error must be reported as:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start_sync&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource busy&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start_sync",
+  "error": true,
+  "message": "Resource busy"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <p>Once in "event" mode, the discovery is allowed to send <code>add</code> and <code>remove</code> messages asynchronously in realtime, this
 means that the client must be able to handle these incoming messages at any moment.</p>
 <p>The <code>add</code> event looks like the following:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;hardwareId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;pid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x804e&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;vid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x2341&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;serialNumber&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;serial&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;protocolLabel&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Serial Port (USB)&quot;</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "add",
+  "port": {
+    "address": "/dev/ttyACM0",
+    "label": "ttyACM0",
+    "hardwareId": "EBEABFD6514D32364E202020FF10181E",
+    "properties": {
+      "pid": "0x804e",
+      "vid": "0x2341",
+      "serialNumber": "EBEABFD6514D32364E202020FF10181E",
+      "name": "ttyACM0"
+    },
+    "protocol": "serial",
+    "protocolLabel": "Serial Port (USB)"
+  }
+}</code></p>
 <p>It basically provides the same information as the <code>list</code> event but for a single port. After calling <code>START_SYNC</code> an
 initial burst of add events must be generated in sequence to report all the ports available at the moment of the start.</p>
 <p>The <code>remove</code> event looks like the following:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;remove&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;serial&quot;</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "remove",
+  "port": {
+    "address": "/dev/ttyACM0",
+    "protocol": "serial"
+  }
+}</code></p>
 <p>The content is straightforward, in this case only the <code>address</code> and <code>protocol</code> fields are reported.</p>
 <p>If the information about a port needs to be updated the discovery may send a new <code>add</code> message for the same port address
 and protocol without sending a <code>remove</code> first: this means that all the previous information about the port must be
 discarded and replaced with the new one.</p>
 <h4 id="invalid-commands">Invalid commands<a class="headerlink" href="#invalid-commands" title="Permanent link">&para;</a></h4>
 <p>If the client sends an invalid or malformed command, the discovery should answer with:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;command_error&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Unknown command XXXX&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "command_error",
+  "error": true,
+  "message": "Unknown command XXXX"
+}</code></p>
 <h3 id="state-machine">State machine<a class="headerlink" href="#state-machine" title="Permanent link">&para;</a></h3>
 <p>A well behaved pluggable discovery tool must reflect the following state machine.</p>
 <p><img alt="Pluggable discovery state machine" src="../img/pluggable-discovery-state-machine.png" /></p>
@@ -2954,27 +3083,27 @@ same set of <code>properties</code>, that's why we called it "candidate". The bo
 if they allows to match the board model beyond any doubt.</p>
 <p>Let's see an example to clarify things a bit, let's suppose that we have the following <code>properties</code> coming from the
 serial discovery:</p>
-<div class="highlight"><pre><span></span><code>  &quot;port&quot;: {
-    &quot;address&quot;: &quot;/dev/ttyACM0&quot;,
-    &quot;properties&quot;: {
-      &quot;pid&quot;: &quot;0x804e&quot;,
-      &quot;vid&quot;: &quot;0x2341&quot;,
-      &quot;serialNumber&quot;: &quot;EBEABFD6514D32364E202020FF10181E&quot;,
-      &quot;name&quot;: &quot;ttyACM0&quot;
+<p><code>"port": {
+    "address": "/dev/ttyACM0",
+    "properties": {
+      "pid": "0x804e",
+      "vid": "0x2341",
+      "serialNumber": "EBEABFD6514D32364E202020FF10181E",
+      "name": "ttyACM0"
     },
-    ...
-</code></pre></div>
+    ...</code></p>
 <p>in this case we can use <code>vid</code> and <code>pid</code> to identify the board. The <code>serialNumber</code>, instead, is unique for that specific
 instance of the board so it can't be used to identify the board model. Let's suppose we have the following <code>boards.txt</code>:</p>
-<div class="highlight"><pre><span></span><code># Arduino Zero (Programming Port)
-# ---------------------------------------
-arduino_zero_edbg.name=Arduino Zero (Programming Port)
+<p>```</p>
+<h1 id="arduino-zero-programming-port">Arduino Zero (Programming Port)<a class="headerlink" href="#arduino-zero-programming-port" title="Permanent link">&para;</a></h1>
+<h1 id="-">---------------------------------------<a class="headerlink" href="#-" title="Permanent link">&para;</a></h1>
+<p>arduino_zero_edbg.name=Arduino Zero (Programming Port)
 arduino_zero_edbg.upload_port.vid=0x03eb
 arduino_zero_edbg.upload_port.pid=0x2157
-[...CUT...]
-# Arduino Zero (Native USB Port)
-# --------------------------------------
-arduino_zero_native.name=Arduino Zero (Native USB Port)
+[...CUT...]</p>
+<h1 id="arduino-zero-native-usb-port">Arduino Zero (Native USB Port)<a class="headerlink" href="#arduino-zero-native-usb-port" title="Permanent link">&para;</a></h1>
+<h1 id="-_1">--------------------------------------<a class="headerlink" href="#-_1" title="Permanent link">&para;</a></h1>
+<p>arduino_zero_native.name=Arduino Zero (Native USB Port)
 arduino_zero_native.upload_port.0.vid=0x2341
 arduino_zero_native.upload_port.0.pid=0x804d
 arduino_zero_native.upload_port.1.vid=0x2341
@@ -2983,10 +3112,10 @@ arduino_zero_native.upload_port.2.vid=0x2341
 arduino_zero_native.upload_port.2.pid=0x824d
 arduino_zero_native.upload_port.3.vid=0x2341
 arduino_zero_native.upload_port.3.pid=0x024d
-[...CUT...]
-# Arduino MKR1000
-# -----------------------
-mkr1000.name=Arduino MKR1000
+[...CUT...]</p>
+<h1 id="arduino-mkr1000">Arduino MKR1000<a class="headerlink" href="#arduino-mkr1000" title="Permanent link">&para;</a></h1>
+<h1 id="-_2">-----------------------<a class="headerlink" href="#-_2" title="Permanent link">&para;</a></h1>
+<p>mkr1000.name=Arduino MKR1000
 mkr1000.upload_port.0.vid=0x2341       &lt;------- MATCHING IDs
 mkr1000.upload_port.0.pid=0x804e       &lt;------- MATCHING IDs
 mkr1000.upload_port.1.vid=0x2341
@@ -2996,23 +3125,21 @@ mkr1000.upload_port.2.pid=0x824e
 mkr1000.upload_port.3.vid=0x2341
 mkr1000.upload_port.3.pid=0x024e
 [...CUT...]
-</code></pre></div>
+```</p>
 <p>As we can see the only board that has the two properties matching is the <code>mkr1000</code>, in this case the CLI knows that the
 board is surely an MKR1000.</p>
 <p>Note that <code>vid</code> and <code>pid</code> properties are just free text key/value pairs: the discovery may return basically anything,
 the board just needs to have the same properties defined in <code>boards.txt</code> as <code>upload_port.*</code> to be identified.</p>
 <p>We can also specify multiple identification properties for the same board using the <code>.N</code> suffix, for example:</p>
-<div class="highlight"><pre><span></span><code>myboard.name=My Wonderful Arduino Compatible Board
+<p><code>myboard.name=My Wonderful Arduino Compatible Board
 myboard.upload_port.pears=20
-myboard.upload_port.apples=30
-</code></pre></div>
+myboard.upload_port.apples=30</code></p>
 <p>will match on <code>pears=20, apples=30</code> but:</p>
-<div class="highlight"><pre><span></span><code>myboard.name=My Wonderful Arduino Compatible Board
+<p><code>myboard.name=My Wonderful Arduino Compatible Board
 myboard.upload_port.0.pears=20
 myboard.upload_port.0.apples=30
 myboard.upload_port.1.pears=30
-myboard.upload_port.1.apples=40
-</code></pre></div>
+myboard.upload_port.1.apples=40</code></p>
 <p>will match on both <code>pears=20, apples=30</code> and <code>pears=30, apples=40</code> but not <code>pears=20, apples=40</code>, in that sense each
 "set" of identification properties is independent from each other and cannot be mixed for port matching.</p>
 <h4 id="an-important-note-about-vid-and-pid">An important note about <code>vid</code> and <code>pid</code><a class="headerlink" href="#an-important-note-about-vid-and-pid" title="Permanent link">&para;</a></h4>
@@ -3025,14 +3152,12 @@ all the other boards using the same chip. In such cases the board identification
 <p>Identification property values are associated with a custom board option by the board definition in
 <a href="../platform-specification/#boardstxt"><code>boards.txt</code></a>. Two formats are available.</p>
 <p>If only a single set of identification properties are associated with the option:</p>
-<div class="highlight"><pre><span></span><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE
-</code></pre></div>
+<p><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE</code></p>
 <p>If one or more sets of identification properties are associated with the option, an index number is used for each set:</p>
-<div class="highlight"><pre><span></span><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.SET_INDEX.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE
-</code></pre></div>
+<p><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.SET_INDEX.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE</code></p>
 <p>If multiple identification properties are associated within a set, all must match for the option to be identified.</p>
 <p>Let's see an example to clarify it, in the following <code>boards.txt</code>:</p>
-<div class="highlight"><pre><span></span><code>myboard.upload_port.pid=0x0010
+<p><code>myboard.upload_port.pid=0x0010
 myboard.upload_port.vid=0x2341
 myboard.menu.cpu.atmega1280=ATmega1280
 myboard.menu.cpu.atmega1280.upload_port.c=atmega1280          &lt;--- identification property for cpu=atmega1280
@@ -3047,29 +3172,25 @@ myboard.menu.mem.2k=2KB
 myboard.menu.mem.2k.upload_port.1.mem=2                       &lt;------ identification property for mem=2k (case 1)
 myboard.menu.mem.2k.upload_port.2.ab=ef                       &lt;---\
 myboard.menu.mem.2k.upload_port.2.cd=gh                       &lt;---+-- identification property for mem=2k (case 2)
-myboard.menu.mem.2k.build_mem=2048
-</code></pre></div>
+myboard.menu.mem.2k.build_mem=2048</code></p>
 <p>we have a board called <code>myboard</code> with two custom menu options <code>cpu</code> and <code>mem</code>.</p>
 <p>A port with the following identification properties:</p>
-<div class="highlight"><pre><span></span><code>vid=0x0010
+<p><code>vid=0x0010
 pid=0x2341
-c=atmega2560
-</code></pre></div>
+c=atmega2560</code></p>
 <p>will be identified as FQBN <code>mypackage:avr:myboard:cpu=atmega2560</code> because of the property <code>c=atmega2560</code>.</p>
 <p>A port with the following identification properties:</p>
-<div class="highlight"><pre><span></span><code>vid=0x0010
+<p><code>vid=0x0010
 pid=0x2341
 c=atmega2560
-mem=2
-</code></pre></div>
+mem=2</code></p>
 <p>will be identified as FQBN <code>mypackage:avr:myboard:cpu=atmega2560,mem=2k</code>.</p>
 <p>A port with the following identification properties:</p>
-<div class="highlight"><pre><span></span><code>vid=0x0010
+<p><code>vid=0x0010
 pid=0x2341
 c=atmega2560
 ab=ef
-cd=gh
-</code></pre></div>
+cd=gh</code></p>
 <p>will be identified as FQBN <code>mypackage:avr:myboard:cpu=atmega2560,mem=2k</code> too (they will match the second identification
 properties set for <code>mem=2k</code>).</p>
 

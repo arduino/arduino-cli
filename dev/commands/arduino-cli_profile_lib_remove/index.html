@@ -2436,29 +2436,27 @@
 
 <h2 id="arduino-cli-profile-lib-remove">arduino-cli profile lib remove<a class="headerlink" href="#arduino-cli-profile-lib-remove" title="Permanent link">&para;</a></h2>
 <p>Removes a library from a sketch profile with its dependencies if no longer needed.</p>
-<div class="highlight"><pre><span></span><code>arduino-cli profile lib remove LIBRARY[@VERSION_NUMBER]... [flags]
-</code></pre></div>
+<p><code>arduino-cli profile lib remove LIBRARY[@VERSION_NUMBER]... [flags]</code></p>
 <h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>  arduino-cli profile lib remove AudioZero -m my_profile
-  arduino-cli profile lib remove Arduino_JSON@0.2.0 --profile my_profile
-</code></pre></div>
+<p>```
+  arduino-cli profile lib remove AudioZero -m my_profile
+  arduino-cli profile lib remove Arduino_JSON@0.2.0 --profile my_profile</p>
+<p>```</p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>  -h, --help                 help for remove
+<p><code>-h, --help                 help for remove
       --no-deps              Do not remove unused dependencies.
   -m, --profile string       Sketch profile to use
-      --sketch-path string   Location of the sketch.
-</code></pre></div>
+      --sketch-path string   Location of the sketch.</code></p>
 <h3 id="options-inherited-from-parent-commands">Options inherited from parent commands<a class="headerlink" href="#options-inherited-from-parent-commands" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>      --additional-urls strings   Comma-separated list of additional URLs for the Boards Manager.
+<p><code>--additional-urls strings   Comma-separated list of additional URLs for the Boards Manager.
       --config-dir string         Sets the default data directory (Arduino CLI will look for configuration file in this directory).
       --config-file string        The custom config file (if not specified the default will be used).
       --json                      Print the output in JSON format.
       --log                       Print the logs on the standard output.
       --log-file string           Path to the file where logs will be written.
-      --log-format string         The output format for the logs, can be: text, json (default &quot;text&quot;)
-      --log-level string          Messages with this level and above will be logged. Valid levels are: trace, debug, info, warn, error, fatal, panic (default &quot;info&quot;)
-      --no-color                  Disable colored output.
-</code></pre></div>
+      --log-format string         The output format for the logs, can be: text, json (default "text")
+      --log-level string          Messages with this level and above will be logged. Valid levels are: trace, debug, info, warn, error, fatal, panic (default "info")
+      --no-color                  Disable colored output.</code></p>
 <h3 id="see-also">SEE ALSO<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="../arduino-cli_profile_lib/">arduino-cli profile lib</a>  - Commands to manage libraries in sketch profiles.</li>

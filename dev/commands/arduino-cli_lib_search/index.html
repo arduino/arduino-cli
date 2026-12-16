@@ -2604,34 +2604,32 @@ the shell from interpreting those characters.</p>
  - Types
  - Version
  - Website</p>
-<div class="highlight"><pre><span></span><code>arduino-cli lib search [SEARCH_TERM ...] [flags]
-</code></pre></div>
+<p><code>arduino-cli lib search [SEARCH_TERM ...] [flags]</code></p>
 <h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>  arduino-cli lib search audio                               # basic search for &quot;audio&quot;
-  arduino-cli lib search name:buzzer                         # libraries with &quot;buzzer&quot; in the Name field
-  arduino-cli lib search name=pcf8523                        # libraries with a Name exactly matching &quot;pcf8523&quot;
-  arduino-cli lib search &quot;author:\&quot;Daniel Garcia\&quot;&quot;          # libraries authored by Daniel Garcia
-  arduino-cli lib search author=Adafruit name:gfx            # libraries authored only by Adafruit with &quot;gfx&quot; in their Name
-  arduino-cli lib search esp32 display maintainer=espressif  # basic search for &quot;esp32&quot; and &quot;display&quot; limited to official Maintainer
-  arduino-cli lib search dependencies:IRremote               # libraries that depend on at least &quot;IRremote&quot;
-  arduino-cli lib search dependencies=IRremote               # libraries that depend only on &quot;IRremote&quot;
-</code></pre></div>
+<p>```
+  arduino-cli lib search audio                               # basic search for "audio"
+  arduino-cli lib search name:buzzer                         # libraries with "buzzer" in the Name field
+  arduino-cli lib search name=pcf8523                        # libraries with a Name exactly matching "pcf8523"
+  arduino-cli lib search "author:\"Daniel Garcia\""          # libraries authored by Daniel Garcia
+  arduino-cli lib search author=Adafruit name:gfx            # libraries authored only by Adafruit with "gfx" in their Name
+  arduino-cli lib search esp32 display maintainer=espressif  # basic search for "esp32" and "display" limited to official Maintainer
+  arduino-cli lib search dependencies:IRremote               # libraries that depend on at least "IRremote"
+  arduino-cli lib search dependencies=IRremote               # libraries that depend only on "IRremote"</p>
+<p>```</p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>  -h, --help                    help for search
+<p><code>-h, --help                    help for search
       --names                   Show library names only.
-      --omit-releases-details   Omit library details far all versions except the latest (produce a more compact JSON output).
-</code></pre></div>
+      --omit-releases-details   Omit library details far all versions except the latest (produce a more compact JSON output).</code></p>
 <h3 id="options-inherited-from-parent-commands">Options inherited from parent commands<a class="headerlink" href="#options-inherited-from-parent-commands" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>      --additional-urls strings   Comma-separated list of additional URLs for the Boards Manager.
+<p><code>--additional-urls strings   Comma-separated list of additional URLs for the Boards Manager.
       --config-dir string         Sets the default data directory (Arduino CLI will look for configuration file in this directory).
       --config-file string        The custom config file (if not specified the default will be used).
       --json                      Print the output in JSON format.
       --log                       Print the logs on the standard output.
       --log-file string           Path to the file where logs will be written.
-      --log-format string         The output format for the logs, can be: text, json (default &quot;text&quot;)
-      --log-level string          Messages with this level and above will be logged. Valid levels are: trace, debug, info, warn, error, fatal, panic (default &quot;info&quot;)
-      --no-color                  Disable colored output.
-</code></pre></div>
+      --log-format string         The output format for the logs, can be: text, json (default "text")
+      --log-level string          Messages with this level and above will be logged. Valid levels are: trace, debug, info, warn, error, fatal, panic (default "info")
+      --no-color                  Disable colored output.</code></p>
 <h3 id="see-also">SEE ALSO<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="../arduino-cli_lib/">arduino-cli lib</a>  - Arduino commands about libraries.</li>
