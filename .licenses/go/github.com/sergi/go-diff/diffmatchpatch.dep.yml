@@ -1,13 +1,14 @@
 ---
 name: github.com/sergi/go-diff/diffmatchpatch
-version: v1.4.0
+version: v1.4.5
 type: go
-summary: Package diffmatchpatch offers robust algorithms to perform the operations
-  required for synchronizing plain text.
+summary: 'Package diffmatchpatch offers robust algorithms to perform the operations
+  required for synchronizing plain text: comparing two texts and returning their differences,
+  performing fuzzy matching of text, and applying patches onto text.'
 homepage: https://pkg.go.dev/github.com/sergi/go-diff/diffmatchpatch
 license: apache-2.0
 licenses:
-- sources: go-diff@v1.4.0/LICENSE
+- sources: go-diff@v1.4.5/LICENSE
   text: |+
     Copyright (c) 2012-2016 The go-diff Authors. All rights reserved.
 
@@ -29,7 +30,7 @@ licenses:
     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
 
-- sources: go-diff@v1.4.0/APACHE-LICENSE-2.0
+- sources: go-diff@v1.4.5/APACHE-LICENSE-2.0
   text: |2
 
                                      Apache License
