@@ -10,11 +10,20 @@
       
       
       
-      
         <link rel="canonical" href="https://arduino.github.io/arduino-cli/dev/UPGRADING/">
       
+      
+        <link rel="prev" href="../installation/">
+      
+      
+        <link rel="next" href="../getting-started/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -22,31 +31,31 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.a57b2b03.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#009485">
-        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
-    
-    
-    
-      
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
-      
-    
-    
-    
-    
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
     
     
@@ -58,10 +67,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="teal" data-md-color-accent="orange">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
   
-    
-    <script>function __prefix(e){return new URL("..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -78,9 +85,16 @@
       
     </div>
     
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Arduino CLI" class="md-header__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
       
@@ -88,7 +102,8 @@
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -107,49 +122,57 @@
       </div>
     </div>
     
-    
-    
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
       
-<div class="md-search" data-md-component="search" role="dialog">
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
-        
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -179,6 +202,7 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Arduino CLI" class="md-nav__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
@@ -190,11 +214,10 @@
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -206,14 +229,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href=".." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -221,14 +256,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../installation/" class="md-nav__link">
-        Installation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -236,32 +283,56 @@
     
       
       
-      
-
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Upgrading
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Upgrading
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-
 
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
@@ -278,7 +349,11 @@
       
         <li class="md-nav__item">
   <a href="#104" class="md-nav__link">
-    1.0.4
+    <span class="md-ellipsis">
+      
+        1.0.4
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="1.0.4">
@@ -286,14 +361,22 @@
         
           <li class="md-nav__item">
   <a href="#the-build-cache-path-specified-with-compile-build-cache-path-or-build_cachepath-now-affects-also-sketches" class="md-nav__link">
-    The build cache path specified with compile --build-cache-path or build_cache.path now affects also sketches.
+    <span class="md-ellipsis">
+      
+        The build cache path specified with compile --build-cache-path or build_cache.path now affects also sketches.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#a-full-build-of-the-sketch-is-performed-if-a-build-path-is-specified-in-compile-build-path" class="md-nav__link">
-    A full build of the sketch is performed if a build path is specified in compile --build-path ....
+    <span class="md-ellipsis">
+      
+        A full build of the sketch is performed if a build path is specified in compile --build-path ....
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="A full build of the sketch is performed if a build path is specified in compile --build-path ....">
@@ -301,7 +384,11 @@
         
           <li class="md-nav__item">
   <a href="#compile-build-cache-path-is-deprecated" class="md-nav__link">
-    compile --build-cache-path is deprecated.
+    <span class="md-ellipsis">
+      
+        compile --build-cache-path is deprecated.
+      
+    </span>
   </a>
   
 </li>
@@ -313,7 +400,11 @@
         
           <li class="md-nav__item">
   <a href="#the-default-build_cachepath-has-been-moved-from-the-temp-folder-to-the-users-cache-folder" class="md-nav__link">
-    The default build_cache.path has been moved from the temp folder to the user's cache folder.
+    <span class="md-ellipsis">
+      
+        The default build_cache.path has been moved from the temp folder to the user's cache folder.
+      
+    </span>
   </a>
   
 </li>
@@ -325,7 +416,11 @@
       
         <li class="md-nav__item">
   <a href="#100" class="md-nav__link">
-    1.0.0
+    <span class="md-ellipsis">
+      
+        1.0.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="1.0.0">
@@ -333,217 +428,341 @@
         
           <li class="md-nav__item">
   <a href="#compile-build-cache-path-slightly-changed-directory-format" class="md-nav__link">
-    compile --build-cache-path slightly changed directory format
+    <span class="md-ellipsis">
+      
+        compile --build-cache-path slightly changed directory format
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configuration-file-now-supports-only-yaml-format" class="md-nav__link">
-    Configuration file now supports only YAML format.
+    <span class="md-ellipsis">
+      
+        Configuration file now supports only YAML format.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-setting-api-important-changes" class="md-nav__link">
-    gRPC Setting API important changes
+    <span class="md-ellipsis">
+      
+        gRPC Setting API important changes
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-importing-arduino-cli-as-a-library-now-requires-the-creation-of-a-grpc-service" class="md-nav__link">
-    golang: importing arduino-cli as a library now requires the creation of a gRPC service.
+    <span class="md-ellipsis">
+      
+        golang: importing arduino-cli as a library now requires the creation of a gRPC service.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#yaml-output-format-is-no-more-supported" class="md-nav__link">
-    YAML output format is no more supported
+    <span class="md-ellipsis">
+      
+        YAML output format is no more supported
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-the-type-field-has-been-renamed-to-types-in-the-ccarduinoclicommandsv1platformrelease-message" class="md-nav__link">
-    gRPC: The type field has been renamed to types in the cc.arduino.cli.commands.v1.PlatformRelease message.
+    <span class="md-ellipsis">
+      
+        gRPC: The type field has been renamed to types in the cc.arduino.cli.commands.v1.PlatformRelease message.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-type-field-has-been-renamed-to-types-in-the-json-output-including-a-platform-release" class="md-nav__link">
-    The type field has been renamed to types in the JSON output including a platform release.
+    <span class="md-ellipsis">
+      
+        The type field has been renamed to types in the JSON output including a platform release.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1compilerequestexport_binaries-changed-type" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.CompileRequest.export_binaries changed type.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.CompileRequest.export_binaries changed type.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#some-grpc-responses-messages-now-uses-the-oneof-clause" class="md-nav__link">
-    Some gRPC responses messages now uses the oneof clause.
+    <span class="md-ellipsis">
+      
+        Some gRPC responses messages now uses the oneof clause.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1updateindexresponse-and-updatelibrariesindexresponse-have-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.UpdateIndexResponse and UpdateLibrariesIndexResponse have changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.UpdateIndexResponse and UpdateLibrariesIndexResponse have changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1profile-message-has-been-removed-in-favor-of-sketchprofile" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.Profile message has been removed in favor of SketchProfile
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.Profile message has been removed in favor of SketchProfile
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1loadsketchresponse-message-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.LoadSketchResponse message has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.LoadSketchResponse message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#drop-support-for-builtintools" class="md-nav__link">
-    Drop support for builtin.tools
+    <span class="md-ellipsis">
+      
+        Drop support for builtin.tools
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1monitorrequest-message-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.MonitorRequest message has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.MonitorRequest message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#some-golang-modules-from-githubcomarduinoarduino-cli-have-been-made-private" class="md-nav__link">
-    Some golang modules from github.com/arduino/arduino-cli/* have been made private.
+    <span class="md-ellipsis">
+      
+        Some golang modules from github.com/arduino/arduino-cli/* have been made private.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cli-changed-json-output-for-some-lib-core-config-board-and-sketch-commands" class="md-nav__link">
-    CLI changed JSON output for some lib, core, config, board, and sketch commands.
+    <span class="md-ellipsis">
+      
+        CLI changed JSON output for some lib, core, config, board, and sketch commands.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#config-dump-no-longer-returns-default-configuration-values" class="md-nav__link">
-    config dump no longer returns default configuration values
+    <span class="md-ellipsis">
+      
+        config dump no longer returns default configuration values
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-response-ccarduinoclicommandsv1compileresponse-has-been-changed" class="md-nav__link">
-    The gRPC response cc.arduino.cli.commands.v1.CompileResponse has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC response cc.arduino.cli.commands.v1.CompileResponse has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-response-ccarduinoclicommandsv1uploadusingprogrammerresponse-and-ccarduinoclicommandsv1burnbootloaderresponse-has-been-changed" class="md-nav__link">
-    The gRPC response cc.arduino.cli.commands.v1.UploadUsingProgrammerResponse and cc.arduino.cli.commands.v1.BurnBootloaderResponse has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC response cc.arduino.cli.commands.v1.UploadUsingProgrammerResponse and cc.arduino.cli.commands.v1.BurnBootloaderResponse has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1platformrelease-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.PlatformRelease has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.PlatformRelease has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1platformsummary-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.PlatformSummary has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.PlatformSummary has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#core-list-now-returns-only-the-latest-version-that-can-be-installed" class="md-nav__link">
-    core list now returns only the latest version that can be installed.
+    <span class="md-ellipsis">
+      
+        core list now returns only the latest version that can be installed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#core-search-now-returns-the-latest-installable-version-of-a-core" class="md-nav__link">
-    core search now returns the latest installable version of a core.
+    <span class="md-ellipsis">
+      
+        core search now returns the latest installable version of a core.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#core-upgrade-and-core-install-will-install-the-latest-compatible-version" class="md-nav__link">
-    core upgrade and core install will install the latest compatible version.
+    <span class="md-ellipsis">
+      
+        core upgrade and core install will install the latest compatible version.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-service-ccarduinoclisettingsv1-has-been-removed-and-all-rpc-calls-have-been-migrated-to-ccarduinoclicommandsv1" class="md-nav__link">
-    gRPC service cc.arduino.cli.settings.v1 has been removed, and all RPC calls have been migrated to cc.arduino.cli.commands.v1
+    <span class="md-ellipsis">
+      
+        gRPC service cc.arduino.cli.settings.v1 has been removed, and all RPC calls have been migrated to cc.arduino.cli.commands.v1
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1librarysearchrequest-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.LibrarySearchRequest message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.LibrarySearchRequest message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cli-core-list-and-core-search-changed-json-output" class="md-nav__link">
-    CLI core list and core search changed JSON output.
+    <span class="md-ellipsis">
+      
+        CLI core list and core search changed JSON output.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1platformsearchresponse-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.PlatformSearchResponse message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.PlatformSearchResponse message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-grpc-api-ccarduinoclicommandsv1platformlist-platformlistrequest-and-platformlistresponse" class="md-nav__link">
-    Removed gRPC API: cc.arduino.cli.commands.v1.PlatformList, PlatformListRequest, and PlatformListResponse.
+    <span class="md-ellipsis">
+      
+        Removed gRPC API: cc.arduino.cli.commands.v1.PlatformList, PlatformListRequest, and PlatformListResponse.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1platform-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.Platform message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.Platform message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugging_supported-field-has-been-removed-from-grpc-ccarduinoclicommandsv1boarddetails-and-board-details-command-in-cli" class="md-nav__link">
-    debugging_supported field has been removed from gRPC cc.arduino.cli.commands.v1.BoardDetails and board details command in CLI
+    <span class="md-ellipsis">
+      
+        debugging_supported field has been removed from gRPC cc.arduino.cli.commands.v1.BoardDetails and board details command in CLI
+      
+    </span>
   </a>
   
 </li>
@@ -555,7 +774,11 @@
       
         <li class="md-nav__item">
   <a href="#0350" class="md-nav__link">
-    0.35.0
+    <span class="md-ellipsis">
+      
+        0.35.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.35.0">
@@ -563,35 +786,55 @@
         
           <li class="md-nav__item">
   <a href="#cli-debug-info-changed-json-output" class="md-nav__link">
-    CLI debug --info changed JSON output.
+    <span class="md-ellipsis">
+      
+        CLI debug --info changed JSON output.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1getdebugconfigresponse-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.GetDebugConfigResponse message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.GetDebugConfigResponse message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-service-ccarduinoclidebugv1-moved-to-ccarduinoclicommandsv1" class="md-nav__link">
-    gRPC service cc.arduino.cli.debug.v1 moved to cc.arduino.cli.commands.v1.
+    <span class="md-ellipsis">
+      
+        gRPC service cc.arduino.cli.debug.v1 moved to cc.arduino.cli.commands.v1.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1boardlistwatchrequest-command-request-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.BoardListWatchRequest command request has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.BoardListWatchRequest command request has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1boardlistwatch-service-is-now-server-stream-only" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.BoardListWatch service is now server stream only.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.BoardListWatch service is now server stream only.
+      
+    </span>
   </a>
   
 </li>
@@ -603,7 +846,11 @@
       
         <li class="md-nav__item">
   <a href="#0340" class="md-nav__link">
-    0.34.0
+    <span class="md-ellipsis">
+      
+        0.34.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.34.0">
@@ -611,42 +858,66 @@
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1uploadrepsonse-command-response-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.UploadRepsonse command response has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.UploadRepsonse command response has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-clicommandsuploadupload-changed-signature" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/commands/upload.Upload changed signature
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/commands/upload.Upload changed signature
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-package-githubcomarduinoarduino-cliinventory-removed-from-public-api" class="md-nav__link">
-    golang package github.com/arduino/arduino-cli/inventory removed from public API
+    <span class="md-ellipsis">
+      
+        golang package github.com/arduino/arduino-cli/inventory removed from public API
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-list-watch-command-json-output-has-changed" class="md-nav__link">
-    board list --watch command JSON output has changed
+    <span class="md-ellipsis">
+      
+        board list --watch command JSON output has changed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updated-sketch-name-specifications" class="md-nav__link">
-    Updated sketch name specifications
+    <span class="md-ellipsis">
+      
+        Updated sketch name specifications
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-loadsketch-function-has-been-moved" class="md-nav__link">
-    golang API: LoadSketch function has been moved
+    <span class="md-ellipsis">
+      
+        golang API: LoadSketch function has been moved
+      
+    </span>
   </a>
   
 </li>
@@ -658,7 +929,11 @@
       
         <li class="md-nav__item">
   <a href="#0330" class="md-nav__link">
-    0.33.0
+    <span class="md-ellipsis">
+      
+        0.33.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.33.0">
@@ -666,14 +941,22 @@
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1compile-command-now-return-expanded-build_properties-by-default" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.Compile command now return expanded build_properties by default.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.Compile command now return expanded build_properties by default.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compile-show-properties-now-return-the-expanded-build-properties" class="md-nav__link">
-    compile --show-properties now return the expanded build properties.
+    <span class="md-ellipsis">
+      
+        compile --show-properties now return the expanded build properties.
+      
+    </span>
   </a>
   
 </li>
@@ -685,7 +968,11 @@
       
         <li class="md-nav__item">
   <a href="#0322" class="md-nav__link">
-    0.32.2
+    <span class="md-ellipsis">
+      
+        0.32.2
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.32.2">
@@ -693,7 +980,11 @@
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-cliarduinocoresboardgetbuildproperties-changed-signature" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/arduino/cores/Board.GetBuildProperties changed signature
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/arduino/cores/Board.GetBuildProperties changed signature
+      
+    </span>
   </a>
   
 </li>
@@ -705,7 +996,11 @@
       
         <li class="md-nav__item">
   <a href="#0320" class="md-nav__link">
-    0.32.0
+    <span class="md-ellipsis">
+      
+        0.32.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.32.0">
@@ -713,35 +1008,55 @@
         
           <li class="md-nav__item">
   <a href="#arduino-cli-doesnt-lookup-anymore-in-the-current-directory-for-configuration-file" class="md-nav__link">
-    arduino-cli doesn't lookup anymore in the current directory for configuration file.
+    <span class="md-ellipsis">
+      
+        arduino-cli doesn't lookup anymore in the current directory for configuration file.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#command-outdated-output-change" class="md-nav__link">
-    Command outdated output change
+    <span class="md-ellipsis">
+      
+        Command outdated output change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#command-compile-does-not-support-vid-pid-flag-anymore" class="md-nav__link">
-    Command compile does not support --vid-pid flag anymore
+    <span class="md-ellipsis">
+      
+        Command compile does not support --vid-pid flag anymore
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-cliarduinolibrarieslibrarylocationpriorityfor-removed" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/arduino/libraries/Library.LocationPriorityFor removed
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/arduino/libraries/Library.LocationPriorityFor removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-clicommandscoregetplatforms-renamed" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/commands/core/GetPlatforms renamed
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/commands/core/GetPlatforms renamed
+      
+    </span>
   </a>
   
 </li>
@@ -753,7 +1068,11 @@
       
         <li class="md-nav__item">
   <a href="#0310" class="md-nav__link">
-    0.31.0
+    <span class="md-ellipsis">
+      
+        0.31.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.31.0">
@@ -761,14 +1080,22 @@
         
           <li class="md-nav__item">
   <a href="#added-post_install-script-support-for-tools" class="md-nav__link">
-    Added post_install script support for tools
+    <span class="md-ellipsis">
+      
+        Added post_install script support for tools
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-methods-in-githubcomarduinoarduino-cliarduinocorespackagemanager-changed-signature" class="md-nav__link">
-    golang API: methods in github.com/arduino/arduino-cli/arduino/cores/packagemanager changed signature
+    <span class="md-ellipsis">
+      
+        golang API: methods in github.com/arduino/arduino-cli/arduino/cores/packagemanager changed signature
+      
+    </span>
   </a>
   
 </li>
@@ -780,7 +1107,11 @@
       
         <li class="md-nav__item">
   <a href="#0300" class="md-nav__link">
-    0.30.0
+    <span class="md-ellipsis">
+      
+        0.30.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.30.0">
@@ -788,63 +1119,99 @@
         
           <li class="md-nav__item">
   <a href="#sketch-name-validation" class="md-nav__link">
-    Sketch name validation
+    <span class="md-ellipsis">
+      
+        Sketch name validation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#daemon-cli-commands-ip-flag-removal" class="md-nav__link">
-    daemon CLI command's --ip flag removal
+    <span class="md-ellipsis">
+      
+        daemon CLI command's --ip flag removal
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-attach-cli-command-changed-behaviour" class="md-nav__link">
-    board attach CLI command changed behaviour
+    <span class="md-ellipsis">
+      
+        board attach CLI command changed behaviour
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1boardattach-grpc-interface-command-removal" class="md-nav__link">
-    cc.arduino.cli.commands.v1.BoardAttach gRPC interface command removal
+    <span class="md-ellipsis">
+      
+        cc.arduino.cli.commands.v1.BoardAttach gRPC interface command removal
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-methods-in-githubcomarduinoarduino-clicommandsupload-changed-return-type" class="md-nav__link">
-    golang API: methods in github.com/arduino/arduino-cli/commands/upload changed return type
+    <span class="md-ellipsis">
+      
+        golang API: methods in github.com/arduino/arduino-cli/commands/upload changed return type
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-methods-in-githubcomarduinoarduino-clicommandscompile-changed-signature" class="md-nav__link">
-    golang API: methods in github.com/arduino/arduino-cli/commands/compile changed signature
+    <span class="md-ellipsis">
+      
+        golang API: methods in github.com/arduino/arduino-cli/commands/compile changed signature
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-package-githubcomarduinoarduino-clicli-is-no-more-public" class="md-nav__link">
-    golang API: package github.com/arduino/arduino-cli/cli is no more public
+    <span class="md-ellipsis">
+      
+        golang API: package github.com/arduino/arduino-cli/cli is no more public
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-change-in-githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibrariesmanager" class="md-nav__link">
-    golang API change in github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager
+    <span class="md-ellipsis">
+      
+        golang API change in github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-change-in-githubcomarduinoarduino-clirduinocorespackagemanagerexplorer" class="md-nav__link">
-    golang API change in github.com/arduino/arduino-cli/rduino/cores/packagemanager.Explorer
+    <span class="md-ellipsis">
+      
+        golang API change in github.com/arduino/arduino-cli/rduino/cores/packagemanager.Explorer
+      
+    </span>
   </a>
   
 </li>
@@ -856,7 +1223,11 @@
       
         <li class="md-nav__item">
   <a href="#0290" class="md-nav__link">
-    0.29.0
+    <span class="md-ellipsis">
+      
+        0.29.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.29.0">
@@ -864,14 +1235,22 @@
         
           <li class="md-nav__item">
   <a href="#removed-grpc-api-ccarduinoclicommandsv1updatecorelibrariesindex-outdated-and-upgrade" class="md-nav__link">
-    Removed gRPC API: cc.arduino.cli.commands.v1.UpdateCoreLibrariesIndex, Outdated, and Upgrade
+    <span class="md-ellipsis">
+      
+        Removed gRPC API: cc.arduino.cli.commands.v1.UpdateCoreLibrariesIndex, Outdated, and Upgrade
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#changes-in-golang-functions-githubcomarduinoarduino-clicliinstanceinit-and-initwithprofile" class="md-nav__link">
-    Changes in golang functions github.com/arduino/arduino-cli/cli/instance.Init and InitWithProfile
+    <span class="md-ellipsis">
+      
+        Changes in golang functions github.com/arduino/arduino-cli/cli/instance.Init and InitWithProfile
+      
+    </span>
   </a>
   
 </li>
@@ -883,7 +1262,11 @@
       
         <li class="md-nav__item">
   <a href="#0280" class="md-nav__link">
-    0.28.0
+    <span class="md-ellipsis">
+      
+        0.28.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.28.0">
@@ -891,7 +1274,11 @@
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-libraries-name-handling" class="md-nav__link">
-    Breaking changes in libraries name handling
+    <span class="md-ellipsis">
+      
+        Breaking changes in libraries name handling
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Breaking changes in libraries name handling">
@@ -899,29 +1286,45 @@
         
           <li class="md-nav__item">
   <a href="#grpc-message-ccarduinoclicommandsv1library-no-longer-has-real_name-field" class="md-nav__link">
-    gRPC message cc.arduino.cli.commands.v1.Library no longer has real_name field
+    <span class="md-ellipsis">
+      
+        gRPC message cc.arduino.cli.commands.v1.Library no longer has real_name field
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#machine-readable-lib-list-output-no-longer-has-real-name-field" class="md-nav__link">
-    Machine readable lib list output no longer has "real name" field
+    <span class="md-ellipsis">
+      
+        Machine readable lib list output no longer has "real name" field
+      
+    </span>
   </a>
   
-    <nav class="md-nav" aria-label="Machine readable lib list output no longer has "real name" field">
+    <nav class="md-nav" aria-label="Machine readable lib list output no longer has &#34;real name&#34; field">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#json" class="md-nav__link">
-    JSON
+    <span class="md-ellipsis">
+      
+        JSON
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#yaml" class="md-nav__link">
-    YAML
+    <span class="md-ellipsis">
+      
+        YAML
+      
+    </span>
   </a>
   
 </li>
@@ -938,28 +1341,44 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibrariesmanagerinstall-removed-parameter-installlocation" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.Install removed parameter installLocation
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.Install removed parameter installLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibrariesmanagerfindbyreference-now-returns-a-list-of-libraries" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.FindByReference now returns a list of libraries.
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.FindByReference now returns a list of libraries.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibraryalternatives-removed" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibraryAlternatives removed
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibraryAlternatives removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-updateindex-api-both-grpc-and-go-lang" class="md-nav__link">
-    Breaking changes in UpdateIndex API (both gRPC and go-lang)
+    <span class="md-ellipsis">
+      
+        Breaking changes in UpdateIndex API (both gRPC and go-lang)
+      
+    </span>
   </a>
   
 </li>
@@ -971,7 +1390,11 @@
       
         <li class="md-nav__item">
   <a href="#0270" class="md-nav__link">
-    0.27.0
+    <span class="md-ellipsis">
+      
+        0.27.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.27.0">
@@ -979,49 +1402,77 @@
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-golang-api-githubcomarduinoarduino-cliarduinocorespackagemanagerpackagemanager" class="md-nav__link">
-    Breaking changes in golang API github.com/arduino/arduino-cli/arduino/cores/packagemanager.PackageManager
+    <span class="md-ellipsis">
+      
+        Breaking changes in golang API github.com/arduino/arduino-cli/arduino/cores/packagemanager.PackageManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#some-grpc-mapped-methods-now-accepts-the-grpc-request-instead-of-the-instance-id-as-parameter" class="md-nav__link">
-    Some gRPC-mapped methods now accepts the gRPC request instead of the instance ID as parameter
+    <span class="md-ellipsis">
+      
+        Some gRPC-mapped methods now accepts the gRPC request instead of the instance ID as parameter
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-detection-of-arduino-ide-bundling" class="md-nav__link">
-    Removed detection of Arduino IDE bundling
+    <span class="md-ellipsis">
+      
+        Removed detection of Arduino IDE bundling
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-enumeration-renamed-enum-value-in-ccarduinoclicommandsv1librarylocation" class="md-nav__link">
-    gRPC enumeration renamed enum value in cc.arduino.cli.commands.v1.LibraryLocation
+    <span class="md-ellipsis">
+      
+        gRPC enumeration renamed enum value in cc.arduino.cli.commands.v1.LibraryLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#go-lang-api-change-in-librarymanager" class="md-nav__link">
-    go-lang API change in LibraryManager
+    <span class="md-ellipsis">
+      
+        go-lang API change in LibraryManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#go-lang-functions-changes-in-githubcomarduinoarduino-cliconfiguration" class="md-nav__link">
-    go-lang functions changes in github.com/arduino/arduino-cli/configuration
+    <span class="md-ellipsis">
+      
+        go-lang functions changes in github.com/arduino/arduino-cli/configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-utilsfeedstreamto-and-utilsconsumestreamfrom" class="md-nav__link">
-    Removed utils.FeedStreamTo and utils.ConsumeStreamFrom
+    <span class="md-ellipsis">
+      
+        Removed utils.FeedStreamTo and utils.ConsumeStreamFrom
+      
+    </span>
   </a>
   
 </li>
@@ -1033,7 +1484,11 @@
       
         <li class="md-nav__item">
   <a href="#0260" class="md-nav__link">
-    0.26.0
+    <span class="md-ellipsis">
+      
+        0.26.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.26.0">
@@ -1041,21 +1496,33 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicommandsdownloadtoolrelease-and-installtoolrelease-functions-have-been-removed" class="md-nav__link">
-    github.com/arduino/arduino-cli/commands.DownloadToolRelease, and InstallToolRelease functions have been removed
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/commands.DownloadToolRelease, and InstallToolRelease functions have been removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicommandsoutdated-and-upgrade-functions-have-been-moved" class="md-nav__link">
-    github.com/arduino/arduino-cli/commands.Outdated and Upgrade functions have been moved
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/commands.Outdated and Upgrade functions have been moved
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduino-cliarduinocorespackagemanagerpackagemanager-methods-and-fields-change" class="md-nav__link">
-    github.com/arduino-cli/arduino/cores/packagemanager.PackageManager methods and fields change
+    <span class="md-ellipsis">
+      
+        github.com/arduino-cli/arduino/cores/packagemanager.PackageManager methods and fields change
+      
+    </span>
   </a>
   
 </li>
@@ -1067,7 +1534,11 @@
       
         <li class="md-nav__item">
   <a href="#0250" class="md-nav__link">
-    0.25.0
+    <span class="md-ellipsis">
+      
+        0.25.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.25.0">
@@ -1075,7 +1546,11 @@
         
           <li class="md-nav__item">
   <a href="#go-lang-function-githubcomarduinoarduino-cliarduinoutilsfeedstreamto-has-been-changed" class="md-nav__link">
-    go-lang function github.com/arduino/arduino-cli/arduino/utils.FeedStreamTo has been changed
+    <span class="md-ellipsis">
+      
+        go-lang function github.com/arduino/arduino-cli/arduino/utils.FeedStreamTo has been changed
+      
+    </span>
   </a>
   
 </li>
@@ -1087,7 +1562,11 @@
       
         <li class="md-nav__item">
   <a href="#0240" class="md-nav__link">
-    0.24.0
+    <span class="md-ellipsis">
+      
+        0.24.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.24.0">
@@ -1095,7 +1574,11 @@
         
           <li class="md-nav__item">
   <a href="#grpc-monitor-service-and-related-grpc-calls-have-been-removed" class="md-nav__link">
-    gRPC Monitor service and related gRPC calls have been removed
+    <span class="md-ellipsis">
+      
+        gRPC Monitor service and related gRPC calls have been removed
+      
+    </span>
   </a>
   
 </li>
@@ -1107,7 +1590,11 @@
       
         <li class="md-nav__item">
   <a href="#0230" class="md-nav__link">
-    0.23.0
+    <span class="md-ellipsis">
+      
+        0.23.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.23.0">
@@ -1115,28 +1602,44 @@
         
           <li class="md-nav__item">
   <a href="#arduino-ide-builtin-libraries-are-now-excluded-from-the-build-when-running-arduino-cli-standalone" class="md-nav__link">
-    Arduino IDE builtin libraries are now excluded from the build when running arduino-cli standalone
+    <span class="md-ellipsis">
+      
+        Arduino IDE builtin libraries are now excluded from the build when running arduino-cli standalone
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-changes-in-message-ccarduinoclicommandsv1platformreference" class="md-nav__link">
-    gRPC: Changes in message cc.arduino.cli.commands.v1.PlatformReference
+    <span class="md-ellipsis">
+      
+        gRPC: Changes in message cc.arduino.cli.commands.v1.PlatformReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-githubcomarduinoarduino-clicliglobalsdefaultindexurl-has-been-moved-under-githubcomarduinoarduino-cliarduinoglobals" class="md-nav__link">
-    golang API: github.com/arduino/arduino-cli/cli/globals.DefaultIndexURL has been moved under github.com/arduino/arduino-cli/arduino/globals
+    <span class="md-ellipsis">
+      
+        golang API: github.com/arduino/arduino-cli/cli/globals.DefaultIndexURL has been moved under github.com/arduino/arduino-cli/arduino/globals
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-packagemanagerdownloadplatformrelease-no-longer-need-label-parameter" class="md-nav__link">
-    golang API: PackageManager.DownloadPlatformRelease no longer need label parameter
+    <span class="md-ellipsis">
+      
+        golang API: PackageManager.DownloadPlatformRelease no longer need label parameter
+      
+    </span>
   </a>
   
 </li>
@@ -1148,7 +1651,11 @@
       
         <li class="md-nav__item">
   <a href="#0220" class="md-nav__link">
-    0.22.0
+    <span class="md-ellipsis">
+      
+        0.22.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.22.0">
@@ -1156,77 +1663,121 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinomultipleboardsdetectederror-field-changed-type" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino.MultipleBoardsDetectedError field changed type
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino.MultipleBoardsDetectedError field changed type
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#function-githubcomarduinoarduino-clicommandsuploaddetectconnectedboard-has-been-removed" class="md-nav__link">
-    Function github.com/arduino/arduino-cli/commands/upload.DetectConnectedBoard(...) has been removed
+    <span class="md-ellipsis">
+      
+        Function github.com/arduino/arduino-cli/commands/upload.DetectConnectedBoard(...) has been removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#function-argumentsgetdiscoveryport-has-been-removed" class="md-nav__link">
-    Function arguments.GetDiscoveryPort(...) has been removed
+    <span class="md-ellipsis">
+      
+        Function arguments.GetDiscoveryPort(...) has been removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-address-parameter-has-been-removed-from-commandssupporteduserfieldsrequest" class="md-nav__link">
-    gRPC: address parameter has been removed from commands.SupportedUserFieldsRequest
+    <span class="md-ellipsis">
+      
+        gRPC: address parameter has been removed from commands.SupportedUserFieldsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-content-of-package-githubcomarduinoarduino-clihttpclient-has-been-moved-to-a-different-path" class="md-nav__link">
-    The content of package github.com/arduino/arduino-cli/httpclient has been moved to a different path
+    <span class="md-ellipsis">
+      
+        The content of package github.com/arduino/arduino-cli/httpclient has been moved to a different path
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandsdownloadprogresscb-and-commandstaskprogresscb-have-been-moved-to-package-githubcomarduinoarduino-clirpcccarduinoclicommandsv1" class="md-nav__link">
-    commands.DownloadProgressCB and commands.TaskProgressCB have been moved to package github.com/arduino/arduino-cli/rpc/cc/arduino/cli/commands/v1
+    <span class="md-ellipsis">
+      
+        commands.DownloadProgressCB and commands.TaskProgressCB have been moved to package github.com/arduino/arduino-cli/rpc/cc/arduino/cli/commands/v1
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandsgetdownloaderconfig-has-been-moved-to-package-githubcomarduinoarduino-cliarduinohttpclient" class="md-nav__link">
-    commands.GetDownloaderConfig has been moved to package github.com/arduino/arduino-cli/arduino/httpclient
+    <span class="md-ellipsis">
+      
+        commands.GetDownloaderConfig has been moved to package github.com/arduino/arduino-cli/arduino/httpclient
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandsdownload-has-been-removed-and-replaced-by-githubcomarduinoarduino-cliarduinohttpclientdownloadfile" class="md-nav__link">
-    commands.Download has been removed and replaced by github.com/arduino/arduino-cli/arduino/httpclient.DownloadFile
+    <span class="md-ellipsis">
+      
+        commands.Download has been removed and replaced by github.com/arduino/arduino-cli/arduino/httpclient.DownloadFile
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#packagemanagerpackagemanagerdownloadtoolrelease-packagemanagerpackagemanagerdownloadplatformrelease-and-resourcesdownloadresourcedownload-functions-change-signature-and-behaviour" class="md-nav__link">
-    packagemanager.PackageManager.DownloadToolRelease, packagemanager.PackageManager.DownloadPlatformRelease, and resources.DownloadResource.Download functions change signature and behaviour
+    <span class="md-ellipsis">
+      
+        packagemanager.PackageManager.DownloadToolRelease, packagemanager.PackageManager.DownloadPlatformRelease, and resources.DownloadResource.Download functions change signature and behaviour
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#packagemanagerload-functions-now-returns-error-instead-of-statusstatus" class="md-nav__link">
-    packagemanager.Load* functions now returns error instead of *status.Status
+    <span class="md-ellipsis">
+      
+        packagemanager.Load* functions now returns error instead of *status.Status
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-error-return-from-discoverynew-function" class="md-nav__link">
-    Removed error return from discovery.New(...) function
+    <span class="md-ellipsis">
+      
+        Removed error return from discovery.New(...) function
+      
+    </span>
   </a>
   
 </li>
@@ -1238,7 +1789,11 @@
       
         <li class="md-nav__item">
   <a href="#0210" class="md-nav__link">
-    0.21.0
+    <span class="md-ellipsis">
+      
+        0.21.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.21.0">
@@ -1246,56 +1801,88 @@
         
           <li class="md-nav__item">
   <a href="#packagemanagernewpackagemanager-function-change" class="md-nav__link">
-    packagemanager.NewPackageManager function change
+    <span class="md-ellipsis">
+      
+        packagemanager.NewPackageManager function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandscreate-function-change" class="md-nav__link">
-    commands.Create function change
+    <span class="md-ellipsis">
+      
+        commands.Create function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandscompile-function-change" class="md-nav__link">
-    commands.Compile function change
+    <span class="md-ellipsis">
+      
+        commands.Compile function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicliargumentsparsereferences-function-change" class="md-nav__link">
-    github.com/arduino/arduino-cli/cli/arguments.ParseReferences function change
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/cli/arguments.ParseReferences function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicliargumentsparsereference-function-change" class="md-nav__link">
-    github.com/arduino/arduino-cli/cli/arguments.ParseReference function change
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/cli/arguments.ParseReference function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliexecutilsnewprocess-and-executilsnewprocessfrompath-function-change" class="md-nav__link">
-    github.com/arduino/arduino-cli/executils.NewProcess and executils.NewProcessFromPath function change
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/executils.NewProcess and executils.NewProcessFromPath function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clii18ninit-now-requires-an-empty-string-to-be-passed-for-autodetection-of-locale" class="md-nav__link">
-    github.com/arduino/arduino-cli/i18n.Init(...) now requires an empty string to be passed for autodetection of locale
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/i18n.Init(...) now requires an empty string to be passed for autodetection of locale
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clilegacyi18n-module-has-been-removed-in-particular-the-i18nlogger" class="md-nav__link">
-    github.com/arduino/arduino-cli/legacy/i18n module has been removed (in particular the i18n.Logger)
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/legacy/i18n module has been removed (in particular the i18n.Logger)
+      
+    </span>
   </a>
   
 </li>
@@ -1307,7 +1894,11 @@
       
         <li class="md-nav__item">
   <a href="#0200" class="md-nav__link">
-    0.20.0
+    <span class="md-ellipsis">
+      
+        0.20.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.20.0">
@@ -1315,21 +1906,33 @@
         
           <li class="md-nav__item">
   <a href="#board-details-arguments-change" class="md-nav__link">
-    board details arguments change
+    <span class="md-ellipsis">
+      
+        board details arguments change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-attach-arguments-change" class="md-nav__link">
-    board attach arguments change
+    <span class="md-ellipsis">
+      
+        board attach arguments change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#-timeout-flag-in-board-list-command-has-been-replaced-by-discovery-timeout" class="md-nav__link">
-    --timeout flag in board list command has been replaced by --discovery-timeout
+    <span class="md-ellipsis">
+      
+        --timeout flag in board list command has been replaced by --discovery-timeout
+      
+    </span>
   </a>
   
 </li>
@@ -1341,7 +1944,11 @@
       
         <li class="md-nav__item">
   <a href="#0190" class="md-nav__link">
-    0.19.0
+    <span class="md-ellipsis">
+      
+        0.19.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.19.0">
@@ -1349,28 +1956,44 @@
         
           <li class="md-nav__item">
   <a href="#board-list-command-json-output-change" class="md-nav__link">
-    board list command JSON output change
+    <span class="md-ellipsis">
+      
+        board list command JSON output change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-interface-debugconfigrequest-uploadrequest-uploadusingprogrammerrequest-burnbootloaderrequest-detectedport-field-changes" class="md-nav__link">
-    gRPC interface DebugConfigRequest, UploadRequest, UploadUsingProgrammerRequest, BurnBootloaderRequest, DetectedPort field changes
+    <span class="md-ellipsis">
+      
+        gRPC interface DebugConfigRequest, UploadRequest, UploadUsingProgrammerRequest, BurnBootloaderRequest, DetectedPort field changes
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-interface-boardlistitem-change" class="md-nav__link">
-    gRPC interface BoardListItem change
+    <span class="md-ellipsis">
+      
+        gRPC interface BoardListItem change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-public-library-interface" class="md-nav__link">
-    Change public library interface
+    <span class="md-ellipsis">
+      
+        Change public library interface
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Change public library interface">
@@ -1378,35 +2001,55 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clii18n-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/i18n package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/i18n package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinobuilder-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/builder package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/builder package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinosketch-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/sketch package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/sketch package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinosketches-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/sketches package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/sketches package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clilegacybuildertypes-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/legacy/builder/types package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/legacy/builder/types package
+      
+    </span>
   </a>
   
 </li>
@@ -1418,35 +2061,55 @@
         
           <li class="md-nav__item">
   <a href="#change-in-board-details-response-grpc-and-json-output" class="md-nav__link">
-    Change in board details response (gRPC and JSON output)
+    <span class="md-ellipsis">
+      
+        Change in board details response (gRPC and JSON output)
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-of-behaviour-of-grpc-init-function" class="md-nav__link">
-    Change of behaviour of gRPC Init function
+    <span class="md-ellipsis">
+      
+        Change of behaviour of gRPC Init function
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removal-of-grpc-rescan-function" class="md-nav__link">
-    Removal of gRPC Rescan function
+    <span class="md-ellipsis">
+      
+        Removal of gRPC Rescan function
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-of-behaviour-of-grpc-updateindex-and-updatelibrariesindex-functions" class="md-nav__link">
-    Change of behaviour of gRPC UpdateIndex and UpdateLibrariesIndex functions
+    <span class="md-ellipsis">
+      
+        Change of behaviour of gRPC UpdateIndex and UpdateLibrariesIndex functions
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-rarely-used-golang-api" class="md-nav__link">
-    Removed rarely used golang API
+    <span class="md-ellipsis">
+      
+        Removed rarely used golang API
+      
+    </span>
   </a>
   
 </li>
@@ -1458,7 +2121,11 @@
       
         <li class="md-nav__item">
   <a href="#0180" class="md-nav__link">
-    0.18.0
+    <span class="md-ellipsis">
+      
+        0.18.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.18.0">
@@ -1466,21 +2133,33 @@
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-grpc-api-and-cli-json-output" class="md-nav__link">
-    Breaking changes in gRPC API and CLI JSON output.
+    <span class="md-ellipsis">
+      
+        Breaking changes in gRPC API and CLI JSON output.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-api-breaking-changes" class="md-nav__link">
-    gRPC API breaking changes
+    <span class="md-ellipsis">
+      
+        gRPC API breaking changes
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#arduino-cli-json-output-breaking-changes" class="md-nav__link">
-    arduino-cli JSON output breaking changes
+    <span class="md-ellipsis">
+      
+        arduino-cli JSON output breaking changes
+      
+    </span>
   </a>
   
 </li>
@@ -1492,7 +2171,11 @@
       
         <li class="md-nav__item">
   <a href="#0160" class="md-nav__link">
-    0.16.0
+    <span class="md-ellipsis">
+      
+        0.16.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.16.0">
@@ -1500,7 +2183,11 @@
         
           <li class="md-nav__item">
   <a href="#change-type-of-compilereqexportbinaries-message-in-grpc-interface" class="md-nav__link">
-    Change type of CompileReq.ExportBinaries message in gRPC interface
+    <span class="md-ellipsis">
+      
+        Change type of CompileReq.ExportBinaries message in gRPC interface
+      
+    </span>
   </a>
   
 </li>
@@ -1512,7 +2199,11 @@
       
         <li class="md-nav__item">
   <a href="#0150" class="md-nav__link">
-    0.15.0
+    <span class="md-ellipsis">
+      
+        0.15.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.15.0">
@@ -1520,7 +2211,11 @@
         
           <li class="md-nav__item">
   <a href="#rename-telemetry-settings-to-metrics" class="md-nav__link">
-    Rename telemetry settings to metrics
+    <span class="md-ellipsis">
+      
+        Rename telemetry settings to metrics
+      
+    </span>
   </a>
   
 </li>
@@ -1532,7 +2227,11 @@
       
         <li class="md-nav__item">
   <a href="#0140" class="md-nav__link">
-    0.14.0
+    <span class="md-ellipsis">
+      
+        0.14.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.14.0">
@@ -1540,35 +2239,55 @@
         
           <li class="md-nav__item">
   <a href="#changes-in-debug-command" class="md-nav__link">
-    Changes in debug command
+    <span class="md-ellipsis">
+      
+        Changes in debug command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#binaries-export-must-now-be-explicitly-specified" class="md-nav__link">
-    Binaries export must now be explicitly specified
+    <span class="md-ellipsis">
+      
+        Binaries export must now be explicitly specified
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#programmers-cant-be-listed-anymore-using-burn-bootloader-p-list" class="md-nav__link">
-    Programmers can't be listed anymore using burn-bootloader -P list
+    <span class="md-ellipsis">
+      
+        Programmers can't be listed anymore using burn-bootloader -P list
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#lib-install-git-url-and-zip-file-must-now-be-explicitly-enabled" class="md-nav__link">
-    lib install --git-url and --zip-file must now be explicitly enabled
+    <span class="md-ellipsis">
+      
+        lib install --git-url and --zip-file must now be explicitly enabled
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-behaviour-of-config-file-flag-with-config-commands" class="md-nav__link">
-    Change behaviour of --config-file flag with config commands
+    <span class="md-ellipsis">
+      
+        Change behaviour of --config-file flag with config commands
+      
+    </span>
   </a>
   
 </li>
@@ -1588,14 +2307,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../getting-started/" class="md-nav__link">
-        Getting started
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1603,14 +2334,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../command-line-completion/" class="md-nav__link">
-        Command line completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1618,14 +2361,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../CONTRIBUTING/" class="md-nav__link">
-        How to contribute
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to contribute
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1633,14 +2388,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../FAQ/" class="md-nav__link">
-        FAQ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1648,796 +2415,1562 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_8">
-          Command reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Command reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_8">
-          <span class="md-nav__icon md-icon"></span>
-          Command reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
           
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Command reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli/" class="md-nav__link">
-        arduino-cli
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arduino-cli
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board/" class="md-nav__link">
-        board
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_attach/" class="md-nav__link">
-        board attach
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board attach
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_details/" class="md-nav__link">
-        board details
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board details
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_list/" class="md-nav__link">
-        board list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_listall/" class="md-nav__link">
-        board listall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board listall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_search/" class="md-nav__link">
-        board search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_burn-bootloader/" class="md-nav__link">
-        burn-bootloader
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    burn-bootloader
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_cache/" class="md-nav__link">
-        cache
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_cache_clean/" class="md-nav__link">
-        cache clean
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache clean
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_compile/" class="md-nav__link">
-        compile
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compile
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_completion/" class="md-nav__link">
-        completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config/" class="md-nav__link">
-        config
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_dump/" class="md-nav__link">
-        config dump
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config dump
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_init/" class="md-nav__link">
-        config init
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config init
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_add/" class="md-nav__link">
-        config add
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config add
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_delete/" class="md-nav__link">
-        config delete
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config delete
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_get/" class="md-nav__link">
-        config get
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config get
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_remove/" class="md-nav__link">
-        config remove
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config remove
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_set/" class="md-nav__link">
-        config set
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config set
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core/" class="md-nav__link">
-        core
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_download/" class="md-nav__link">
-        core download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_install/" class="md-nav__link">
-        core install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_list/" class="md-nav__link">
-        core list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_search/" class="md-nav__link">
-        core search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_uninstall/" class="md-nav__link">
-        core uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_update-index/" class="md-nav__link">
-        core update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_upgrade/" class="md-nav__link">
-        core upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_daemon/" class="md-nav__link">
-        daemon
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    daemon
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_debug/" class="md-nav__link">
-        debug
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_debug_check/" class="md-nav__link">
-        debug check
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug check
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib/" class="md-nav__link">
-        lib
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_deps/" class="md-nav__link">
-        lib deps
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib deps
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_download/" class="md-nav__link">
-        lib download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_examples/" class="md-nav__link">
-        lib examples
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib examples
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_install/" class="md-nav__link">
-        lib install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_list/" class="md-nav__link">
-        lib list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_search/" class="md-nav__link">
-        lib search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_uninstall/" class="md-nav__link">
-        lib uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_update-index/" class="md-nav__link">
-        lib update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_upgrade/" class="md-nav__link">
-        lib upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_monitor/" class="md-nav__link">
-        monitor
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_outdated/" class="md-nav__link">
-        outdated
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    outdated
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch/" class="md-nav__link">
-        sketch
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch_archive/" class="md-nav__link">
-        sketch archive
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch archive
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch_new/" class="md-nav__link">
-        sketch new
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch new
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_update/" class="md-nav__link">
-        update
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    update
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_upgrade/" class="md-nav__link">
-        upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_upload/" class="md-nav__link">
-        upload
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upload
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_version/" class="md-nav__link">
-        version
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    version
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_9">
-          gRPC reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="gRPC reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_9">
-          <span class="md-nav__icon md-icon"></span>
-          gRPC reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
           
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    gRPC reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../rpc/commands/" class="md-nav__link">
-        commands
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    commands
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
-        Configuration
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2445,14 +3978,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../integration-options/" class="md-nav__link">
-        Integration options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2460,14 +4005,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-build-process/" class="md-nav__link">
-        Sketch build process
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch build process
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2475,14 +4032,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-specification/" class="md-nav__link">
-        Sketch specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2490,14 +4059,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-project-file/" class="md-nav__link">
-        Sketch project file
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch project file
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2505,14 +4086,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../library-specification/" class="md-nav__link">
-        Library specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2520,14 +4113,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../platform-specification/" class="md-nav__link">
-        Platform specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2535,14 +4140,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../pluggable-discovery-specification/" class="md-nav__link">
-        Pluggable discovery specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable discovery specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2550,14 +4167,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../pluggable-monitor-specification/" class="md-nav__link">
-        Pluggable monitor specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable monitor specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2565,14 +4194,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../package_index_json-specification/" class="md-nav__link">
-        Package index specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package index specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2580,62 +4221,108 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_20" type="checkbox" id="__nav_20" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_20">
-          Guides
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Guides" data-md-level="1">
-        <label class="md-nav__title" for="__nav_20">
-          <span class="md-nav__icon md-icon"></span>
-          Guides
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
           
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../guides/secure-boot/" class="md-nav__link">
-        Secure boot
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure boot
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../versioning/" class="md-nav__link">
-        Backward compatibility policy
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backward compatibility policy
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2654,7 +4341,6 @@
                   <div class="md-sidebar__inner">
                     
 
-
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
@@ -2670,7 +4356,11 @@
       
         <li class="md-nav__item">
   <a href="#104" class="md-nav__link">
-    1.0.4
+    <span class="md-ellipsis">
+      
+        1.0.4
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="1.0.4">
@@ -2678,14 +4368,22 @@
         
           <li class="md-nav__item">
   <a href="#the-build-cache-path-specified-with-compile-build-cache-path-or-build_cachepath-now-affects-also-sketches" class="md-nav__link">
-    The build cache path specified with compile --build-cache-path or build_cache.path now affects also sketches.
+    <span class="md-ellipsis">
+      
+        The build cache path specified with compile --build-cache-path or build_cache.path now affects also sketches.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#a-full-build-of-the-sketch-is-performed-if-a-build-path-is-specified-in-compile-build-path" class="md-nav__link">
-    A full build of the sketch is performed if a build path is specified in compile --build-path ....
+    <span class="md-ellipsis">
+      
+        A full build of the sketch is performed if a build path is specified in compile --build-path ....
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="A full build of the sketch is performed if a build path is specified in compile --build-path ....">
@@ -2693,7 +4391,11 @@
         
           <li class="md-nav__item">
   <a href="#compile-build-cache-path-is-deprecated" class="md-nav__link">
-    compile --build-cache-path is deprecated.
+    <span class="md-ellipsis">
+      
+        compile --build-cache-path is deprecated.
+      
+    </span>
   </a>
   
 </li>
@@ -2705,7 +4407,11 @@
         
           <li class="md-nav__item">
   <a href="#the-default-build_cachepath-has-been-moved-from-the-temp-folder-to-the-users-cache-folder" class="md-nav__link">
-    The default build_cache.path has been moved from the temp folder to the user's cache folder.
+    <span class="md-ellipsis">
+      
+        The default build_cache.path has been moved from the temp folder to the user's cache folder.
+      
+    </span>
   </a>
   
 </li>
@@ -2717,7 +4423,11 @@
       
         <li class="md-nav__item">
   <a href="#100" class="md-nav__link">
-    1.0.0
+    <span class="md-ellipsis">
+      
+        1.0.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="1.0.0">
@@ -2725,217 +4435,341 @@
         
           <li class="md-nav__item">
   <a href="#compile-build-cache-path-slightly-changed-directory-format" class="md-nav__link">
-    compile --build-cache-path slightly changed directory format
+    <span class="md-ellipsis">
+      
+        compile --build-cache-path slightly changed directory format
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configuration-file-now-supports-only-yaml-format" class="md-nav__link">
-    Configuration file now supports only YAML format.
+    <span class="md-ellipsis">
+      
+        Configuration file now supports only YAML format.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-setting-api-important-changes" class="md-nav__link">
-    gRPC Setting API important changes
+    <span class="md-ellipsis">
+      
+        gRPC Setting API important changes
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-importing-arduino-cli-as-a-library-now-requires-the-creation-of-a-grpc-service" class="md-nav__link">
-    golang: importing arduino-cli as a library now requires the creation of a gRPC service.
+    <span class="md-ellipsis">
+      
+        golang: importing arduino-cli as a library now requires the creation of a gRPC service.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#yaml-output-format-is-no-more-supported" class="md-nav__link">
-    YAML output format is no more supported
+    <span class="md-ellipsis">
+      
+        YAML output format is no more supported
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-the-type-field-has-been-renamed-to-types-in-the-ccarduinoclicommandsv1platformrelease-message" class="md-nav__link">
-    gRPC: The type field has been renamed to types in the cc.arduino.cli.commands.v1.PlatformRelease message.
+    <span class="md-ellipsis">
+      
+        gRPC: The type field has been renamed to types in the cc.arduino.cli.commands.v1.PlatformRelease message.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-type-field-has-been-renamed-to-types-in-the-json-output-including-a-platform-release" class="md-nav__link">
-    The type field has been renamed to types in the JSON output including a platform release.
+    <span class="md-ellipsis">
+      
+        The type field has been renamed to types in the JSON output including a platform release.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1compilerequestexport_binaries-changed-type" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.CompileRequest.export_binaries changed type.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.CompileRequest.export_binaries changed type.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#some-grpc-responses-messages-now-uses-the-oneof-clause" class="md-nav__link">
-    Some gRPC responses messages now uses the oneof clause.
+    <span class="md-ellipsis">
+      
+        Some gRPC responses messages now uses the oneof clause.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1updateindexresponse-and-updatelibrariesindexresponse-have-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.UpdateIndexResponse and UpdateLibrariesIndexResponse have changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.UpdateIndexResponse and UpdateLibrariesIndexResponse have changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1profile-message-has-been-removed-in-favor-of-sketchprofile" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.Profile message has been removed in favor of SketchProfile
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.Profile message has been removed in favor of SketchProfile
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1loadsketchresponse-message-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.LoadSketchResponse message has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.LoadSketchResponse message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#drop-support-for-builtintools" class="md-nav__link">
-    Drop support for builtin.tools
+    <span class="md-ellipsis">
+      
+        Drop support for builtin.tools
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1monitorrequest-message-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.MonitorRequest message has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.MonitorRequest message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#some-golang-modules-from-githubcomarduinoarduino-cli-have-been-made-private" class="md-nav__link">
-    Some golang modules from github.com/arduino/arduino-cli/* have been made private.
+    <span class="md-ellipsis">
+      
+        Some golang modules from github.com/arduino/arduino-cli/* have been made private.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cli-changed-json-output-for-some-lib-core-config-board-and-sketch-commands" class="md-nav__link">
-    CLI changed JSON output for some lib, core, config, board, and sketch commands.
+    <span class="md-ellipsis">
+      
+        CLI changed JSON output for some lib, core, config, board, and sketch commands.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#config-dump-no-longer-returns-default-configuration-values" class="md-nav__link">
-    config dump no longer returns default configuration values
+    <span class="md-ellipsis">
+      
+        config dump no longer returns default configuration values
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-response-ccarduinoclicommandsv1compileresponse-has-been-changed" class="md-nav__link">
-    The gRPC response cc.arduino.cli.commands.v1.CompileResponse has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC response cc.arduino.cli.commands.v1.CompileResponse has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-response-ccarduinoclicommandsv1uploadusingprogrammerresponse-and-ccarduinoclicommandsv1burnbootloaderresponse-has-been-changed" class="md-nav__link">
-    The gRPC response cc.arduino.cli.commands.v1.UploadUsingProgrammerResponse and cc.arduino.cli.commands.v1.BurnBootloaderResponse has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC response cc.arduino.cli.commands.v1.UploadUsingProgrammerResponse and cc.arduino.cli.commands.v1.BurnBootloaderResponse has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1platformrelease-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.PlatformRelease has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.PlatformRelease has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1platformsummary-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.PlatformSummary has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.PlatformSummary has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#core-list-now-returns-only-the-latest-version-that-can-be-installed" class="md-nav__link">
-    core list now returns only the latest version that can be installed.
+    <span class="md-ellipsis">
+      
+        core list now returns only the latest version that can be installed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#core-search-now-returns-the-latest-installable-version-of-a-core" class="md-nav__link">
-    core search now returns the latest installable version of a core.
+    <span class="md-ellipsis">
+      
+        core search now returns the latest installable version of a core.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#core-upgrade-and-core-install-will-install-the-latest-compatible-version" class="md-nav__link">
-    core upgrade and core install will install the latest compatible version.
+    <span class="md-ellipsis">
+      
+        core upgrade and core install will install the latest compatible version.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-service-ccarduinoclisettingsv1-has-been-removed-and-all-rpc-calls-have-been-migrated-to-ccarduinoclicommandsv1" class="md-nav__link">
-    gRPC service cc.arduino.cli.settings.v1 has been removed, and all RPC calls have been migrated to cc.arduino.cli.commands.v1
+    <span class="md-ellipsis">
+      
+        gRPC service cc.arduino.cli.settings.v1 has been removed, and all RPC calls have been migrated to cc.arduino.cli.commands.v1
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1librarysearchrequest-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.LibrarySearchRequest message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.LibrarySearchRequest message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cli-core-list-and-core-search-changed-json-output" class="md-nav__link">
-    CLI core list and core search changed JSON output.
+    <span class="md-ellipsis">
+      
+        CLI core list and core search changed JSON output.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1platformsearchresponse-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.PlatformSearchResponse message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.PlatformSearchResponse message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-grpc-api-ccarduinoclicommandsv1platformlist-platformlistrequest-and-platformlistresponse" class="md-nav__link">
-    Removed gRPC API: cc.arduino.cli.commands.v1.PlatformList, PlatformListRequest, and PlatformListResponse.
+    <span class="md-ellipsis">
+      
+        Removed gRPC API: cc.arduino.cli.commands.v1.PlatformList, PlatformListRequest, and PlatformListResponse.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1platform-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.Platform message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.Platform message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugging_supported-field-has-been-removed-from-grpc-ccarduinoclicommandsv1boarddetails-and-board-details-command-in-cli" class="md-nav__link">
-    debugging_supported field has been removed from gRPC cc.arduino.cli.commands.v1.BoardDetails and board details command in CLI
+    <span class="md-ellipsis">
+      
+        debugging_supported field has been removed from gRPC cc.arduino.cli.commands.v1.BoardDetails and board details command in CLI
+      
+    </span>
   </a>
   
 </li>
@@ -2947,7 +4781,11 @@
       
         <li class="md-nav__item">
   <a href="#0350" class="md-nav__link">
-    0.35.0
+    <span class="md-ellipsis">
+      
+        0.35.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.35.0">
@@ -2955,35 +4793,55 @@
         
           <li class="md-nav__item">
   <a href="#cli-debug-info-changed-json-output" class="md-nav__link">
-    CLI debug --info changed JSON output.
+    <span class="md-ellipsis">
+      
+        CLI debug --info changed JSON output.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1getdebugconfigresponse-message-has-been-changed" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.GetDebugConfigResponse message has been changed.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.GetDebugConfigResponse message has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-service-ccarduinoclidebugv1-moved-to-ccarduinoclicommandsv1" class="md-nav__link">
-    gRPC service cc.arduino.cli.debug.v1 moved to cc.arduino.cli.commands.v1.
+    <span class="md-ellipsis">
+      
+        gRPC service cc.arduino.cli.debug.v1 moved to cc.arduino.cli.commands.v1.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1boardlistwatchrequest-command-request-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.BoardListWatchRequest command request has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.BoardListWatchRequest command request has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1boardlistwatch-service-is-now-server-stream-only" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.BoardListWatch service is now server stream only.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.BoardListWatch service is now server stream only.
+      
+    </span>
   </a>
   
 </li>
@@ -2995,7 +4853,11 @@
       
         <li class="md-nav__item">
   <a href="#0340" class="md-nav__link">
-    0.34.0
+    <span class="md-ellipsis">
+      
+        0.34.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.34.0">
@@ -3003,42 +4865,66 @@
         
           <li class="md-nav__item">
   <a href="#the-grpc-ccarduinoclicommandsv1uploadrepsonse-command-response-has-been-changed" class="md-nav__link">
-    The gRPC cc.arduino.cli.commands.v1.UploadRepsonse command response has been changed.
+    <span class="md-ellipsis">
+      
+        The gRPC cc.arduino.cli.commands.v1.UploadRepsonse command response has been changed.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-clicommandsuploadupload-changed-signature" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/commands/upload.Upload changed signature
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/commands/upload.Upload changed signature
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-package-githubcomarduinoarduino-cliinventory-removed-from-public-api" class="md-nav__link">
-    golang package github.com/arduino/arduino-cli/inventory removed from public API
+    <span class="md-ellipsis">
+      
+        golang package github.com/arduino/arduino-cli/inventory removed from public API
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-list-watch-command-json-output-has-changed" class="md-nav__link">
-    board list --watch command JSON output has changed
+    <span class="md-ellipsis">
+      
+        board list --watch command JSON output has changed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updated-sketch-name-specifications" class="md-nav__link">
-    Updated sketch name specifications
+    <span class="md-ellipsis">
+      
+        Updated sketch name specifications
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-loadsketch-function-has-been-moved" class="md-nav__link">
-    golang API: LoadSketch function has been moved
+    <span class="md-ellipsis">
+      
+        golang API: LoadSketch function has been moved
+      
+    </span>
   </a>
   
 </li>
@@ -3050,7 +4936,11 @@
       
         <li class="md-nav__item">
   <a href="#0330" class="md-nav__link">
-    0.33.0
+    <span class="md-ellipsis">
+      
+        0.33.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.33.0">
@@ -3058,14 +4948,22 @@
         
           <li class="md-nav__item">
   <a href="#grpc-ccarduinoclicommandsv1compile-command-now-return-expanded-build_properties-by-default" class="md-nav__link">
-    gRPC cc.arduino.cli.commands.v1.Compile command now return expanded build_properties by default.
+    <span class="md-ellipsis">
+      
+        gRPC cc.arduino.cli.commands.v1.Compile command now return expanded build_properties by default.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compile-show-properties-now-return-the-expanded-build-properties" class="md-nav__link">
-    compile --show-properties now return the expanded build properties.
+    <span class="md-ellipsis">
+      
+        compile --show-properties now return the expanded build properties.
+      
+    </span>
   </a>
   
 </li>
@@ -3077,7 +4975,11 @@
       
         <li class="md-nav__item">
   <a href="#0322" class="md-nav__link">
-    0.32.2
+    <span class="md-ellipsis">
+      
+        0.32.2
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.32.2">
@@ -3085,7 +4987,11 @@
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-cliarduinocoresboardgetbuildproperties-changed-signature" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/arduino/cores/Board.GetBuildProperties changed signature
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/arduino/cores/Board.GetBuildProperties changed signature
+      
+    </span>
   </a>
   
 </li>
@@ -3097,7 +5003,11 @@
       
         <li class="md-nav__item">
   <a href="#0320" class="md-nav__link">
-    0.32.0
+    <span class="md-ellipsis">
+      
+        0.32.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.32.0">
@@ -3105,35 +5015,55 @@
         
           <li class="md-nav__item">
   <a href="#arduino-cli-doesnt-lookup-anymore-in-the-current-directory-for-configuration-file" class="md-nav__link">
-    arduino-cli doesn't lookup anymore in the current directory for configuration file.
+    <span class="md-ellipsis">
+      
+        arduino-cli doesn't lookup anymore in the current directory for configuration file.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#command-outdated-output-change" class="md-nav__link">
-    Command outdated output change
+    <span class="md-ellipsis">
+      
+        Command outdated output change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#command-compile-does-not-support-vid-pid-flag-anymore" class="md-nav__link">
-    Command compile does not support --vid-pid flag anymore
+    <span class="md-ellipsis">
+      
+        Command compile does not support --vid-pid flag anymore
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-cliarduinolibrarieslibrarylocationpriorityfor-removed" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/arduino/libraries/Library.LocationPriorityFor removed
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/arduino/libraries/Library.LocationPriorityFor removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-method-githubcomarduinoarduino-clicommandscoregetplatforms-renamed" class="md-nav__link">
-    golang API: method github.com/arduino/arduino-cli/commands/core/GetPlatforms renamed
+    <span class="md-ellipsis">
+      
+        golang API: method github.com/arduino/arduino-cli/commands/core/GetPlatforms renamed
+      
+    </span>
   </a>
   
 </li>
@@ -3145,7 +5075,11 @@
       
         <li class="md-nav__item">
   <a href="#0310" class="md-nav__link">
-    0.31.0
+    <span class="md-ellipsis">
+      
+        0.31.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.31.0">
@@ -3153,14 +5087,22 @@
         
           <li class="md-nav__item">
   <a href="#added-post_install-script-support-for-tools" class="md-nav__link">
-    Added post_install script support for tools
+    <span class="md-ellipsis">
+      
+        Added post_install script support for tools
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-methods-in-githubcomarduinoarduino-cliarduinocorespackagemanager-changed-signature" class="md-nav__link">
-    golang API: methods in github.com/arduino/arduino-cli/arduino/cores/packagemanager changed signature
+    <span class="md-ellipsis">
+      
+        golang API: methods in github.com/arduino/arduino-cli/arduino/cores/packagemanager changed signature
+      
+    </span>
   </a>
   
 </li>
@@ -3172,7 +5114,11 @@
       
         <li class="md-nav__item">
   <a href="#0300" class="md-nav__link">
-    0.30.0
+    <span class="md-ellipsis">
+      
+        0.30.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.30.0">
@@ -3180,63 +5126,99 @@
         
           <li class="md-nav__item">
   <a href="#sketch-name-validation" class="md-nav__link">
-    Sketch name validation
+    <span class="md-ellipsis">
+      
+        Sketch name validation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#daemon-cli-commands-ip-flag-removal" class="md-nav__link">
-    daemon CLI command's --ip flag removal
+    <span class="md-ellipsis">
+      
+        daemon CLI command's --ip flag removal
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-attach-cli-command-changed-behaviour" class="md-nav__link">
-    board attach CLI command changed behaviour
+    <span class="md-ellipsis">
+      
+        board attach CLI command changed behaviour
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1boardattach-grpc-interface-command-removal" class="md-nav__link">
-    cc.arduino.cli.commands.v1.BoardAttach gRPC interface command removal
+    <span class="md-ellipsis">
+      
+        cc.arduino.cli.commands.v1.BoardAttach gRPC interface command removal
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-methods-in-githubcomarduinoarduino-clicommandsupload-changed-return-type" class="md-nav__link">
-    golang API: methods in github.com/arduino/arduino-cli/commands/upload changed return type
+    <span class="md-ellipsis">
+      
+        golang API: methods in github.com/arduino/arduino-cli/commands/upload changed return type
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-methods-in-githubcomarduinoarduino-clicommandscompile-changed-signature" class="md-nav__link">
-    golang API: methods in github.com/arduino/arduino-cli/commands/compile changed signature
+    <span class="md-ellipsis">
+      
+        golang API: methods in github.com/arduino/arduino-cli/commands/compile changed signature
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-package-githubcomarduinoarduino-clicli-is-no-more-public" class="md-nav__link">
-    golang API: package github.com/arduino/arduino-cli/cli is no more public
+    <span class="md-ellipsis">
+      
+        golang API: package github.com/arduino/arduino-cli/cli is no more public
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-change-in-githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibrariesmanager" class="md-nav__link">
-    golang API change in github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager
+    <span class="md-ellipsis">
+      
+        golang API change in github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-change-in-githubcomarduinoarduino-clirduinocorespackagemanagerexplorer" class="md-nav__link">
-    golang API change in github.com/arduino/arduino-cli/rduino/cores/packagemanager.Explorer
+    <span class="md-ellipsis">
+      
+        golang API change in github.com/arduino/arduino-cli/rduino/cores/packagemanager.Explorer
+      
+    </span>
   </a>
   
 </li>
@@ -3248,7 +5230,11 @@
       
         <li class="md-nav__item">
   <a href="#0290" class="md-nav__link">
-    0.29.0
+    <span class="md-ellipsis">
+      
+        0.29.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.29.0">
@@ -3256,14 +5242,22 @@
         
           <li class="md-nav__item">
   <a href="#removed-grpc-api-ccarduinoclicommandsv1updatecorelibrariesindex-outdated-and-upgrade" class="md-nav__link">
-    Removed gRPC API: cc.arduino.cli.commands.v1.UpdateCoreLibrariesIndex, Outdated, and Upgrade
+    <span class="md-ellipsis">
+      
+        Removed gRPC API: cc.arduino.cli.commands.v1.UpdateCoreLibrariesIndex, Outdated, and Upgrade
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#changes-in-golang-functions-githubcomarduinoarduino-clicliinstanceinit-and-initwithprofile" class="md-nav__link">
-    Changes in golang functions github.com/arduino/arduino-cli/cli/instance.Init and InitWithProfile
+    <span class="md-ellipsis">
+      
+        Changes in golang functions github.com/arduino/arduino-cli/cli/instance.Init and InitWithProfile
+      
+    </span>
   </a>
   
 </li>
@@ -3275,7 +5269,11 @@
       
         <li class="md-nav__item">
   <a href="#0280" class="md-nav__link">
-    0.28.0
+    <span class="md-ellipsis">
+      
+        0.28.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.28.0">
@@ -3283,7 +5281,11 @@
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-libraries-name-handling" class="md-nav__link">
-    Breaking changes in libraries name handling
+    <span class="md-ellipsis">
+      
+        Breaking changes in libraries name handling
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Breaking changes in libraries name handling">
@@ -3291,29 +5293,45 @@
         
           <li class="md-nav__item">
   <a href="#grpc-message-ccarduinoclicommandsv1library-no-longer-has-real_name-field" class="md-nav__link">
-    gRPC message cc.arduino.cli.commands.v1.Library no longer has real_name field
+    <span class="md-ellipsis">
+      
+        gRPC message cc.arduino.cli.commands.v1.Library no longer has real_name field
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#machine-readable-lib-list-output-no-longer-has-real-name-field" class="md-nav__link">
-    Machine readable lib list output no longer has "real name" field
+    <span class="md-ellipsis">
+      
+        Machine readable lib list output no longer has "real name" field
+      
+    </span>
   </a>
   
-    <nav class="md-nav" aria-label="Machine readable lib list output no longer has "real name" field">
+    <nav class="md-nav" aria-label="Machine readable lib list output no longer has &#34;real name&#34; field">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#json" class="md-nav__link">
-    JSON
+    <span class="md-ellipsis">
+      
+        JSON
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#yaml" class="md-nav__link">
-    YAML
+    <span class="md-ellipsis">
+      
+        YAML
+      
+    </span>
   </a>
   
 </li>
@@ -3330,28 +5348,44 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibrariesmanagerinstall-removed-parameter-installlocation" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.Install removed parameter installLocation
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.Install removed parameter installLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibrariesmanagerfindbyreference-now-returns-a-list-of-libraries" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.FindByReference now returns a list of libraries.
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibrariesManager.FindByReference now returns a list of libraries.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinolibrarieslibrariesmanagerlibraryalternatives-removed" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibraryAlternatives removed
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/libraries/librariesmanager.LibraryAlternatives removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-updateindex-api-both-grpc-and-go-lang" class="md-nav__link">
-    Breaking changes in UpdateIndex API (both gRPC and go-lang)
+    <span class="md-ellipsis">
+      
+        Breaking changes in UpdateIndex API (both gRPC and go-lang)
+      
+    </span>
   </a>
   
 </li>
@@ -3363,7 +5397,11 @@
       
         <li class="md-nav__item">
   <a href="#0270" class="md-nav__link">
-    0.27.0
+    <span class="md-ellipsis">
+      
+        0.27.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.27.0">
@@ -3371,49 +5409,77 @@
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-golang-api-githubcomarduinoarduino-cliarduinocorespackagemanagerpackagemanager" class="md-nav__link">
-    Breaking changes in golang API github.com/arduino/arduino-cli/arduino/cores/packagemanager.PackageManager
+    <span class="md-ellipsis">
+      
+        Breaking changes in golang API github.com/arduino/arduino-cli/arduino/cores/packagemanager.PackageManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#some-grpc-mapped-methods-now-accepts-the-grpc-request-instead-of-the-instance-id-as-parameter" class="md-nav__link">
-    Some gRPC-mapped methods now accepts the gRPC request instead of the instance ID as parameter
+    <span class="md-ellipsis">
+      
+        Some gRPC-mapped methods now accepts the gRPC request instead of the instance ID as parameter
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-detection-of-arduino-ide-bundling" class="md-nav__link">
-    Removed detection of Arduino IDE bundling
+    <span class="md-ellipsis">
+      
+        Removed detection of Arduino IDE bundling
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-enumeration-renamed-enum-value-in-ccarduinoclicommandsv1librarylocation" class="md-nav__link">
-    gRPC enumeration renamed enum value in cc.arduino.cli.commands.v1.LibraryLocation
+    <span class="md-ellipsis">
+      
+        gRPC enumeration renamed enum value in cc.arduino.cli.commands.v1.LibraryLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#go-lang-api-change-in-librarymanager" class="md-nav__link">
-    go-lang API change in LibraryManager
+    <span class="md-ellipsis">
+      
+        go-lang API change in LibraryManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#go-lang-functions-changes-in-githubcomarduinoarduino-cliconfiguration" class="md-nav__link">
-    go-lang functions changes in github.com/arduino/arduino-cli/configuration
+    <span class="md-ellipsis">
+      
+        go-lang functions changes in github.com/arduino/arduino-cli/configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-utilsfeedstreamto-and-utilsconsumestreamfrom" class="md-nav__link">
-    Removed utils.FeedStreamTo and utils.ConsumeStreamFrom
+    <span class="md-ellipsis">
+      
+        Removed utils.FeedStreamTo and utils.ConsumeStreamFrom
+      
+    </span>
   </a>
   
 </li>
@@ -3425,7 +5491,11 @@
       
         <li class="md-nav__item">
   <a href="#0260" class="md-nav__link">
-    0.26.0
+    <span class="md-ellipsis">
+      
+        0.26.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.26.0">
@@ -3433,21 +5503,33 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicommandsdownloadtoolrelease-and-installtoolrelease-functions-have-been-removed" class="md-nav__link">
-    github.com/arduino/arduino-cli/commands.DownloadToolRelease, and InstallToolRelease functions have been removed
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/commands.DownloadToolRelease, and InstallToolRelease functions have been removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicommandsoutdated-and-upgrade-functions-have-been-moved" class="md-nav__link">
-    github.com/arduino/arduino-cli/commands.Outdated and Upgrade functions have been moved
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/commands.Outdated and Upgrade functions have been moved
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduino-cliarduinocorespackagemanagerpackagemanager-methods-and-fields-change" class="md-nav__link">
-    github.com/arduino-cli/arduino/cores/packagemanager.PackageManager methods and fields change
+    <span class="md-ellipsis">
+      
+        github.com/arduino-cli/arduino/cores/packagemanager.PackageManager methods and fields change
+      
+    </span>
   </a>
   
 </li>
@@ -3459,7 +5541,11 @@
       
         <li class="md-nav__item">
   <a href="#0250" class="md-nav__link">
-    0.25.0
+    <span class="md-ellipsis">
+      
+        0.25.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.25.0">
@@ -3467,7 +5553,11 @@
         
           <li class="md-nav__item">
   <a href="#go-lang-function-githubcomarduinoarduino-cliarduinoutilsfeedstreamto-has-been-changed" class="md-nav__link">
-    go-lang function github.com/arduino/arduino-cli/arduino/utils.FeedStreamTo has been changed
+    <span class="md-ellipsis">
+      
+        go-lang function github.com/arduino/arduino-cli/arduino/utils.FeedStreamTo has been changed
+      
+    </span>
   </a>
   
 </li>
@@ -3479,7 +5569,11 @@
       
         <li class="md-nav__item">
   <a href="#0240" class="md-nav__link">
-    0.24.0
+    <span class="md-ellipsis">
+      
+        0.24.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.24.0">
@@ -3487,7 +5581,11 @@
         
           <li class="md-nav__item">
   <a href="#grpc-monitor-service-and-related-grpc-calls-have-been-removed" class="md-nav__link">
-    gRPC Monitor service and related gRPC calls have been removed
+    <span class="md-ellipsis">
+      
+        gRPC Monitor service and related gRPC calls have been removed
+      
+    </span>
   </a>
   
 </li>
@@ -3499,7 +5597,11 @@
       
         <li class="md-nav__item">
   <a href="#0230" class="md-nav__link">
-    0.23.0
+    <span class="md-ellipsis">
+      
+        0.23.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.23.0">
@@ -3507,28 +5609,44 @@
         
           <li class="md-nav__item">
   <a href="#arduino-ide-builtin-libraries-are-now-excluded-from-the-build-when-running-arduino-cli-standalone" class="md-nav__link">
-    Arduino IDE builtin libraries are now excluded from the build when running arduino-cli standalone
+    <span class="md-ellipsis">
+      
+        Arduino IDE builtin libraries are now excluded from the build when running arduino-cli standalone
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-changes-in-message-ccarduinoclicommandsv1platformreference" class="md-nav__link">
-    gRPC: Changes in message cc.arduino.cli.commands.v1.PlatformReference
+    <span class="md-ellipsis">
+      
+        gRPC: Changes in message cc.arduino.cli.commands.v1.PlatformReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-githubcomarduinoarduino-clicliglobalsdefaultindexurl-has-been-moved-under-githubcomarduinoarduino-cliarduinoglobals" class="md-nav__link">
-    golang API: github.com/arduino/arduino-cli/cli/globals.DefaultIndexURL has been moved under github.com/arduino/arduino-cli/arduino/globals
+    <span class="md-ellipsis">
+      
+        golang API: github.com/arduino/arduino-cli/cli/globals.DefaultIndexURL has been moved under github.com/arduino/arduino-cli/arduino/globals
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#golang-api-packagemanagerdownloadplatformrelease-no-longer-need-label-parameter" class="md-nav__link">
-    golang API: PackageManager.DownloadPlatformRelease no longer need label parameter
+    <span class="md-ellipsis">
+      
+        golang API: PackageManager.DownloadPlatformRelease no longer need label parameter
+      
+    </span>
   </a>
   
 </li>
@@ -3540,7 +5658,11 @@
       
         <li class="md-nav__item">
   <a href="#0220" class="md-nav__link">
-    0.22.0
+    <span class="md-ellipsis">
+      
+        0.22.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.22.0">
@@ -3548,77 +5670,121 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinomultipleboardsdetectederror-field-changed-type" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino.MultipleBoardsDetectedError field changed type
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino.MultipleBoardsDetectedError field changed type
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#function-githubcomarduinoarduino-clicommandsuploaddetectconnectedboard-has-been-removed" class="md-nav__link">
-    Function github.com/arduino/arduino-cli/commands/upload.DetectConnectedBoard(...) has been removed
+    <span class="md-ellipsis">
+      
+        Function github.com/arduino/arduino-cli/commands/upload.DetectConnectedBoard(...) has been removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#function-argumentsgetdiscoveryport-has-been-removed" class="md-nav__link">
-    Function arguments.GetDiscoveryPort(...) has been removed
+    <span class="md-ellipsis">
+      
+        Function arguments.GetDiscoveryPort(...) has been removed
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-address-parameter-has-been-removed-from-commandssupporteduserfieldsrequest" class="md-nav__link">
-    gRPC: address parameter has been removed from commands.SupportedUserFieldsRequest
+    <span class="md-ellipsis">
+      
+        gRPC: address parameter has been removed from commands.SupportedUserFieldsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#the-content-of-package-githubcomarduinoarduino-clihttpclient-has-been-moved-to-a-different-path" class="md-nav__link">
-    The content of package github.com/arduino/arduino-cli/httpclient has been moved to a different path
+    <span class="md-ellipsis">
+      
+        The content of package github.com/arduino/arduino-cli/httpclient has been moved to a different path
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandsdownloadprogresscb-and-commandstaskprogresscb-have-been-moved-to-package-githubcomarduinoarduino-clirpcccarduinoclicommandsv1" class="md-nav__link">
-    commands.DownloadProgressCB and commands.TaskProgressCB have been moved to package github.com/arduino/arduino-cli/rpc/cc/arduino/cli/commands/v1
+    <span class="md-ellipsis">
+      
+        commands.DownloadProgressCB and commands.TaskProgressCB have been moved to package github.com/arduino/arduino-cli/rpc/cc/arduino/cli/commands/v1
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandsgetdownloaderconfig-has-been-moved-to-package-githubcomarduinoarduino-cliarduinohttpclient" class="md-nav__link">
-    commands.GetDownloaderConfig has been moved to package github.com/arduino/arduino-cli/arduino/httpclient
+    <span class="md-ellipsis">
+      
+        commands.GetDownloaderConfig has been moved to package github.com/arduino/arduino-cli/arduino/httpclient
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandsdownload-has-been-removed-and-replaced-by-githubcomarduinoarduino-cliarduinohttpclientdownloadfile" class="md-nav__link">
-    commands.Download has been removed and replaced by github.com/arduino/arduino-cli/arduino/httpclient.DownloadFile
+    <span class="md-ellipsis">
+      
+        commands.Download has been removed and replaced by github.com/arduino/arduino-cli/arduino/httpclient.DownloadFile
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#packagemanagerpackagemanagerdownloadtoolrelease-packagemanagerpackagemanagerdownloadplatformrelease-and-resourcesdownloadresourcedownload-functions-change-signature-and-behaviour" class="md-nav__link">
-    packagemanager.PackageManager.DownloadToolRelease, packagemanager.PackageManager.DownloadPlatformRelease, and resources.DownloadResource.Download functions change signature and behaviour
+    <span class="md-ellipsis">
+      
+        packagemanager.PackageManager.DownloadToolRelease, packagemanager.PackageManager.DownloadPlatformRelease, and resources.DownloadResource.Download functions change signature and behaviour
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#packagemanagerload-functions-now-returns-error-instead-of-statusstatus" class="md-nav__link">
-    packagemanager.Load* functions now returns error instead of *status.Status
+    <span class="md-ellipsis">
+      
+        packagemanager.Load* functions now returns error instead of *status.Status
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-error-return-from-discoverynew-function" class="md-nav__link">
-    Removed error return from discovery.New(...) function
+    <span class="md-ellipsis">
+      
+        Removed error return from discovery.New(...) function
+      
+    </span>
   </a>
   
 </li>
@@ -3630,7 +5796,11 @@
       
         <li class="md-nav__item">
   <a href="#0210" class="md-nav__link">
-    0.21.0
+    <span class="md-ellipsis">
+      
+        0.21.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.21.0">
@@ -3638,56 +5808,88 @@
         
           <li class="md-nav__item">
   <a href="#packagemanagernewpackagemanager-function-change" class="md-nav__link">
-    packagemanager.NewPackageManager function change
+    <span class="md-ellipsis">
+      
+        packagemanager.NewPackageManager function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandscreate-function-change" class="md-nav__link">
-    commands.Create function change
+    <span class="md-ellipsis">
+      
+        commands.Create function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#commandscompile-function-change" class="md-nav__link">
-    commands.Compile function change
+    <span class="md-ellipsis">
+      
+        commands.Compile function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicliargumentsparsereferences-function-change" class="md-nav__link">
-    github.com/arduino/arduino-cli/cli/arguments.ParseReferences function change
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/cli/arguments.ParseReferences function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clicliargumentsparsereference-function-change" class="md-nav__link">
-    github.com/arduino/arduino-cli/cli/arguments.ParseReference function change
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/cli/arguments.ParseReference function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliexecutilsnewprocess-and-executilsnewprocessfrompath-function-change" class="md-nav__link">
-    github.com/arduino/arduino-cli/executils.NewProcess and executils.NewProcessFromPath function change
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/executils.NewProcess and executils.NewProcessFromPath function change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clii18ninit-now-requires-an-empty-string-to-be-passed-for-autodetection-of-locale" class="md-nav__link">
-    github.com/arduino/arduino-cli/i18n.Init(...) now requires an empty string to be passed for autodetection of locale
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/i18n.Init(...) now requires an empty string to be passed for autodetection of locale
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clilegacyi18n-module-has-been-removed-in-particular-the-i18nlogger" class="md-nav__link">
-    github.com/arduino/arduino-cli/legacy/i18n module has been removed (in particular the i18n.Logger)
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/legacy/i18n module has been removed (in particular the i18n.Logger)
+      
+    </span>
   </a>
   
 </li>
@@ -3699,7 +5901,11 @@
       
         <li class="md-nav__item">
   <a href="#0200" class="md-nav__link">
-    0.20.0
+    <span class="md-ellipsis">
+      
+        0.20.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.20.0">
@@ -3707,21 +5913,33 @@
         
           <li class="md-nav__item">
   <a href="#board-details-arguments-change" class="md-nav__link">
-    board details arguments change
+    <span class="md-ellipsis">
+      
+        board details arguments change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-attach-arguments-change" class="md-nav__link">
-    board attach arguments change
+    <span class="md-ellipsis">
+      
+        board attach arguments change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#-timeout-flag-in-board-list-command-has-been-replaced-by-discovery-timeout" class="md-nav__link">
-    --timeout flag in board list command has been replaced by --discovery-timeout
+    <span class="md-ellipsis">
+      
+        --timeout flag in board list command has been replaced by --discovery-timeout
+      
+    </span>
   </a>
   
 </li>
@@ -3733,7 +5951,11 @@
       
         <li class="md-nav__item">
   <a href="#0190" class="md-nav__link">
-    0.19.0
+    <span class="md-ellipsis">
+      
+        0.19.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.19.0">
@@ -3741,28 +5963,44 @@
         
           <li class="md-nav__item">
   <a href="#board-list-command-json-output-change" class="md-nav__link">
-    board list command JSON output change
+    <span class="md-ellipsis">
+      
+        board list command JSON output change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-interface-debugconfigrequest-uploadrequest-uploadusingprogrammerrequest-burnbootloaderrequest-detectedport-field-changes" class="md-nav__link">
-    gRPC interface DebugConfigRequest, UploadRequest, UploadUsingProgrammerRequest, BurnBootloaderRequest, DetectedPort field changes
+    <span class="md-ellipsis">
+      
+        gRPC interface DebugConfigRequest, UploadRequest, UploadUsingProgrammerRequest, BurnBootloaderRequest, DetectedPort field changes
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-interface-boardlistitem-change" class="md-nav__link">
-    gRPC interface BoardListItem change
+    <span class="md-ellipsis">
+      
+        gRPC interface BoardListItem change
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-public-library-interface" class="md-nav__link">
-    Change public library interface
+    <span class="md-ellipsis">
+      
+        Change public library interface
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Change public library interface">
@@ -3770,35 +6008,55 @@
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clii18n-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/i18n package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/i18n package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinobuilder-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/builder package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/builder package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinosketch-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/sketch package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/sketch package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-cliarduinosketches-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/arduino/sketches package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/arduino/sketches package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#githubcomarduinoarduino-clilegacybuildertypes-package" class="md-nav__link">
-    github.com/arduino/arduino-cli/legacy/builder/types package
+    <span class="md-ellipsis">
+      
+        github.com/arduino/arduino-cli/legacy/builder/types package
+      
+    </span>
   </a>
   
 </li>
@@ -3810,35 +6068,55 @@
         
           <li class="md-nav__item">
   <a href="#change-in-board-details-response-grpc-and-json-output" class="md-nav__link">
-    Change in board details response (gRPC and JSON output)
+    <span class="md-ellipsis">
+      
+        Change in board details response (gRPC and JSON output)
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-of-behaviour-of-grpc-init-function" class="md-nav__link">
-    Change of behaviour of gRPC Init function
+    <span class="md-ellipsis">
+      
+        Change of behaviour of gRPC Init function
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removal-of-grpc-rescan-function" class="md-nav__link">
-    Removal of gRPC Rescan function
+    <span class="md-ellipsis">
+      
+        Removal of gRPC Rescan function
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-of-behaviour-of-grpc-updateindex-and-updatelibrariesindex-functions" class="md-nav__link">
-    Change of behaviour of gRPC UpdateIndex and UpdateLibrariesIndex functions
+    <span class="md-ellipsis">
+      
+        Change of behaviour of gRPC UpdateIndex and UpdateLibrariesIndex functions
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#removed-rarely-used-golang-api" class="md-nav__link">
-    Removed rarely used golang API
+    <span class="md-ellipsis">
+      
+        Removed rarely used golang API
+      
+    </span>
   </a>
   
 </li>
@@ -3850,7 +6128,11 @@
       
         <li class="md-nav__item">
   <a href="#0180" class="md-nav__link">
-    0.18.0
+    <span class="md-ellipsis">
+      
+        0.18.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.18.0">
@@ -3858,21 +6140,33 @@
         
           <li class="md-nav__item">
   <a href="#breaking-changes-in-grpc-api-and-cli-json-output" class="md-nav__link">
-    Breaking changes in gRPC API and CLI JSON output.
+    <span class="md-ellipsis">
+      
+        Breaking changes in gRPC API and CLI JSON output.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#grpc-api-breaking-changes" class="md-nav__link">
-    gRPC API breaking changes
+    <span class="md-ellipsis">
+      
+        gRPC API breaking changes
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#arduino-cli-json-output-breaking-changes" class="md-nav__link">
-    arduino-cli JSON output breaking changes
+    <span class="md-ellipsis">
+      
+        arduino-cli JSON output breaking changes
+      
+    </span>
   </a>
   
 </li>
@@ -3884,7 +6178,11 @@
       
         <li class="md-nav__item">
   <a href="#0160" class="md-nav__link">
-    0.16.0
+    <span class="md-ellipsis">
+      
+        0.16.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.16.0">
@@ -3892,7 +6190,11 @@
         
           <li class="md-nav__item">
   <a href="#change-type-of-compilereqexportbinaries-message-in-grpc-interface" class="md-nav__link">
-    Change type of CompileReq.ExportBinaries message in gRPC interface
+    <span class="md-ellipsis">
+      
+        Change type of CompileReq.ExportBinaries message in gRPC interface
+      
+    </span>
   </a>
   
 </li>
@@ -3904,7 +6206,11 @@
       
         <li class="md-nav__item">
   <a href="#0150" class="md-nav__link">
-    0.15.0
+    <span class="md-ellipsis">
+      
+        0.15.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.15.0">
@@ -3912,7 +6218,11 @@
         
           <li class="md-nav__item">
   <a href="#rename-telemetry-settings-to-metrics" class="md-nav__link">
-    Rename telemetry settings to metrics
+    <span class="md-ellipsis">
+      
+        Rename telemetry settings to metrics
+      
+    </span>
   </a>
   
 </li>
@@ -3924,7 +6234,11 @@
       
         <li class="md-nav__item">
   <a href="#0140" class="md-nav__link">
-    0.14.0
+    <span class="md-ellipsis">
+      
+        0.14.0
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="0.14.0">
@@ -3932,35 +6246,55 @@
         
           <li class="md-nav__item">
   <a href="#changes-in-debug-command" class="md-nav__link">
-    Changes in debug command
+    <span class="md-ellipsis">
+      
+        Changes in debug command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#binaries-export-must-now-be-explicitly-specified" class="md-nav__link">
-    Binaries export must now be explicitly specified
+    <span class="md-ellipsis">
+      
+        Binaries export must now be explicitly specified
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#programmers-cant-be-listed-anymore-using-burn-bootloader-p-list" class="md-nav__link">
-    Programmers can't be listed anymore using burn-bootloader -P list
+    <span class="md-ellipsis">
+      
+        Programmers can't be listed anymore using burn-bootloader -P list
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#lib-install-git-url-and-zip-file-must-now-be-explicitly-enabled" class="md-nav__link">
-    lib install --git-url and --zip-file must now be explicitly enabled
+    <span class="md-ellipsis">
+      
+        lib install --git-url and --zip-file must now be explicitly enabled
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#change-behaviour-of-config-file-flag-with-config-commands" class="md-nav__link">
-    Change behaviour of --config-file flag with config commands
+    <span class="md-ellipsis">
+      
+        Change behaviour of --config-file flag with config commands
+      
+    </span>
   </a>
   
 </li>
@@ -3978,16 +6312,19 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
                 
-                  <a href="https://github.com/arduino/arduino-cli/blob/master/docs/UPGRADING.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                <h1 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">&para;</a></h1>
+                  
+
+
+  
+  
+
+
+<h1 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">&para;</a></h1>
 <p>Here you can find a list of migration guides to handle breaking changes, deprecations, and bugfixes that may cause
 problems between releases of the CLI.</p>
 <h2 id="104">1.0.4<a class="headerlink" href="#104" title="Permanent link">&para;</a></h2>
@@ -6511,73 +8848,45 @@ been added to enable them.</p>
 <p>To create a new config file with <code>config init</code> one must now use <code>--dest-dir</code> or the new <code>--dest-file</code> flags. Previously
 the config file would always be overwritten by this command, now it fails if the it already exists, to force the
 previous behaviour the user must set the <code>--overwrite</code> flag.</p>
-                
-              
-              
-                
 
 
-              
-            </article>
-          </div>
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid" aria-label="Footer">
-      
-        
-        <a href="../installation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Installation" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              Installation
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: Getting started" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              Getting started
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-          <div class="md-footer-copyright__highlight">
-            Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
-          </div>
-        
-        
-          Made with
-          <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-            Material for MkDocs
-          </a>
-        
-        
-      </div>
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
       
     </div>
   </div>
@@ -6587,10 +8896,15 @@ previous behaviour the user must set the <code>--overwrite</code> flag.</p>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.fcfe8b6d.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.b1047164.min.js"></script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

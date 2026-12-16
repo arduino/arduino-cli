@@ -10,11 +10,20 @@
       
       
       
-      
         <link rel="canonical" href="https://arduino.github.io/arduino-cli/dev/rpc/commands/">
       
+      
+        <link rel="prev" href="../../commands/arduino-cli_version/">
+      
+      
+        <link rel="next" href="../../configuration/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -22,31 +31,31 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.a57b2b03.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#009485">
-        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
-    
-    
-    
-      
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
-      
-    
-    
-    
-    
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
     
     
@@ -58,10 +67,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="teal" data-md-color-accent="orange">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
   
-    
-    <script>function __prefix(e){return new URL("../..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -78,9 +85,16 @@
       
     </div>
     
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Arduino CLI" class="md-header__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
       
@@ -88,7 +102,8 @@
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -107,49 +122,57 @@
       </div>
     </div>
     
-    
-    
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
       
-<div class="md-search" data-md-component="search" role="dialog">
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
-        
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -179,6 +202,7 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Arduino CLI" class="md-nav__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
@@ -190,11 +214,10 @@
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -206,14 +229,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -221,14 +256,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../installation/" class="md-nav__link">
-        Installation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -236,14 +283,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../UPGRADING/" class="md-nav__link">
-        Upgrading
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -251,14 +310,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../getting-started/" class="md-nav__link">
-        Getting started
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -266,14 +337,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../command-line-completion/" class="md-nav__link">
-        Command line completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -281,14 +364,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../CONTRIBUTING/" class="md-nav__link">
-        How to contribute
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to contribute
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -296,14 +391,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../FAQ/" class="md-nav__link">
-        FAQ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -311,794 +418,1559 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_8">
-          Command reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Command reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_8">
-          <span class="md-nav__icon md-icon"></span>
-          Command reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
           
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Command reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli/" class="md-nav__link">
-        arduino-cli
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arduino-cli
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_board/" class="md-nav__link">
-        board
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_board_attach/" class="md-nav__link">
-        board attach
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board attach
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_board_details/" class="md-nav__link">
-        board details
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board details
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_board_list/" class="md-nav__link">
-        board list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_board_listall/" class="md-nav__link">
-        board listall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board listall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_board_search/" class="md-nav__link">
-        board search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_burn-bootloader/" class="md-nav__link">
-        burn-bootloader
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    burn-bootloader
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_cache/" class="md-nav__link">
-        cache
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_cache_clean/" class="md-nav__link">
-        cache clean
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache clean
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_compile/" class="md-nav__link">
-        compile
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compile
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_completion/" class="md-nav__link">
-        completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config/" class="md-nav__link">
-        config
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_dump/" class="md-nav__link">
-        config dump
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config dump
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_init/" class="md-nav__link">
-        config init
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config init
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_add/" class="md-nav__link">
-        config add
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config add
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_delete/" class="md-nav__link">
-        config delete
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config delete
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_get/" class="md-nav__link">
-        config get
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config get
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_remove/" class="md-nav__link">
-        config remove
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config remove
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_config_set/" class="md-nav__link">
-        config set
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config set
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core/" class="md-nav__link">
-        core
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_download/" class="md-nav__link">
-        core download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_install/" class="md-nav__link">
-        core install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_list/" class="md-nav__link">
-        core list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_search/" class="md-nav__link">
-        core search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_uninstall/" class="md-nav__link">
-        core uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_update-index/" class="md-nav__link">
-        core update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_core_upgrade/" class="md-nav__link">
-        core upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_daemon/" class="md-nav__link">
-        daemon
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    daemon
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_debug/" class="md-nav__link">
-        debug
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_debug_check/" class="md-nav__link">
-        debug check
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug check
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib/" class="md-nav__link">
-        lib
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_deps/" class="md-nav__link">
-        lib deps
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib deps
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_download/" class="md-nav__link">
-        lib download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_examples/" class="md-nav__link">
-        lib examples
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib examples
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_install/" class="md-nav__link">
-        lib install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_list/" class="md-nav__link">
-        lib list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_search/" class="md-nav__link">
-        lib search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_uninstall/" class="md-nav__link">
-        lib uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_update-index/" class="md-nav__link">
-        lib update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_lib_upgrade/" class="md-nav__link">
-        lib upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_monitor/" class="md-nav__link">
-        monitor
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_outdated/" class="md-nav__link">
-        outdated
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    outdated
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_sketch/" class="md-nav__link">
-        sketch
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_sketch_archive/" class="md-nav__link">
-        sketch archive
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch archive
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_sketch_new/" class="md-nav__link">
-        sketch new
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch new
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_update/" class="md-nav__link">
-        update
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    update
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_upgrade/" class="md-nav__link">
-        upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_upload/" class="md-nav__link">
-        upload
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upload
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../commands/arduino-cli_version/" class="md-nav__link">
-        version
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    version
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_9">
-          gRPC reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="gRPC reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_9">
-          <span class="md-nav__icon md-icon"></span>
-          gRPC reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
           
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    gRPC reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
   
   
     
+  
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          commands
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    commands
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        commands
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    commands
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-
 
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
@@ -1115,14 +1987,22 @@
       
         <li class="md-nav__item">
   <a href="#table-of-contents" class="md-nav__link">
-    Table of Contents
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1commonproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/common.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/common.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/common.proto">
@@ -1130,175 +2010,275 @@
         
           <li class="md-nav__item">
   <a href="#board" class="md-nav__link">
-    Board
+    <span class="md-ellipsis">
+      
+        Board
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogress" class="md-nav__link">
-    DownloadProgress
+    <span class="md-ellipsis">
+      
+        DownloadProgress
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogressend" class="md-nav__link">
-    DownloadProgressEnd
+    <span class="md-ellipsis">
+      
+        DownloadProgressEnd
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogressstart" class="md-nav__link">
-    DownloadProgressStart
+    <span class="md-ellipsis">
+      
+        DownloadProgressStart
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogressupdate" class="md-nav__link">
-    DownloadProgressUpdate
+    <span class="md-ellipsis">
+      
+        DownloadProgressUpdate
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#helpresources" class="md-nav__link">
-    HelpResources
+    <span class="md-ellipsis">
+      
+        HelpResources
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#installedplatformreference" class="md-nav__link">
-    InstalledPlatformReference
+    <span class="md-ellipsis">
+      
+        InstalledPlatformReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#instance" class="md-nav__link">
-    Instance
+    <span class="md-ellipsis">
+      
+        Instance
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#missingprogrammererror" class="md-nav__link">
-    MissingProgrammerError
+    <span class="md-ellipsis">
+      
+        MissingProgrammerError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportconfiguration" class="md-nav__link">
-    MonitorPortConfiguration
+    <span class="md-ellipsis">
+      
+        MonitorPortConfiguration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportsetting" class="md-nav__link">
-    MonitorPortSetting
+    <span class="md-ellipsis">
+      
+        MonitorPortSetting
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platform" class="md-nav__link">
-    Platform
+    <span class="md-ellipsis">
+      
+        Platform
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformlibrarydependency" class="md-nav__link">
-    PlatformLibraryDependency
+    <span class="md-ellipsis">
+      
+        PlatformLibraryDependency
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformmetadata" class="md-nav__link">
-    PlatformMetadata
+    <span class="md-ellipsis">
+      
+        PlatformMetadata
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformrelease" class="md-nav__link">
-    PlatformRelease
+    <span class="md-ellipsis">
+      
+        PlatformRelease
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsummary" class="md-nav__link">
-    PlatformSummary
+    <span class="md-ellipsis">
+      
+        PlatformSummary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsummaryreleasesentry" class="md-nav__link">
-    PlatformSummary.ReleasesEntry
+    <span class="md-ellipsis">
+      
+        PlatformSummary.ReleasesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibraryreference" class="md-nav__link">
-    ProfileLibraryReference
+    <span class="md-ellipsis">
+      
+        ProfileLibraryReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibraryreferenceindexlibrary" class="md-nav__link">
-    ProfileLibraryReference.IndexLibrary
+    <span class="md-ellipsis">
+      
+        ProfileLibraryReference.IndexLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibraryreferencelocallibrary" class="md-nav__link">
-    ProfileLibraryReference.LocalLibrary
+    <span class="md-ellipsis">
+      
+        ProfileLibraryReference.LocalLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profileplatformreference" class="md-nav__link">
-    ProfilePlatformReference
+    <span class="md-ellipsis">
+      
+        ProfilePlatformReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#programmer" class="md-nav__link">
-    Programmer
+    <span class="md-ellipsis">
+      
+        Programmer
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#sketch" class="md-nav__link">
-    Sketch
+    <span class="md-ellipsis">
+      
+        Sketch
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#sketchprofile" class="md-nav__link">
-    SketchProfile
+    <span class="md-ellipsis">
+      
+        SketchProfile
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#taskprogress" class="md-nav__link">
-    TaskProgress
+    <span class="md-ellipsis">
+      
+        TaskProgress
+      
+    </span>
   </a>
   
 </li>
@@ -1310,7 +2290,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1portproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/port.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/port.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/port.proto">
@@ -1318,14 +2302,22 @@
         
           <li class="md-nav__item">
   <a href="#port" class="md-nav__link">
-    Port
+    <span class="md-ellipsis">
+      
+        Port
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#portpropertiesentry" class="md-nav__link">
-    Port.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        Port.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
@@ -1337,7 +2329,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1boardproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/board.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/board.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/board.proto">
@@ -1345,168 +2341,264 @@
         
           <li class="md-nav__item">
   <a href="#boarddetailsrequest" class="md-nav__link">
-    BoardDetailsRequest
+    <span class="md-ellipsis">
+      
+        BoardDetailsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boarddetailsresponse" class="md-nav__link">
-    BoardDetailsResponse
+    <span class="md-ellipsis">
+      
+        BoardDetailsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentificationproperties" class="md-nav__link">
-    BoardIdentificationProperties
+    <span class="md-ellipsis">
+      
+        BoardIdentificationProperties
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentificationpropertiespropertiesentry" class="md-nav__link">
-    BoardIdentificationProperties.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        BoardIdentificationProperties.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentifyrequest" class="md-nav__link">
-    BoardIdentifyRequest
+    <span class="md-ellipsis">
+      
+        BoardIdentifyRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentifyrequestpropertiesentry" class="md-nav__link">
-    BoardIdentifyRequest.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        BoardIdentifyRequest.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentifyresponse" class="md-nav__link">
-    BoardIdentifyResponse
+    <span class="md-ellipsis">
+      
+        BoardIdentifyResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistallrequest" class="md-nav__link">
-    BoardListAllRequest
+    <span class="md-ellipsis">
+      
+        BoardListAllRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistallresponse" class="md-nav__link">
-    BoardListAllResponse
+    <span class="md-ellipsis">
+      
+        BoardListAllResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistitem" class="md-nav__link">
-    BoardListItem
+    <span class="md-ellipsis">
+      
+        BoardListItem
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistrequest" class="md-nav__link">
-    BoardListRequest
+    <span class="md-ellipsis">
+      
+        BoardListRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistresponse" class="md-nav__link">
-    BoardListResponse
+    <span class="md-ellipsis">
+      
+        BoardListResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistwatchrequest" class="md-nav__link">
-    BoardListWatchRequest
+    <span class="md-ellipsis">
+      
+        BoardListWatchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistwatchresponse" class="md-nav__link">
-    BoardListWatchResponse
+    <span class="md-ellipsis">
+      
+        BoardListWatchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardplatform" class="md-nav__link">
-    BoardPlatform
+    <span class="md-ellipsis">
+      
+        BoardPlatform
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardsearchrequest" class="md-nav__link">
-    BoardSearchRequest
+    <span class="md-ellipsis">
+      
+        BoardSearchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardsearchresponse" class="md-nav__link">
-    BoardSearchResponse
+    <span class="md-ellipsis">
+      
+        BoardSearchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configoption" class="md-nav__link">
-    ConfigOption
+    <span class="md-ellipsis">
+      
+        ConfigOption
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configvalue" class="md-nav__link">
-    ConfigValue
+    <span class="md-ellipsis">
+      
+        ConfigValue
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#detectedport" class="md-nav__link">
-    DetectedPort
+    <span class="md-ellipsis">
+      
+        DetectedPort
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#help" class="md-nav__link">
-    Help
+    <span class="md-ellipsis">
+      
+        Help
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#package" class="md-nav__link">
-    Package
+    <span class="md-ellipsis">
+      
+        Package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#systems" class="md-nav__link">
-    Systems
+    <span class="md-ellipsis">
+      
+        Systems
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#toolsdependencies" class="md-nav__link">
-    ToolsDependencies
+    <span class="md-ellipsis">
+      
+        ToolsDependencies
+      
+    </span>
   </a>
   
 </li>
@@ -1518,7 +2610,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1libproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/lib.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/lib.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/lib.proto">
@@ -1526,287 +2622,451 @@
         
           <li class="md-nav__item">
   <a href="#downloadresource" class="md-nav__link">
-    DownloadResource
+    <span class="md-ellipsis">
+      
+        DownloadResource
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#gitlibraryinstallrequest" class="md-nav__link">
-    GitLibraryInstallRequest
+    <span class="md-ellipsis">
+      
+        GitLibraryInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#gitlibraryinstallresponse" class="md-nav__link">
-    GitLibraryInstallResponse
+    <span class="md-ellipsis">
+      
+        GitLibraryInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#gitlibraryinstallresponseresult" class="md-nav__link">
-    GitLibraryInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        GitLibraryInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#installedlibrary" class="md-nav__link">
-    InstalledLibrary
+    <span class="md-ellipsis">
+      
+        InstalledLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#library" class="md-nav__link">
-    Library
+    <span class="md-ellipsis">
+      
+        Library
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarycompatiblewithentry" class="md-nav__link">
-    Library.CompatibleWithEntry
+    <span class="md-ellipsis">
+      
+        Library.CompatibleWithEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarypropertiesentry" class="md-nav__link">
-    Library.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        Library.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydependency" class="md-nav__link">
-    LibraryDependency
+    <span class="md-ellipsis">
+      
+        LibraryDependency
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydependencystatus" class="md-nav__link">
-    LibraryDependencyStatus
+    <span class="md-ellipsis">
+      
+        LibraryDependencyStatus
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydownloadrequest" class="md-nav__link">
-    LibraryDownloadRequest
+    <span class="md-ellipsis">
+      
+        LibraryDownloadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydownloadresponse" class="md-nav__link">
-    LibraryDownloadResponse
+    <span class="md-ellipsis">
+      
+        LibraryDownloadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydownloadresponseresult" class="md-nav__link">
-    LibraryDownloadResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryDownloadResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstallrequest" class="md-nav__link">
-    LibraryInstallRequest
+    <span class="md-ellipsis">
+      
+        LibraryInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstallresponse" class="md-nav__link">
-    LibraryInstallResponse
+    <span class="md-ellipsis">
+      
+        LibraryInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstallresponseresult" class="md-nav__link">
-    LibraryInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylistrequest" class="md-nav__link">
-    LibraryListRequest
+    <span class="md-ellipsis">
+      
+        LibraryListRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylistresponse" class="md-nav__link">
-    LibraryListResponse
+    <span class="md-ellipsis">
+      
+        LibraryListResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryrelease" class="md-nav__link">
-    LibraryRelease
+    <span class="md-ellipsis">
+      
+        LibraryRelease
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryresolvedependenciesrequest" class="md-nav__link">
-    LibraryResolveDependenciesRequest
+    <span class="md-ellipsis">
+      
+        LibraryResolveDependenciesRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryresolvedependenciesresponse" class="md-nav__link">
-    LibraryResolveDependenciesResponse
+    <span class="md-ellipsis">
+      
+        LibraryResolveDependenciesResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarysearchrequest" class="md-nav__link">
-    LibrarySearchRequest
+    <span class="md-ellipsis">
+      
+        LibrarySearchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarysearchresponse" class="md-nav__link">
-    LibrarySearchResponse
+    <span class="md-ellipsis">
+      
+        LibrarySearchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryuninstallrequest" class="md-nav__link">
-    LibraryUninstallRequest
+    <span class="md-ellipsis">
+      
+        LibraryUninstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryuninstallresponse" class="md-nav__link">
-    LibraryUninstallResponse
+    <span class="md-ellipsis">
+      
+        LibraryUninstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryuninstallresponseresult" class="md-nav__link">
-    LibraryUninstallResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryUninstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgradeallrequest" class="md-nav__link">
-    LibraryUpgradeAllRequest
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeAllRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgradeallresponse" class="md-nav__link">
-    LibraryUpgradeAllResponse
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeAllResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgradeallresponseresult" class="md-nav__link">
-    LibraryUpgradeAllResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeAllResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgraderequest" class="md-nav__link">
-    LibraryUpgradeRequest
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgraderesponse" class="md-nav__link">
-    LibraryUpgradeResponse
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgraderesponseresult" class="md-nav__link">
-    LibraryUpgradeResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#searchedlibrary" class="md-nav__link">
-    SearchedLibrary
+    <span class="md-ellipsis">
+      
+        SearchedLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#searchedlibraryreleasesentry" class="md-nav__link">
-    SearchedLibrary.ReleasesEntry
+    <span class="md-ellipsis">
+      
+        SearchedLibrary.ReleasesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ziplibraryinstallrequest" class="md-nav__link">
-    ZipLibraryInstallRequest
+    <span class="md-ellipsis">
+      
+        ZipLibraryInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ziplibraryinstallresponse" class="md-nav__link">
-    ZipLibraryInstallResponse
+    <span class="md-ellipsis">
+      
+        ZipLibraryInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ziplibraryinstallresponseresult" class="md-nav__link">
-    ZipLibraryInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        ZipLibraryInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstalllocation" class="md-nav__link">
-    LibraryInstallLocation
+    <span class="md-ellipsis">
+      
+        LibraryInstallLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylayout" class="md-nav__link">
-    LibraryLayout
+    <span class="md-ellipsis">
+      
+        LibraryLayout
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylocation" class="md-nav__link">
-    LibraryLocation
+    <span class="md-ellipsis">
+      
+        LibraryLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarysearchstatus" class="md-nav__link">
-    LibrarySearchStatus
+    <span class="md-ellipsis">
+      
+        LibrarySearchStatus
+      
+    </span>
   </a>
   
 </li>
@@ -1818,7 +3078,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1compileproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/compile.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/compile.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/compile.proto">
@@ -1826,63 +3090,99 @@
         
           <li class="md-nav__item">
   <a href="#builderresult" class="md-nav__link">
-    BuilderResult
+    <span class="md-ellipsis">
+      
+        BuilderResult
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilediagnostic" class="md-nav__link">
-    CompileDiagnostic
+    <span class="md-ellipsis">
+      
+        CompileDiagnostic
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilediagnosticcontext" class="md-nav__link">
-    CompileDiagnosticContext
+    <span class="md-ellipsis">
+      
+        CompileDiagnosticContext
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilediagnosticnote" class="md-nav__link">
-    CompileDiagnosticNote
+    <span class="md-ellipsis">
+      
+        CompileDiagnosticNote
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilerequest" class="md-nav__link">
-    CompileRequest
+    <span class="md-ellipsis">
+      
+        CompileRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilerequestsourceoverrideentry" class="md-nav__link">
-    CompileRequest.SourceOverrideEntry
+    <span class="md-ellipsis">
+      
+        CompileRequest.SourceOverrideEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compileresponse" class="md-nav__link">
-    CompileResponse
+    <span class="md-ellipsis">
+      
+        CompileResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#executablesectionsize" class="md-nav__link">
-    ExecutableSectionSize
+    <span class="md-ellipsis">
+      
+        ExecutableSectionSize
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#instanceneedsreinitializationerror" class="md-nav__link">
-    InstanceNeedsReinitializationError
+    <span class="md-ellipsis">
+      
+        InstanceNeedsReinitializationError
+      
+    </span>
   </a>
   
 </li>
@@ -1894,7 +3194,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1coreproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/core.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/core.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/core.proto">
@@ -1902,112 +3206,176 @@
         
           <li class="md-nav__item">
   <a href="#alreadyatlatestversionerror" class="md-nav__link">
-    AlreadyAtLatestVersionError
+    <span class="md-ellipsis">
+      
+        AlreadyAtLatestVersionError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformdownloadrequest" class="md-nav__link">
-    PlatformDownloadRequest
+    <span class="md-ellipsis">
+      
+        PlatformDownloadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformdownloadresponse" class="md-nav__link">
-    PlatformDownloadResponse
+    <span class="md-ellipsis">
+      
+        PlatformDownloadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformdownloadresponseresult" class="md-nav__link">
-    PlatformDownloadResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformDownloadResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platforminstallrequest" class="md-nav__link">
-    PlatformInstallRequest
+    <span class="md-ellipsis">
+      
+        PlatformInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platforminstallresponse" class="md-nav__link">
-    PlatformInstallResponse
+    <span class="md-ellipsis">
+      
+        PlatformInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platforminstallresponseresult" class="md-nav__link">
-    PlatformInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformloadingerror" class="md-nav__link">
-    PlatformLoadingError
+    <span class="md-ellipsis">
+      
+        PlatformLoadingError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsearchrequest" class="md-nav__link">
-    PlatformSearchRequest
+    <span class="md-ellipsis">
+      
+        PlatformSearchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsearchresponse" class="md-nav__link">
-    PlatformSearchResponse
+    <span class="md-ellipsis">
+      
+        PlatformSearchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformuninstallrequest" class="md-nav__link">
-    PlatformUninstallRequest
+    <span class="md-ellipsis">
+      
+        PlatformUninstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformuninstallresponse" class="md-nav__link">
-    PlatformUninstallResponse
+    <span class="md-ellipsis">
+      
+        PlatformUninstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformuninstallresponseresult" class="md-nav__link">
-    PlatformUninstallResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformUninstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformupgraderequest" class="md-nav__link">
-    PlatformUpgradeRequest
+    <span class="md-ellipsis">
+      
+        PlatformUpgradeRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformupgraderesponse" class="md-nav__link">
-    PlatformUpgradeResponse
+    <span class="md-ellipsis">
+      
+        PlatformUpgradeResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformupgraderesponseresult" class="md-nav__link">
-    PlatformUpgradeResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformUpgradeResponse.Result
+      
+    </span>
   </a>
   
 </li>
@@ -2019,7 +3387,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1debugproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/debug.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/debug.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/debug.proto">
@@ -2027,70 +3399,110 @@
         
           <li class="md-nav__item">
   <a href="#debuggcctoolchainconfiguration" class="md-nav__link">
-    DebugGCCToolchainConfiguration
+    <span class="md-ellipsis">
+      
+        DebugGCCToolchainConfiguration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugopenocdserverconfiguration" class="md-nav__link">
-    DebugOpenOCDServerConfiguration
+    <span class="md-ellipsis">
+      
+        DebugOpenOCDServerConfiguration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugrequest" class="md-nav__link">
-    DebugRequest
+    <span class="md-ellipsis">
+      
+        DebugRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugresponse" class="md-nav__link">
-    DebugResponse
+    <span class="md-ellipsis">
+      
+        DebugResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugresponseresult" class="md-nav__link">
-    DebugResponse.Result
+    <span class="md-ellipsis">
+      
+        DebugResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#getdebugconfigrequest" class="md-nav__link">
-    GetDebugConfigRequest
+    <span class="md-ellipsis">
+      
+        GetDebugConfigRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#getdebugconfigresponse" class="md-nav__link">
-    GetDebugConfigResponse
+    <span class="md-ellipsis">
+      
+        GetDebugConfigResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#getdebugconfigresponsecustomconfigsentry" class="md-nav__link">
-    GetDebugConfigResponse.CustomConfigsEntry
+    <span class="md-ellipsis">
+      
+        GetDebugConfigResponse.CustomConfigsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#isdebugsupportedrequest" class="md-nav__link">
-    IsDebugSupportedRequest
+    <span class="md-ellipsis">
+      
+        IsDebugSupportedRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#isdebugsupportedresponse" class="md-nav__link">
-    IsDebugSupportedResponse
+    <span class="md-ellipsis">
+      
+        IsDebugSupportedResponse
+      
+    </span>
   </a>
   
 </li>
@@ -2102,7 +3514,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1monitorproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/monitor.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/monitor.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/monitor.proto">
@@ -2110,42 +3526,66 @@
         
           <li class="md-nav__item">
   <a href="#enumeratemonitorportsettingsrequest" class="md-nav__link">
-    EnumerateMonitorPortSettingsRequest
+    <span class="md-ellipsis">
+      
+        EnumerateMonitorPortSettingsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#enumeratemonitorportsettingsresponse" class="md-nav__link">
-    EnumerateMonitorPortSettingsResponse
+    <span class="md-ellipsis">
+      
+        EnumerateMonitorPortSettingsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportopenrequest" class="md-nav__link">
-    MonitorPortOpenRequest
+    <span class="md-ellipsis">
+      
+        MonitorPortOpenRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportsettingdescriptor" class="md-nav__link">
-    MonitorPortSettingDescriptor
+    <span class="md-ellipsis">
+      
+        MonitorPortSettingDescriptor
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorrequest" class="md-nav__link">
-    MonitorRequest
+    <span class="md-ellipsis">
+      
+        MonitorRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorresponse" class="md-nav__link">
-    MonitorResponse
+    <span class="md-ellipsis">
+      
+        MonitorResponse
+      
+    </span>
   </a>
   
 </li>
@@ -2157,7 +3597,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1settingsproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/settings.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/settings.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/settings.proto">
@@ -2165,175 +3609,275 @@
         
           <li class="md-nav__item">
   <a href="#configuration" class="md-nav__link">
-    Configuration
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationboardmanager" class="md-nav__link">
-    Configuration.BoardManager
+    <span class="md-ellipsis">
+      
+        Configuration.BoardManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationbuildcache" class="md-nav__link">
-    Configuration.BuildCache
+    <span class="md-ellipsis">
+      
+        Configuration.BuildCache
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationdaemon" class="md-nav__link">
-    Configuration.Daemon
+    <span class="md-ellipsis">
+      
+        Configuration.Daemon
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationdirectories" class="md-nav__link">
-    Configuration.Directories
+    <span class="md-ellipsis">
+      
+        Configuration.Directories
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationdirectoriesbuiltin" class="md-nav__link">
-    Configuration.Directories.Builtin
+    <span class="md-ellipsis">
+      
+        Configuration.Directories.Builtin
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationlibrary" class="md-nav__link">
-    Configuration.Library
+    <span class="md-ellipsis">
+      
+        Configuration.Library
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationlogging" class="md-nav__link">
-    Configuration.Logging
+    <span class="md-ellipsis">
+      
+        Configuration.Logging
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationnetwork" class="md-nav__link">
-    Configuration.Network
+    <span class="md-ellipsis">
+      
+        Configuration.Network
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationoutput" class="md-nav__link">
-    Configuration.Output
+    <span class="md-ellipsis">
+      
+        Configuration.Output
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationsketch" class="md-nav__link">
-    Configuration.Sketch
+    <span class="md-ellipsis">
+      
+        Configuration.Sketch
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationupdater" class="md-nav__link">
-    Configuration.Updater
+    <span class="md-ellipsis">
+      
+        Configuration.Updater
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationgetrequest" class="md-nav__link">
-    ConfigurationGetRequest
+    <span class="md-ellipsis">
+      
+        ConfigurationGetRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationgetresponse" class="md-nav__link">
-    ConfigurationGetResponse
+    <span class="md-ellipsis">
+      
+        ConfigurationGetResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationopenrequest" class="md-nav__link">
-    ConfigurationOpenRequest
+    <span class="md-ellipsis">
+      
+        ConfigurationOpenRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationopenresponse" class="md-nav__link">
-    ConfigurationOpenResponse
+    <span class="md-ellipsis">
+      
+        ConfigurationOpenResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationsaverequest" class="md-nav__link">
-    ConfigurationSaveRequest
+    <span class="md-ellipsis">
+      
+        ConfigurationSaveRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationsaveresponse" class="md-nav__link">
-    ConfigurationSaveResponse
+    <span class="md-ellipsis">
+      
+        ConfigurationSaveResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsenumeraterequest" class="md-nav__link">
-    SettingsEnumerateRequest
+    <span class="md-ellipsis">
+      
+        SettingsEnumerateRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsenumerateresponse" class="md-nav__link">
-    SettingsEnumerateResponse
+    <span class="md-ellipsis">
+      
+        SettingsEnumerateResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsenumerateresponseentry" class="md-nav__link">
-    SettingsEnumerateResponse.Entry
+    <span class="md-ellipsis">
+      
+        SettingsEnumerateResponse.Entry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsgetvaluerequest" class="md-nav__link">
-    SettingsGetValueRequest
+    <span class="md-ellipsis">
+      
+        SettingsGetValueRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsgetvalueresponse" class="md-nav__link">
-    SettingsGetValueResponse
+    <span class="md-ellipsis">
+      
+        SettingsGetValueResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingssetvaluerequest" class="md-nav__link">
-    SettingsSetValueRequest
+    <span class="md-ellipsis">
+      
+        SettingsSetValueRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingssetvalueresponse" class="md-nav__link">
-    SettingsSetValueResponse
+    <span class="md-ellipsis">
+      
+        SettingsSetValueResponse
+      
+    </span>
   </a>
   
 </li>
@@ -2345,7 +3889,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1uploadproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/upload.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/upload.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/upload.proto">
@@ -2353,112 +3901,176 @@
         
           <li class="md-nav__item">
   <a href="#burnbootloaderrequest" class="md-nav__link">
-    BurnBootloaderRequest
+    <span class="md-ellipsis">
+      
+        BurnBootloaderRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#burnbootloaderrequestuserfieldsentry" class="md-nav__link">
-    BurnBootloaderRequest.UserFieldsEntry
+    <span class="md-ellipsis">
+      
+        BurnBootloaderRequest.UserFieldsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#burnbootloaderresponse" class="md-nav__link">
-    BurnBootloaderResponse
+    <span class="md-ellipsis">
+      
+        BurnBootloaderResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#listprogrammersavailableforuploadrequest" class="md-nav__link">
-    ListProgrammersAvailableForUploadRequest
+    <span class="md-ellipsis">
+      
+        ListProgrammersAvailableForUploadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#listprogrammersavailableforuploadresponse" class="md-nav__link">
-    ListProgrammersAvailableForUploadResponse
+    <span class="md-ellipsis">
+      
+        ListProgrammersAvailableForUploadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#programmerisrequiredforuploaderror" class="md-nav__link">
-    ProgrammerIsRequiredForUploadError
+    <span class="md-ellipsis">
+      
+        ProgrammerIsRequiredForUploadError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#supporteduserfieldsrequest" class="md-nav__link">
-    SupportedUserFieldsRequest
+    <span class="md-ellipsis">
+      
+        SupportedUserFieldsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#supporteduserfieldsresponse" class="md-nav__link">
-    SupportedUserFieldsResponse
+    <span class="md-ellipsis">
+      
+        SupportedUserFieldsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadrequest" class="md-nav__link">
-    UploadRequest
+    <span class="md-ellipsis">
+      
+        UploadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadrequestuserfieldsentry" class="md-nav__link">
-    UploadRequest.UserFieldsEntry
+    <span class="md-ellipsis">
+      
+        UploadRequest.UserFieldsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadresponse" class="md-nav__link">
-    UploadResponse
+    <span class="md-ellipsis">
+      
+        UploadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadresult" class="md-nav__link">
-    UploadResult
+    <span class="md-ellipsis">
+      
+        UploadResult
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadusingprogrammerrequest" class="md-nav__link">
-    UploadUsingProgrammerRequest
+    <span class="md-ellipsis">
+      
+        UploadUsingProgrammerRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadusingprogrammerrequestuserfieldsentry" class="md-nav__link">
-    UploadUsingProgrammerRequest.UserFieldsEntry
+    <span class="md-ellipsis">
+      
+        UploadUsingProgrammerRequest.UserFieldsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadusingprogrammerresponse" class="md-nav__link">
-    UploadUsingProgrammerResponse
+    <span class="md-ellipsis">
+      
+        UploadUsingProgrammerResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#userfield" class="md-nav__link">
-    UserField
+    <span class="md-ellipsis">
+      
+        UserField
+      
+    </span>
   </a>
   
 </li>
@@ -2470,7 +4082,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1commandsproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/commands.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/commands.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/commands.proto">
@@ -2478,294 +4094,462 @@
         
           <li class="md-nav__item">
   <a href="#archivesketchrequest" class="md-nav__link">
-    ArchiveSketchRequest
+    <span class="md-ellipsis">
+      
+        ArchiveSketchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#archivesketchresponse" class="md-nav__link">
-    ArchiveSketchResponse
+    <span class="md-ellipsis">
+      
+        ArchiveSketchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#checkforarduinocliupdatesrequest" class="md-nav__link">
-    CheckForArduinoCLIUpdatesRequest
+    <span class="md-ellipsis">
+      
+        CheckForArduinoCLIUpdatesRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#checkforarduinocliupdatesresponse" class="md-nav__link">
-    CheckForArduinoCLIUpdatesResponse
+    <span class="md-ellipsis">
+      
+        CheckForArduinoCLIUpdatesResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cleandownloadcachedirectoryrequest" class="md-nav__link">
-    CleanDownloadCacheDirectoryRequest
+    <span class="md-ellipsis">
+      
+        CleanDownloadCacheDirectoryRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cleandownloadcachedirectoryresponse" class="md-nav__link">
-    CleanDownloadCacheDirectoryResponse
+    <span class="md-ellipsis">
+      
+        CleanDownloadCacheDirectoryResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#createrequest" class="md-nav__link">
-    CreateRequest
+    <span class="md-ellipsis">
+      
+        CreateRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#createresponse" class="md-nav__link">
-    CreateResponse
+    <span class="md-ellipsis">
+      
+        CreateResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#destroyrequest" class="md-nav__link">
-    DestroyRequest
+    <span class="md-ellipsis">
+      
+        DestroyRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#destroyresponse" class="md-nav__link">
-    DestroyResponse
+    <span class="md-ellipsis">
+      
+        DestroyResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#failedinstanceiniterror" class="md-nav__link">
-    FailedInstanceInitError
+    <span class="md-ellipsis">
+      
+        FailedInstanceInitError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#indexupdatereport" class="md-nav__link">
-    IndexUpdateReport
+    <span class="md-ellipsis">
+      
+        IndexUpdateReport
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#initrequest" class="md-nav__link">
-    InitRequest
+    <span class="md-ellipsis">
+      
+        InitRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#initresponse" class="md-nav__link">
-    InitResponse
+    <span class="md-ellipsis">
+      
+        InitResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#initresponseprogress" class="md-nav__link">
-    InitResponse.Progress
+    <span class="md-ellipsis">
+      
+        InitResponse.Progress
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#loadsketchrequest" class="md-nav__link">
-    LoadSketchRequest
+    <span class="md-ellipsis">
+      
+        LoadSketchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#loadsketchresponse" class="md-nav__link">
-    LoadSketchResponse
+    <span class="md-ellipsis">
+      
+        LoadSketchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#newsketchrequest" class="md-nav__link">
-    NewSketchRequest
+    <span class="md-ellipsis">
+      
+        NewSketchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#newsketchresponse" class="md-nav__link">
-    NewSketchResponse
+    <span class="md-ellipsis">
+      
+        NewSketchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilecreaterequest" class="md-nav__link">
-    ProfileCreateRequest
+    <span class="md-ellipsis">
+      
+        ProfileCreateRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilecreateresponse" class="md-nav__link">
-    ProfileCreateResponse
+    <span class="md-ellipsis">
+      
+        ProfileCreateResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibaddrequest" class="md-nav__link">
-    ProfileLibAddRequest
+    <span class="md-ellipsis">
+      
+        ProfileLibAddRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibaddresponse" class="md-nav__link">
-    ProfileLibAddResponse
+    <span class="md-ellipsis">
+      
+        ProfileLibAddResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profileliblistrequest" class="md-nav__link">
-    ProfileLibListRequest
+    <span class="md-ellipsis">
+      
+        ProfileLibListRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profileliblistresponse" class="md-nav__link">
-    ProfileLibListResponse
+    <span class="md-ellipsis">
+      
+        ProfileLibListResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibremoverequest" class="md-nav__link">
-    ProfileLibRemoveRequest
+    <span class="md-ellipsis">
+      
+        ProfileLibRemoveRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibremoveresponse" class="md-nav__link">
-    ProfileLibRemoveResponse
+    <span class="md-ellipsis">
+      
+        ProfileLibRemoveResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilesetdefaultrequest" class="md-nav__link">
-    ProfileSetDefaultRequest
+    <span class="md-ellipsis">
+      
+        ProfileSetDefaultRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilesetdefaultresponse" class="md-nav__link">
-    ProfileSetDefaultResponse
+    <span class="md-ellipsis">
+      
+        ProfileSetDefaultResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#setsketchdefaultsrequest" class="md-nav__link">
-    SetSketchDefaultsRequest
+    <span class="md-ellipsis">
+      
+        SetSketchDefaultsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#setsketchdefaultsresponse" class="md-nav__link">
-    SetSketchDefaultsResponse
+    <span class="md-ellipsis">
+      
+        SetSketchDefaultsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updateindexrequest" class="md-nav__link">
-    UpdateIndexRequest
+    <span class="md-ellipsis">
+      
+        UpdateIndexRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updateindexresponse" class="md-nav__link">
-    UpdateIndexResponse
+    <span class="md-ellipsis">
+      
+        UpdateIndexResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updateindexresponseresult" class="md-nav__link">
-    UpdateIndexResponse.Result
+    <span class="md-ellipsis">
+      
+        UpdateIndexResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updatelibrariesindexrequest" class="md-nav__link">
-    UpdateLibrariesIndexRequest
+    <span class="md-ellipsis">
+      
+        UpdateLibrariesIndexRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updatelibrariesindexresponse" class="md-nav__link">
-    UpdateLibrariesIndexResponse
+    <span class="md-ellipsis">
+      
+        UpdateLibrariesIndexResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updatelibrariesindexresponseresult" class="md-nav__link">
-    UpdateLibrariesIndexResponse.Result
+    <span class="md-ellipsis">
+      
+        UpdateLibrariesIndexResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#versionrequest" class="md-nav__link">
-    VersionRequest
+    <span class="md-ellipsis">
+      
+        VersionRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#versionresponse" class="md-nav__link">
-    VersionResponse
+    <span class="md-ellipsis">
+      
+        VersionResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#failedinstanceinitreason" class="md-nav__link">
-    FailedInstanceInitReason
+    <span class="md-ellipsis">
+      
+        FailedInstanceInitReason
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#indexupdatereportstatus" class="md-nav__link">
-    IndexUpdateReport.Status
+    <span class="md-ellipsis">
+      
+        IndexUpdateReport.Status
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#arduinocoreservice" class="md-nav__link">
-    ArduinoCoreService
+    <span class="md-ellipsis">
+      
+        ArduinoCoreService
+      
+    </span>
   </a>
   
 </li>
@@ -2777,7 +4561,11 @@
       
         <li class="md-nav__item">
   <a href="#scalar-value-types" class="md-nav__link">
-    Scalar Value Types
+    <span class="md-ellipsis">
+      
+        Scalar Value Types
+      
+    </span>
   </a>
   
 </li>
@@ -2789,24 +4577,37 @@
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../configuration/" class="md-nav__link">
-        Configuration
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2814,14 +4615,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../integration-options/" class="md-nav__link">
-        Integration options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2829,14 +4642,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../sketch-build-process/" class="md-nav__link">
-        Sketch build process
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch build process
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2844,14 +4669,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../sketch-specification/" class="md-nav__link">
-        Sketch specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2859,14 +4696,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../sketch-project-file/" class="md-nav__link">
-        Sketch project file
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch project file
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2874,14 +4723,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../library-specification/" class="md-nav__link">
-        Library specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2889,14 +4750,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../platform-specification/" class="md-nav__link">
-        Platform specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2904,14 +4777,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../pluggable-discovery-specification/" class="md-nav__link">
-        Pluggable discovery specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable discovery specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2919,14 +4804,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../pluggable-monitor-specification/" class="md-nav__link">
-        Pluggable monitor specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable monitor specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2934,14 +4831,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../package_index_json-specification/" class="md-nav__link">
-        Package index specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package index specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -2949,62 +4858,108 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_20" type="checkbox" id="__nav_20" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_20">
-          Guides
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Guides" data-md-level="1">
-        <label class="md-nav__title" for="__nav_20">
-          <span class="md-nav__icon md-icon"></span>
-          Guides
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
           
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../guides/secure-boot/" class="md-nav__link">
-        Secure boot
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure boot
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../versioning/" class="md-nav__link">
-        Backward compatibility policy
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backward compatibility policy
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -3023,7 +4978,6 @@
                   <div class="md-sidebar__inner">
                     
 
-
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
@@ -3039,14 +4993,22 @@
       
         <li class="md-nav__item">
   <a href="#table-of-contents" class="md-nav__link">
-    Table of Contents
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1commonproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/common.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/common.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/common.proto">
@@ -3054,175 +5016,275 @@
         
           <li class="md-nav__item">
   <a href="#board" class="md-nav__link">
-    Board
+    <span class="md-ellipsis">
+      
+        Board
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogress" class="md-nav__link">
-    DownloadProgress
+    <span class="md-ellipsis">
+      
+        DownloadProgress
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogressend" class="md-nav__link">
-    DownloadProgressEnd
+    <span class="md-ellipsis">
+      
+        DownloadProgressEnd
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogressstart" class="md-nav__link">
-    DownloadProgressStart
+    <span class="md-ellipsis">
+      
+        DownloadProgressStart
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#downloadprogressupdate" class="md-nav__link">
-    DownloadProgressUpdate
+    <span class="md-ellipsis">
+      
+        DownloadProgressUpdate
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#helpresources" class="md-nav__link">
-    HelpResources
+    <span class="md-ellipsis">
+      
+        HelpResources
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#installedplatformreference" class="md-nav__link">
-    InstalledPlatformReference
+    <span class="md-ellipsis">
+      
+        InstalledPlatformReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#instance" class="md-nav__link">
-    Instance
+    <span class="md-ellipsis">
+      
+        Instance
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#missingprogrammererror" class="md-nav__link">
-    MissingProgrammerError
+    <span class="md-ellipsis">
+      
+        MissingProgrammerError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportconfiguration" class="md-nav__link">
-    MonitorPortConfiguration
+    <span class="md-ellipsis">
+      
+        MonitorPortConfiguration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportsetting" class="md-nav__link">
-    MonitorPortSetting
+    <span class="md-ellipsis">
+      
+        MonitorPortSetting
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platform" class="md-nav__link">
-    Platform
+    <span class="md-ellipsis">
+      
+        Platform
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformlibrarydependency" class="md-nav__link">
-    PlatformLibraryDependency
+    <span class="md-ellipsis">
+      
+        PlatformLibraryDependency
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformmetadata" class="md-nav__link">
-    PlatformMetadata
+    <span class="md-ellipsis">
+      
+        PlatformMetadata
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformrelease" class="md-nav__link">
-    PlatformRelease
+    <span class="md-ellipsis">
+      
+        PlatformRelease
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsummary" class="md-nav__link">
-    PlatformSummary
+    <span class="md-ellipsis">
+      
+        PlatformSummary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsummaryreleasesentry" class="md-nav__link">
-    PlatformSummary.ReleasesEntry
+    <span class="md-ellipsis">
+      
+        PlatformSummary.ReleasesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibraryreference" class="md-nav__link">
-    ProfileLibraryReference
+    <span class="md-ellipsis">
+      
+        ProfileLibraryReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibraryreferenceindexlibrary" class="md-nav__link">
-    ProfileLibraryReference.IndexLibrary
+    <span class="md-ellipsis">
+      
+        ProfileLibraryReference.IndexLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibraryreferencelocallibrary" class="md-nav__link">
-    ProfileLibraryReference.LocalLibrary
+    <span class="md-ellipsis">
+      
+        ProfileLibraryReference.LocalLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profileplatformreference" class="md-nav__link">
-    ProfilePlatformReference
+    <span class="md-ellipsis">
+      
+        ProfilePlatformReference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#programmer" class="md-nav__link">
-    Programmer
+    <span class="md-ellipsis">
+      
+        Programmer
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#sketch" class="md-nav__link">
-    Sketch
+    <span class="md-ellipsis">
+      
+        Sketch
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#sketchprofile" class="md-nav__link">
-    SketchProfile
+    <span class="md-ellipsis">
+      
+        SketchProfile
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#taskprogress" class="md-nav__link">
-    TaskProgress
+    <span class="md-ellipsis">
+      
+        TaskProgress
+      
+    </span>
   </a>
   
 </li>
@@ -3234,7 +5296,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1portproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/port.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/port.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/port.proto">
@@ -3242,14 +5308,22 @@
         
           <li class="md-nav__item">
   <a href="#port" class="md-nav__link">
-    Port
+    <span class="md-ellipsis">
+      
+        Port
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#portpropertiesentry" class="md-nav__link">
-    Port.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        Port.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
@@ -3261,7 +5335,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1boardproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/board.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/board.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/board.proto">
@@ -3269,168 +5347,264 @@
         
           <li class="md-nav__item">
   <a href="#boarddetailsrequest" class="md-nav__link">
-    BoardDetailsRequest
+    <span class="md-ellipsis">
+      
+        BoardDetailsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boarddetailsresponse" class="md-nav__link">
-    BoardDetailsResponse
+    <span class="md-ellipsis">
+      
+        BoardDetailsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentificationproperties" class="md-nav__link">
-    BoardIdentificationProperties
+    <span class="md-ellipsis">
+      
+        BoardIdentificationProperties
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentificationpropertiespropertiesentry" class="md-nav__link">
-    BoardIdentificationProperties.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        BoardIdentificationProperties.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentifyrequest" class="md-nav__link">
-    BoardIdentifyRequest
+    <span class="md-ellipsis">
+      
+        BoardIdentifyRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentifyrequestpropertiesentry" class="md-nav__link">
-    BoardIdentifyRequest.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        BoardIdentifyRequest.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardidentifyresponse" class="md-nav__link">
-    BoardIdentifyResponse
+    <span class="md-ellipsis">
+      
+        BoardIdentifyResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistallrequest" class="md-nav__link">
-    BoardListAllRequest
+    <span class="md-ellipsis">
+      
+        BoardListAllRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistallresponse" class="md-nav__link">
-    BoardListAllResponse
+    <span class="md-ellipsis">
+      
+        BoardListAllResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistitem" class="md-nav__link">
-    BoardListItem
+    <span class="md-ellipsis">
+      
+        BoardListItem
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistrequest" class="md-nav__link">
-    BoardListRequest
+    <span class="md-ellipsis">
+      
+        BoardListRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistresponse" class="md-nav__link">
-    BoardListResponse
+    <span class="md-ellipsis">
+      
+        BoardListResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistwatchrequest" class="md-nav__link">
-    BoardListWatchRequest
+    <span class="md-ellipsis">
+      
+        BoardListWatchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardlistwatchresponse" class="md-nav__link">
-    BoardListWatchResponse
+    <span class="md-ellipsis">
+      
+        BoardListWatchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardplatform" class="md-nav__link">
-    BoardPlatform
+    <span class="md-ellipsis">
+      
+        BoardPlatform
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardsearchrequest" class="md-nav__link">
-    BoardSearchRequest
+    <span class="md-ellipsis">
+      
+        BoardSearchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#boardsearchresponse" class="md-nav__link">
-    BoardSearchResponse
+    <span class="md-ellipsis">
+      
+        BoardSearchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configoption" class="md-nav__link">
-    ConfigOption
+    <span class="md-ellipsis">
+      
+        ConfigOption
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configvalue" class="md-nav__link">
-    ConfigValue
+    <span class="md-ellipsis">
+      
+        ConfigValue
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#detectedport" class="md-nav__link">
-    DetectedPort
+    <span class="md-ellipsis">
+      
+        DetectedPort
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#help" class="md-nav__link">
-    Help
+    <span class="md-ellipsis">
+      
+        Help
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#package" class="md-nav__link">
-    Package
+    <span class="md-ellipsis">
+      
+        Package
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#systems" class="md-nav__link">
-    Systems
+    <span class="md-ellipsis">
+      
+        Systems
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#toolsdependencies" class="md-nav__link">
-    ToolsDependencies
+    <span class="md-ellipsis">
+      
+        ToolsDependencies
+      
+    </span>
   </a>
   
 </li>
@@ -3442,7 +5616,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1libproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/lib.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/lib.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/lib.proto">
@@ -3450,287 +5628,451 @@
         
           <li class="md-nav__item">
   <a href="#downloadresource" class="md-nav__link">
-    DownloadResource
+    <span class="md-ellipsis">
+      
+        DownloadResource
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#gitlibraryinstallrequest" class="md-nav__link">
-    GitLibraryInstallRequest
+    <span class="md-ellipsis">
+      
+        GitLibraryInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#gitlibraryinstallresponse" class="md-nav__link">
-    GitLibraryInstallResponse
+    <span class="md-ellipsis">
+      
+        GitLibraryInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#gitlibraryinstallresponseresult" class="md-nav__link">
-    GitLibraryInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        GitLibraryInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#installedlibrary" class="md-nav__link">
-    InstalledLibrary
+    <span class="md-ellipsis">
+      
+        InstalledLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#library" class="md-nav__link">
-    Library
+    <span class="md-ellipsis">
+      
+        Library
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarycompatiblewithentry" class="md-nav__link">
-    Library.CompatibleWithEntry
+    <span class="md-ellipsis">
+      
+        Library.CompatibleWithEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarypropertiesentry" class="md-nav__link">
-    Library.PropertiesEntry
+    <span class="md-ellipsis">
+      
+        Library.PropertiesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydependency" class="md-nav__link">
-    LibraryDependency
+    <span class="md-ellipsis">
+      
+        LibraryDependency
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydependencystatus" class="md-nav__link">
-    LibraryDependencyStatus
+    <span class="md-ellipsis">
+      
+        LibraryDependencyStatus
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydownloadrequest" class="md-nav__link">
-    LibraryDownloadRequest
+    <span class="md-ellipsis">
+      
+        LibraryDownloadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydownloadresponse" class="md-nav__link">
-    LibraryDownloadResponse
+    <span class="md-ellipsis">
+      
+        LibraryDownloadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarydownloadresponseresult" class="md-nav__link">
-    LibraryDownloadResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryDownloadResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstallrequest" class="md-nav__link">
-    LibraryInstallRequest
+    <span class="md-ellipsis">
+      
+        LibraryInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstallresponse" class="md-nav__link">
-    LibraryInstallResponse
+    <span class="md-ellipsis">
+      
+        LibraryInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstallresponseresult" class="md-nav__link">
-    LibraryInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylistrequest" class="md-nav__link">
-    LibraryListRequest
+    <span class="md-ellipsis">
+      
+        LibraryListRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylistresponse" class="md-nav__link">
-    LibraryListResponse
+    <span class="md-ellipsis">
+      
+        LibraryListResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryrelease" class="md-nav__link">
-    LibraryRelease
+    <span class="md-ellipsis">
+      
+        LibraryRelease
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryresolvedependenciesrequest" class="md-nav__link">
-    LibraryResolveDependenciesRequest
+    <span class="md-ellipsis">
+      
+        LibraryResolveDependenciesRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryresolvedependenciesresponse" class="md-nav__link">
-    LibraryResolveDependenciesResponse
+    <span class="md-ellipsis">
+      
+        LibraryResolveDependenciesResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarysearchrequest" class="md-nav__link">
-    LibrarySearchRequest
+    <span class="md-ellipsis">
+      
+        LibrarySearchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarysearchresponse" class="md-nav__link">
-    LibrarySearchResponse
+    <span class="md-ellipsis">
+      
+        LibrarySearchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryuninstallrequest" class="md-nav__link">
-    LibraryUninstallRequest
+    <span class="md-ellipsis">
+      
+        LibraryUninstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryuninstallresponse" class="md-nav__link">
-    LibraryUninstallResponse
+    <span class="md-ellipsis">
+      
+        LibraryUninstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryuninstallresponseresult" class="md-nav__link">
-    LibraryUninstallResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryUninstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgradeallrequest" class="md-nav__link">
-    LibraryUpgradeAllRequest
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeAllRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgradeallresponse" class="md-nav__link">
-    LibraryUpgradeAllResponse
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeAllResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgradeallresponseresult" class="md-nav__link">
-    LibraryUpgradeAllResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeAllResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgraderequest" class="md-nav__link">
-    LibraryUpgradeRequest
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgraderesponse" class="md-nav__link">
-    LibraryUpgradeResponse
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryupgraderesponseresult" class="md-nav__link">
-    LibraryUpgradeResponse.Result
+    <span class="md-ellipsis">
+      
+        LibraryUpgradeResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#searchedlibrary" class="md-nav__link">
-    SearchedLibrary
+    <span class="md-ellipsis">
+      
+        SearchedLibrary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#searchedlibraryreleasesentry" class="md-nav__link">
-    SearchedLibrary.ReleasesEntry
+    <span class="md-ellipsis">
+      
+        SearchedLibrary.ReleasesEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ziplibraryinstallrequest" class="md-nav__link">
-    ZipLibraryInstallRequest
+    <span class="md-ellipsis">
+      
+        ZipLibraryInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ziplibraryinstallresponse" class="md-nav__link">
-    ZipLibraryInstallResponse
+    <span class="md-ellipsis">
+      
+        ZipLibraryInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#ziplibraryinstallresponseresult" class="md-nav__link">
-    ZipLibraryInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        ZipLibraryInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#libraryinstalllocation" class="md-nav__link">
-    LibraryInstallLocation
+    <span class="md-ellipsis">
+      
+        LibraryInstallLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylayout" class="md-nav__link">
-    LibraryLayout
+    <span class="md-ellipsis">
+      
+        LibraryLayout
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarylocation" class="md-nav__link">
-    LibraryLocation
+    <span class="md-ellipsis">
+      
+        LibraryLocation
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#librarysearchstatus" class="md-nav__link">
-    LibrarySearchStatus
+    <span class="md-ellipsis">
+      
+        LibrarySearchStatus
+      
+    </span>
   </a>
   
 </li>
@@ -3742,7 +6084,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1compileproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/compile.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/compile.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/compile.proto">
@@ -3750,63 +6096,99 @@
         
           <li class="md-nav__item">
   <a href="#builderresult" class="md-nav__link">
-    BuilderResult
+    <span class="md-ellipsis">
+      
+        BuilderResult
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilediagnostic" class="md-nav__link">
-    CompileDiagnostic
+    <span class="md-ellipsis">
+      
+        CompileDiagnostic
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilediagnosticcontext" class="md-nav__link">
-    CompileDiagnosticContext
+    <span class="md-ellipsis">
+      
+        CompileDiagnosticContext
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilediagnosticnote" class="md-nav__link">
-    CompileDiagnosticNote
+    <span class="md-ellipsis">
+      
+        CompileDiagnosticNote
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilerequest" class="md-nav__link">
-    CompileRequest
+    <span class="md-ellipsis">
+      
+        CompileRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compilerequestsourceoverrideentry" class="md-nav__link">
-    CompileRequest.SourceOverrideEntry
+    <span class="md-ellipsis">
+      
+        CompileRequest.SourceOverrideEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#compileresponse" class="md-nav__link">
-    CompileResponse
+    <span class="md-ellipsis">
+      
+        CompileResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#executablesectionsize" class="md-nav__link">
-    ExecutableSectionSize
+    <span class="md-ellipsis">
+      
+        ExecutableSectionSize
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#instanceneedsreinitializationerror" class="md-nav__link">
-    InstanceNeedsReinitializationError
+    <span class="md-ellipsis">
+      
+        InstanceNeedsReinitializationError
+      
+    </span>
   </a>
   
 </li>
@@ -3818,7 +6200,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1coreproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/core.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/core.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/core.proto">
@@ -3826,112 +6212,176 @@
         
           <li class="md-nav__item">
   <a href="#alreadyatlatestversionerror" class="md-nav__link">
-    AlreadyAtLatestVersionError
+    <span class="md-ellipsis">
+      
+        AlreadyAtLatestVersionError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformdownloadrequest" class="md-nav__link">
-    PlatformDownloadRequest
+    <span class="md-ellipsis">
+      
+        PlatformDownloadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformdownloadresponse" class="md-nav__link">
-    PlatformDownloadResponse
+    <span class="md-ellipsis">
+      
+        PlatformDownloadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformdownloadresponseresult" class="md-nav__link">
-    PlatformDownloadResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformDownloadResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platforminstallrequest" class="md-nav__link">
-    PlatformInstallRequest
+    <span class="md-ellipsis">
+      
+        PlatformInstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platforminstallresponse" class="md-nav__link">
-    PlatformInstallResponse
+    <span class="md-ellipsis">
+      
+        PlatformInstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platforminstallresponseresult" class="md-nav__link">
-    PlatformInstallResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformInstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformloadingerror" class="md-nav__link">
-    PlatformLoadingError
+    <span class="md-ellipsis">
+      
+        PlatformLoadingError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsearchrequest" class="md-nav__link">
-    PlatformSearchRequest
+    <span class="md-ellipsis">
+      
+        PlatformSearchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformsearchresponse" class="md-nav__link">
-    PlatformSearchResponse
+    <span class="md-ellipsis">
+      
+        PlatformSearchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformuninstallrequest" class="md-nav__link">
-    PlatformUninstallRequest
+    <span class="md-ellipsis">
+      
+        PlatformUninstallRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformuninstallresponse" class="md-nav__link">
-    PlatformUninstallResponse
+    <span class="md-ellipsis">
+      
+        PlatformUninstallResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformuninstallresponseresult" class="md-nav__link">
-    PlatformUninstallResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformUninstallResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformupgraderequest" class="md-nav__link">
-    PlatformUpgradeRequest
+    <span class="md-ellipsis">
+      
+        PlatformUpgradeRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformupgraderesponse" class="md-nav__link">
-    PlatformUpgradeResponse
+    <span class="md-ellipsis">
+      
+        PlatformUpgradeResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platformupgraderesponseresult" class="md-nav__link">
-    PlatformUpgradeResponse.Result
+    <span class="md-ellipsis">
+      
+        PlatformUpgradeResponse.Result
+      
+    </span>
   </a>
   
 </li>
@@ -3943,7 +6393,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1debugproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/debug.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/debug.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/debug.proto">
@@ -3951,70 +6405,110 @@
         
           <li class="md-nav__item">
   <a href="#debuggcctoolchainconfiguration" class="md-nav__link">
-    DebugGCCToolchainConfiguration
+    <span class="md-ellipsis">
+      
+        DebugGCCToolchainConfiguration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugopenocdserverconfiguration" class="md-nav__link">
-    DebugOpenOCDServerConfiguration
+    <span class="md-ellipsis">
+      
+        DebugOpenOCDServerConfiguration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugrequest" class="md-nav__link">
-    DebugRequest
+    <span class="md-ellipsis">
+      
+        DebugRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugresponse" class="md-nav__link">
-    DebugResponse
+    <span class="md-ellipsis">
+      
+        DebugResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#debugresponseresult" class="md-nav__link">
-    DebugResponse.Result
+    <span class="md-ellipsis">
+      
+        DebugResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#getdebugconfigrequest" class="md-nav__link">
-    GetDebugConfigRequest
+    <span class="md-ellipsis">
+      
+        GetDebugConfigRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#getdebugconfigresponse" class="md-nav__link">
-    GetDebugConfigResponse
+    <span class="md-ellipsis">
+      
+        GetDebugConfigResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#getdebugconfigresponsecustomconfigsentry" class="md-nav__link">
-    GetDebugConfigResponse.CustomConfigsEntry
+    <span class="md-ellipsis">
+      
+        GetDebugConfigResponse.CustomConfigsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#isdebugsupportedrequest" class="md-nav__link">
-    IsDebugSupportedRequest
+    <span class="md-ellipsis">
+      
+        IsDebugSupportedRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#isdebugsupportedresponse" class="md-nav__link">
-    IsDebugSupportedResponse
+    <span class="md-ellipsis">
+      
+        IsDebugSupportedResponse
+      
+    </span>
   </a>
   
 </li>
@@ -4026,7 +6520,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1monitorproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/monitor.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/monitor.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/monitor.proto">
@@ -4034,42 +6532,66 @@
         
           <li class="md-nav__item">
   <a href="#enumeratemonitorportsettingsrequest" class="md-nav__link">
-    EnumerateMonitorPortSettingsRequest
+    <span class="md-ellipsis">
+      
+        EnumerateMonitorPortSettingsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#enumeratemonitorportsettingsresponse" class="md-nav__link">
-    EnumerateMonitorPortSettingsResponse
+    <span class="md-ellipsis">
+      
+        EnumerateMonitorPortSettingsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportopenrequest" class="md-nav__link">
-    MonitorPortOpenRequest
+    <span class="md-ellipsis">
+      
+        MonitorPortOpenRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorportsettingdescriptor" class="md-nav__link">
-    MonitorPortSettingDescriptor
+    <span class="md-ellipsis">
+      
+        MonitorPortSettingDescriptor
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorrequest" class="md-nav__link">
-    MonitorRequest
+    <span class="md-ellipsis">
+      
+        MonitorRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#monitorresponse" class="md-nav__link">
-    MonitorResponse
+    <span class="md-ellipsis">
+      
+        MonitorResponse
+      
+    </span>
   </a>
   
 </li>
@@ -4081,7 +6603,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1settingsproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/settings.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/settings.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/settings.proto">
@@ -4089,175 +6615,275 @@
         
           <li class="md-nav__item">
   <a href="#configuration" class="md-nav__link">
-    Configuration
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationboardmanager" class="md-nav__link">
-    Configuration.BoardManager
+    <span class="md-ellipsis">
+      
+        Configuration.BoardManager
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationbuildcache" class="md-nav__link">
-    Configuration.BuildCache
+    <span class="md-ellipsis">
+      
+        Configuration.BuildCache
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationdaemon" class="md-nav__link">
-    Configuration.Daemon
+    <span class="md-ellipsis">
+      
+        Configuration.Daemon
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationdirectories" class="md-nav__link">
-    Configuration.Directories
+    <span class="md-ellipsis">
+      
+        Configuration.Directories
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationdirectoriesbuiltin" class="md-nav__link">
-    Configuration.Directories.Builtin
+    <span class="md-ellipsis">
+      
+        Configuration.Directories.Builtin
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationlibrary" class="md-nav__link">
-    Configuration.Library
+    <span class="md-ellipsis">
+      
+        Configuration.Library
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationlogging" class="md-nav__link">
-    Configuration.Logging
+    <span class="md-ellipsis">
+      
+        Configuration.Logging
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationnetwork" class="md-nav__link">
-    Configuration.Network
+    <span class="md-ellipsis">
+      
+        Configuration.Network
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationoutput" class="md-nav__link">
-    Configuration.Output
+    <span class="md-ellipsis">
+      
+        Configuration.Output
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationsketch" class="md-nav__link">
-    Configuration.Sketch
+    <span class="md-ellipsis">
+      
+        Configuration.Sketch
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationupdater" class="md-nav__link">
-    Configuration.Updater
+    <span class="md-ellipsis">
+      
+        Configuration.Updater
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationgetrequest" class="md-nav__link">
-    ConfigurationGetRequest
+    <span class="md-ellipsis">
+      
+        ConfigurationGetRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationgetresponse" class="md-nav__link">
-    ConfigurationGetResponse
+    <span class="md-ellipsis">
+      
+        ConfigurationGetResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationopenrequest" class="md-nav__link">
-    ConfigurationOpenRequest
+    <span class="md-ellipsis">
+      
+        ConfigurationOpenRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationopenresponse" class="md-nav__link">
-    ConfigurationOpenResponse
+    <span class="md-ellipsis">
+      
+        ConfigurationOpenResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationsaverequest" class="md-nav__link">
-    ConfigurationSaveRequest
+    <span class="md-ellipsis">
+      
+        ConfigurationSaveRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#configurationsaveresponse" class="md-nav__link">
-    ConfigurationSaveResponse
+    <span class="md-ellipsis">
+      
+        ConfigurationSaveResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsenumeraterequest" class="md-nav__link">
-    SettingsEnumerateRequest
+    <span class="md-ellipsis">
+      
+        SettingsEnumerateRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsenumerateresponse" class="md-nav__link">
-    SettingsEnumerateResponse
+    <span class="md-ellipsis">
+      
+        SettingsEnumerateResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsenumerateresponseentry" class="md-nav__link">
-    SettingsEnumerateResponse.Entry
+    <span class="md-ellipsis">
+      
+        SettingsEnumerateResponse.Entry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsgetvaluerequest" class="md-nav__link">
-    SettingsGetValueRequest
+    <span class="md-ellipsis">
+      
+        SettingsGetValueRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingsgetvalueresponse" class="md-nav__link">
-    SettingsGetValueResponse
+    <span class="md-ellipsis">
+      
+        SettingsGetValueResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingssetvaluerequest" class="md-nav__link">
-    SettingsSetValueRequest
+    <span class="md-ellipsis">
+      
+        SettingsSetValueRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#settingssetvalueresponse" class="md-nav__link">
-    SettingsSetValueResponse
+    <span class="md-ellipsis">
+      
+        SettingsSetValueResponse
+      
+    </span>
   </a>
   
 </li>
@@ -4269,7 +6895,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1uploadproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/upload.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/upload.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/upload.proto">
@@ -4277,112 +6907,176 @@
         
           <li class="md-nav__item">
   <a href="#burnbootloaderrequest" class="md-nav__link">
-    BurnBootloaderRequest
+    <span class="md-ellipsis">
+      
+        BurnBootloaderRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#burnbootloaderrequestuserfieldsentry" class="md-nav__link">
-    BurnBootloaderRequest.UserFieldsEntry
+    <span class="md-ellipsis">
+      
+        BurnBootloaderRequest.UserFieldsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#burnbootloaderresponse" class="md-nav__link">
-    BurnBootloaderResponse
+    <span class="md-ellipsis">
+      
+        BurnBootloaderResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#listprogrammersavailableforuploadrequest" class="md-nav__link">
-    ListProgrammersAvailableForUploadRequest
+    <span class="md-ellipsis">
+      
+        ListProgrammersAvailableForUploadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#listprogrammersavailableforuploadresponse" class="md-nav__link">
-    ListProgrammersAvailableForUploadResponse
+    <span class="md-ellipsis">
+      
+        ListProgrammersAvailableForUploadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#programmerisrequiredforuploaderror" class="md-nav__link">
-    ProgrammerIsRequiredForUploadError
+    <span class="md-ellipsis">
+      
+        ProgrammerIsRequiredForUploadError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#supporteduserfieldsrequest" class="md-nav__link">
-    SupportedUserFieldsRequest
+    <span class="md-ellipsis">
+      
+        SupportedUserFieldsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#supporteduserfieldsresponse" class="md-nav__link">
-    SupportedUserFieldsResponse
+    <span class="md-ellipsis">
+      
+        SupportedUserFieldsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadrequest" class="md-nav__link">
-    UploadRequest
+    <span class="md-ellipsis">
+      
+        UploadRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadrequestuserfieldsentry" class="md-nav__link">
-    UploadRequest.UserFieldsEntry
+    <span class="md-ellipsis">
+      
+        UploadRequest.UserFieldsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadresponse" class="md-nav__link">
-    UploadResponse
+    <span class="md-ellipsis">
+      
+        UploadResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadresult" class="md-nav__link">
-    UploadResult
+    <span class="md-ellipsis">
+      
+        UploadResult
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadusingprogrammerrequest" class="md-nav__link">
-    UploadUsingProgrammerRequest
+    <span class="md-ellipsis">
+      
+        UploadUsingProgrammerRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadusingprogrammerrequestuserfieldsentry" class="md-nav__link">
-    UploadUsingProgrammerRequest.UserFieldsEntry
+    <span class="md-ellipsis">
+      
+        UploadUsingProgrammerRequest.UserFieldsEntry
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#uploadusingprogrammerresponse" class="md-nav__link">
-    UploadUsingProgrammerResponse
+    <span class="md-ellipsis">
+      
+        UploadUsingProgrammerResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#userfield" class="md-nav__link">
-    UserField
+    <span class="md-ellipsis">
+      
+        UserField
+      
+    </span>
   </a>
   
 </li>
@@ -4394,7 +7088,11 @@
       
         <li class="md-nav__item">
   <a href="#ccarduinoclicommandsv1commandsproto" class="md-nav__link">
-    cc/arduino/cli/commands/v1/commands.proto
+    <span class="md-ellipsis">
+      
+        cc/arduino/cli/commands/v1/commands.proto
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="cc/arduino/cli/commands/v1/commands.proto">
@@ -4402,294 +7100,462 @@
         
           <li class="md-nav__item">
   <a href="#archivesketchrequest" class="md-nav__link">
-    ArchiveSketchRequest
+    <span class="md-ellipsis">
+      
+        ArchiveSketchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#archivesketchresponse" class="md-nav__link">
-    ArchiveSketchResponse
+    <span class="md-ellipsis">
+      
+        ArchiveSketchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#checkforarduinocliupdatesrequest" class="md-nav__link">
-    CheckForArduinoCLIUpdatesRequest
+    <span class="md-ellipsis">
+      
+        CheckForArduinoCLIUpdatesRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#checkforarduinocliupdatesresponse" class="md-nav__link">
-    CheckForArduinoCLIUpdatesResponse
+    <span class="md-ellipsis">
+      
+        CheckForArduinoCLIUpdatesResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cleandownloadcachedirectoryrequest" class="md-nav__link">
-    CleanDownloadCacheDirectoryRequest
+    <span class="md-ellipsis">
+      
+        CleanDownloadCacheDirectoryRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#cleandownloadcachedirectoryresponse" class="md-nav__link">
-    CleanDownloadCacheDirectoryResponse
+    <span class="md-ellipsis">
+      
+        CleanDownloadCacheDirectoryResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#createrequest" class="md-nav__link">
-    CreateRequest
+    <span class="md-ellipsis">
+      
+        CreateRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#createresponse" class="md-nav__link">
-    CreateResponse
+    <span class="md-ellipsis">
+      
+        CreateResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#destroyrequest" class="md-nav__link">
-    DestroyRequest
+    <span class="md-ellipsis">
+      
+        DestroyRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#destroyresponse" class="md-nav__link">
-    DestroyResponse
+    <span class="md-ellipsis">
+      
+        DestroyResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#failedinstanceiniterror" class="md-nav__link">
-    FailedInstanceInitError
+    <span class="md-ellipsis">
+      
+        FailedInstanceInitError
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#indexupdatereport" class="md-nav__link">
-    IndexUpdateReport
+    <span class="md-ellipsis">
+      
+        IndexUpdateReport
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#initrequest" class="md-nav__link">
-    InitRequest
+    <span class="md-ellipsis">
+      
+        InitRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#initresponse" class="md-nav__link">
-    InitResponse
+    <span class="md-ellipsis">
+      
+        InitResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#initresponseprogress" class="md-nav__link">
-    InitResponse.Progress
+    <span class="md-ellipsis">
+      
+        InitResponse.Progress
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#loadsketchrequest" class="md-nav__link">
-    LoadSketchRequest
+    <span class="md-ellipsis">
+      
+        LoadSketchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#loadsketchresponse" class="md-nav__link">
-    LoadSketchResponse
+    <span class="md-ellipsis">
+      
+        LoadSketchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#newsketchrequest" class="md-nav__link">
-    NewSketchRequest
+    <span class="md-ellipsis">
+      
+        NewSketchRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#newsketchresponse" class="md-nav__link">
-    NewSketchResponse
+    <span class="md-ellipsis">
+      
+        NewSketchResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilecreaterequest" class="md-nav__link">
-    ProfileCreateRequest
+    <span class="md-ellipsis">
+      
+        ProfileCreateRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilecreateresponse" class="md-nav__link">
-    ProfileCreateResponse
+    <span class="md-ellipsis">
+      
+        ProfileCreateResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibaddrequest" class="md-nav__link">
-    ProfileLibAddRequest
+    <span class="md-ellipsis">
+      
+        ProfileLibAddRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibaddresponse" class="md-nav__link">
-    ProfileLibAddResponse
+    <span class="md-ellipsis">
+      
+        ProfileLibAddResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profileliblistrequest" class="md-nav__link">
-    ProfileLibListRequest
+    <span class="md-ellipsis">
+      
+        ProfileLibListRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profileliblistresponse" class="md-nav__link">
-    ProfileLibListResponse
+    <span class="md-ellipsis">
+      
+        ProfileLibListResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibremoverequest" class="md-nav__link">
-    ProfileLibRemoveRequest
+    <span class="md-ellipsis">
+      
+        ProfileLibRemoveRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilelibremoveresponse" class="md-nav__link">
-    ProfileLibRemoveResponse
+    <span class="md-ellipsis">
+      
+        ProfileLibRemoveResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilesetdefaultrequest" class="md-nav__link">
-    ProfileSetDefaultRequest
+    <span class="md-ellipsis">
+      
+        ProfileSetDefaultRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#profilesetdefaultresponse" class="md-nav__link">
-    ProfileSetDefaultResponse
+    <span class="md-ellipsis">
+      
+        ProfileSetDefaultResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#setsketchdefaultsrequest" class="md-nav__link">
-    SetSketchDefaultsRequest
+    <span class="md-ellipsis">
+      
+        SetSketchDefaultsRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#setsketchdefaultsresponse" class="md-nav__link">
-    SetSketchDefaultsResponse
+    <span class="md-ellipsis">
+      
+        SetSketchDefaultsResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updateindexrequest" class="md-nav__link">
-    UpdateIndexRequest
+    <span class="md-ellipsis">
+      
+        UpdateIndexRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updateindexresponse" class="md-nav__link">
-    UpdateIndexResponse
+    <span class="md-ellipsis">
+      
+        UpdateIndexResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updateindexresponseresult" class="md-nav__link">
-    UpdateIndexResponse.Result
+    <span class="md-ellipsis">
+      
+        UpdateIndexResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updatelibrariesindexrequest" class="md-nav__link">
-    UpdateLibrariesIndexRequest
+    <span class="md-ellipsis">
+      
+        UpdateLibrariesIndexRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updatelibrariesindexresponse" class="md-nav__link">
-    UpdateLibrariesIndexResponse
+    <span class="md-ellipsis">
+      
+        UpdateLibrariesIndexResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#updatelibrariesindexresponseresult" class="md-nav__link">
-    UpdateLibrariesIndexResponse.Result
+    <span class="md-ellipsis">
+      
+        UpdateLibrariesIndexResponse.Result
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#versionrequest" class="md-nav__link">
-    VersionRequest
+    <span class="md-ellipsis">
+      
+        VersionRequest
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#versionresponse" class="md-nav__link">
-    VersionResponse
+    <span class="md-ellipsis">
+      
+        VersionResponse
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#failedinstanceinitreason" class="md-nav__link">
-    FailedInstanceInitReason
+    <span class="md-ellipsis">
+      
+        FailedInstanceInitReason
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#indexupdatereportstatus" class="md-nav__link">
-    IndexUpdateReport.Status
+    <span class="md-ellipsis">
+      
+        IndexUpdateReport.Status
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#arduinocoreservice" class="md-nav__link">
-    ArduinoCoreService
+    <span class="md-ellipsis">
+      
+        ArduinoCoreService
+      
+    </span>
   </a>
   
 </li>
@@ -4701,7 +7567,11 @@
       
         <li class="md-nav__item">
   <a href="#scalar-value-types" class="md-nav__link">
-    Scalar Value Types
+    <span class="md-ellipsis">
+      
+        Scalar Value Types
+      
+    </span>
   </a>
   
 </li>
@@ -4714,16 +7584,19 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
                 
-                  <a href="https://github.com/arduino/arduino-cli/blob/master/docs/rpc/commands.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                <h1 id="protocol-documentation">Protocol Documentation<a class="headerlink" href="#protocol-documentation" title="Permanent link">&para;</a></h1>
+                  
+
+
+  
+  
+
+
+<h1 id="protocol-documentation">Protocol Documentation<a class="headerlink" href="#protocol-documentation" title="Permanent link">&para;</a></h1>
 <p><a name="top"></a></p>
 <h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
 <ul>
@@ -12090,73 +14963,45 @@ Any missing field will be kept at the default value.</p>
 </tr>
 </tbody>
 </table>
-                
-              
-              
-                
 
 
-              
-            </article>
-          </div>
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid" aria-label="Footer">
-      
-        
-        <a href="../../commands/arduino-cli_version/" class="md-footer__link md-footer__link--prev" aria-label="Previous: version" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              version
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../../configuration/" class="md-footer__link md-footer__link--next" aria-label="Next: Configuration" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              Configuration
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-          <div class="md-footer-copyright__highlight">
-            Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
-          </div>
-        
-        
-          Made with
-          <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-            Material for MkDocs
-          </a>
-        
-        
-      </div>
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
       
     </div>
   </div>
@@ -12166,10 +15011,15 @@ Any missing field will be kept at the default value.</p>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.fcfe8b6d.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.b1047164.min.js"></script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

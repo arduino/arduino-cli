@@ -10,11 +10,20 @@
       
       
       
-      
         <link rel="canonical" href="https://arduino.github.io/arduino-cli/dev/platform-specification/">
       
+      
+        <link rel="prev" href="../library-specification/">
+      
+      
+        <link rel="next" href="../pluggable-discovery-specification/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -22,31 +31,31 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.a57b2b03.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#009485">
-        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
-    
-    
-    
-      
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
-      
-    
-    
-    
-    
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
     
     
@@ -58,10 +67,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="teal" data-md-color-accent="orange">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
   
-    
-    <script>function __prefix(e){return new URL("..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -78,9 +85,16 @@
       
     </div>
     
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Arduino CLI" class="md-header__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
       
@@ -88,7 +102,8 @@
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -107,49 +122,57 @@
       </div>
     </div>
     
-    
-    
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
       
-<div class="md-search" data-md-component="search" role="dialog">
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
-        
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -179,6 +202,7 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Arduino CLI" class="md-nav__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
@@ -190,11 +214,10 @@
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -206,14 +229,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href=".." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -221,14 +256,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../installation/" class="md-nav__link">
-        Installation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -236,14 +283,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../UPGRADING/" class="md-nav__link">
-        Upgrading
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -251,14 +310,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../getting-started/" class="md-nav__link">
-        Getting started
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -266,14 +337,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../command-line-completion/" class="md-nav__link">
-        Command line completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -281,14 +364,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../CONTRIBUTING/" class="md-nav__link">
-        How to contribute
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to contribute
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -296,14 +391,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../FAQ/" class="md-nav__link">
-        FAQ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -311,796 +418,1562 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_8">
-          Command reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Command reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_8">
-          <span class="md-nav__icon md-icon"></span>
-          Command reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
           
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Command reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli/" class="md-nav__link">
-        arduino-cli
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arduino-cli
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board/" class="md-nav__link">
-        board
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_attach/" class="md-nav__link">
-        board attach
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board attach
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_details/" class="md-nav__link">
-        board details
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board details
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_list/" class="md-nav__link">
-        board list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_listall/" class="md-nav__link">
-        board listall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board listall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_search/" class="md-nav__link">
-        board search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_burn-bootloader/" class="md-nav__link">
-        burn-bootloader
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    burn-bootloader
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_cache/" class="md-nav__link">
-        cache
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_cache_clean/" class="md-nav__link">
-        cache clean
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache clean
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_compile/" class="md-nav__link">
-        compile
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compile
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_completion/" class="md-nav__link">
-        completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config/" class="md-nav__link">
-        config
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_dump/" class="md-nav__link">
-        config dump
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config dump
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_init/" class="md-nav__link">
-        config init
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config init
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_add/" class="md-nav__link">
-        config add
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config add
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_delete/" class="md-nav__link">
-        config delete
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config delete
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_get/" class="md-nav__link">
-        config get
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config get
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_remove/" class="md-nav__link">
-        config remove
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config remove
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_set/" class="md-nav__link">
-        config set
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config set
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core/" class="md-nav__link">
-        core
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_download/" class="md-nav__link">
-        core download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_install/" class="md-nav__link">
-        core install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_list/" class="md-nav__link">
-        core list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_search/" class="md-nav__link">
-        core search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_uninstall/" class="md-nav__link">
-        core uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_update-index/" class="md-nav__link">
-        core update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_upgrade/" class="md-nav__link">
-        core upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_daemon/" class="md-nav__link">
-        daemon
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    daemon
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_debug/" class="md-nav__link">
-        debug
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_debug_check/" class="md-nav__link">
-        debug check
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug check
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib/" class="md-nav__link">
-        lib
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_deps/" class="md-nav__link">
-        lib deps
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib deps
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_download/" class="md-nav__link">
-        lib download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_examples/" class="md-nav__link">
-        lib examples
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib examples
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_install/" class="md-nav__link">
-        lib install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_list/" class="md-nav__link">
-        lib list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_search/" class="md-nav__link">
-        lib search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_uninstall/" class="md-nav__link">
-        lib uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_update-index/" class="md-nav__link">
-        lib update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_upgrade/" class="md-nav__link">
-        lib upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_monitor/" class="md-nav__link">
-        monitor
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_outdated/" class="md-nav__link">
-        outdated
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    outdated
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch/" class="md-nav__link">
-        sketch
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch_archive/" class="md-nav__link">
-        sketch archive
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch archive
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch_new/" class="md-nav__link">
-        sketch new
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch new
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_update/" class="md-nav__link">
-        update
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    update
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_upgrade/" class="md-nav__link">
-        upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_upload/" class="md-nav__link">
-        upload
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upload
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_version/" class="md-nav__link">
-        version
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    version
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_9">
-          gRPC reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="gRPC reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_9">
-          <span class="md-nav__icon md-icon"></span>
-          gRPC reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
           
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    gRPC reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../rpc/commands/" class="md-nav__link">
-        commands
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    commands
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
-        Configuration
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1108,14 +1981,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../integration-options/" class="md-nav__link">
-        Integration options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1123,14 +2008,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-build-process/" class="md-nav__link">
-        Sketch build process
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch build process
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1138,14 +2035,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-specification/" class="md-nav__link">
-        Sketch specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1153,14 +2062,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-project-file/" class="md-nav__link">
-        Sketch project file
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch project file
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1168,14 +2089,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../library-specification/" class="md-nav__link">
-        Library specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1183,30 +2116,54 @@
     
       
       
-      
-
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Platform specification
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform specification
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Platform specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-
 
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
@@ -1221,7 +2178,11 @@
       
         <li class="md-nav__item">
   <a href="#platform-installation-directories" class="md-nav__link">
-    Platform installation directories
+    <span class="md-ellipsis">
+      
+        Platform installation directories
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Platform installation directories">
@@ -1229,7 +2190,11 @@
         
           <li class="md-nav__item">
   <a href="#notes-about-choosing-the-architecture-name" class="md-nav__link">
-    Notes about choosing the architecture name
+    <span class="md-ellipsis">
+      
+        Notes about choosing the architecture name
+      
+    </span>
   </a>
   
 </li>
@@ -1241,7 +2206,11 @@
       
         <li class="md-nav__item">
   <a href="#architecture-configurations" class="md-nav__link">
-    Architecture configurations
+    <span class="md-ellipsis">
+      
+        Architecture configurations
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Architecture configurations">
@@ -1249,7 +2218,11 @@
         
           <li class="md-nav__item">
   <a href="#configuration-files-format" class="md-nav__link">
-    Configuration files format
+    <span class="md-ellipsis">
+      
+        Configuration files format
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Configuration files format">
@@ -1257,21 +2230,33 @@
         
           <li class="md-nav__item">
   <a href="#comments" class="md-nav__link">
-    Comments
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#automatic-property-override-for-specific-os" class="md-nav__link">
-    Automatic property override for specific OS
+    <span class="md-ellipsis">
+      
+        Automatic property override for specific OS
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#global-predefined-properties" class="md-nav__link">
-    Global Predefined properties
+    <span class="md-ellipsis">
+      
+        Global Predefined properties
+      
+    </span>
   </a>
   
 </li>
@@ -1288,7 +2273,11 @@
       
         <li class="md-nav__item">
   <a href="#platformtxt" class="md-nav__link">
-    platform.txt
+    <span class="md-ellipsis">
+      
+        platform.txt
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="platform.txt">
@@ -1296,7 +2285,11 @@
         
           <li class="md-nav__item">
   <a href="#build-process" class="md-nav__link">
-    Build process
+    <span class="md-ellipsis">
+      
+        Build process
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Build process">
@@ -1304,70 +2297,110 @@
         
           <li class="md-nav__item">
   <a href="#security-credential-properties" class="md-nav__link">
-    Security credential properties
+    <span class="md-ellipsis">
+      
+        Security credential properties
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-compile-source-code" class="md-nav__link">
-    Recipes to compile source code
+    <span class="md-ellipsis">
+      
+        Recipes to compile source code
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-build-the-corea-archive-file" class="md-nav__link">
-    Recipes to build the core.a archive file
+    <span class="md-ellipsis">
+      
+        Recipes to build the core.a archive file
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-for-linking" class="md-nav__link">
-    Recipes for linking
+    <span class="md-ellipsis">
+      
+        Recipes for linking
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-for-extraction-of-executable-files-and-other-binary-data" class="md-nav__link">
-    Recipes for extraction of executable files and other binary data
+    <span class="md-ellipsis">
+      
+        Recipes for extraction of executable files and other binary data
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-compute-binary-sketch-size" class="md-nav__link">
-    Recipes to compute binary sketch size
+    <span class="md-ellipsis">
+      
+        Recipes to compute binary sketch size
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-compute-binary-sketch-size-for-more-complex-systems-since-arduino-cli-0210" class="md-nav__link">
-    Recipes to compute binary sketch size for more complex systems (since Arduino CLI &gt;=0.21.0)
+    <span class="md-ellipsis">
+      
+        Recipes to compute binary sketch size for more complex systems (since Arduino CLI &gt;=0.21.0)
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-export-compiled-binary" class="md-nav__link">
-    Recipes to export compiled binary
+    <span class="md-ellipsis">
+      
+        Recipes to export compiled binary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipe-to-run-the-preprocessor" class="md-nav__link">
-    Recipe to run the preprocessor
+    <span class="md-ellipsis">
+      
+        Recipe to run the preprocessor
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#pre-and-post-build-hooks-since-arduino-ide-165" class="md-nav__link">
-    Pre and post build hooks (since Arduino IDE 1.6.5)
+    <span class="md-ellipsis">
+      
+        Pre and post build hooks (since Arduino IDE 1.6.5)
+      
+    </span>
   </a>
   
 </li>
@@ -1384,21 +2417,33 @@
       
         <li class="md-nav__item">
   <a href="#global-platformtxt" class="md-nav__link">
-    Global platform.txt
+    <span class="md-ellipsis">
+      
+        Global platform.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#platformlocaltxt" class="md-nav__link">
-    platform.local.txt
+    <span class="md-ellipsis">
+      
+        platform.local.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#boardstxt" class="md-nav__link">
-    boards.txt
+    <span class="md-ellipsis">
+      
+        boards.txt
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="boards.txt">
@@ -1406,7 +2451,11 @@
         
           <li class="md-nav__item">
   <a href="#cores" class="md-nav__link">
-    Cores
+    <span class="md-ellipsis">
+      
+        Cores
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Cores">
@@ -1414,7 +2463,11 @@
         
           <li class="md-nav__item">
   <a href="#arduinocore-api" class="md-nav__link">
-    ArduinoCore-API
+    <span class="md-ellipsis">
+      
+        ArduinoCore-API
+      
+    </span>
   </a>
   
 </li>
@@ -1426,28 +2479,44 @@
         
           <li class="md-nav__item">
   <a href="#core-variants" class="md-nav__link">
-    Core Variants
+    <span class="md-ellipsis">
+      
+        Core Variants
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-vidpid" class="md-nav__link">
-    Board VID/PID
+    <span class="md-ellipsis">
+      
+        Board VID/PID
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#serial-monitor-control-signal-configuration" class="md-nav__link">
-    Serial Monitor control signal configuration
+    <span class="md-ellipsis">
+      
+        Serial Monitor control signal configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#hiding-boards" class="md-nav__link">
-    Hiding boards
+    <span class="md-ellipsis">
+      
+        Hiding boards
+      
+    </span>
   </a>
   
 </li>
@@ -1459,7 +2528,11 @@
       
         <li class="md-nav__item">
   <a href="#programmerstxt" class="md-nav__link">
-    programmers.txt
+    <span class="md-ellipsis">
+      
+        programmers.txt
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="programmers.txt">
@@ -1467,7 +2540,11 @@
         
           <li class="md-nav__item">
   <a href="#set-a-default-programmer-for-a-board-since-arduino-cli-0350-arduino-ide-230" class="md-nav__link">
-    Set a default programmer for a board (since Arduino CLI &gt;=0.35.0, Arduino IDE &gt;=2.3.0)
+    <span class="md-ellipsis">
+      
+        Set a default programmer for a board (since Arduino CLI &gt;=0.35.0, Arduino IDE &gt;=2.3.0)
+      
+    </span>
   </a>
   
 </li>
@@ -1479,7 +2556,11 @@
       
         <li class="md-nav__item">
   <a href="#tools" class="md-nav__link">
-    Tools
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Tools">
@@ -1487,28 +2568,44 @@
         
           <li class="md-nav__item">
   <a href="#how-to-retrieve-tools-path-via-runtimetools-properties" class="md-nav__link">
-    How to retrieve tools path via {runtime.tools.*} properties
+    <span class="md-ellipsis">
+      
+        How to retrieve tools path via {runtime.tools.*} properties
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#environment-variables" class="md-nav__link">
-    Environment variables
+    <span class="md-ellipsis">
+      
+        Environment variables
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#pluggable-discovery" class="md-nav__link">
-    Pluggable discovery
+    <span class="md-ellipsis">
+      
+        Pluggable discovery
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#pluggable-monitor" class="md-nav__link">
-    Pluggable monitor
+    <span class="md-ellipsis">
+      
+        Pluggable monitor
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Pluggable monitor">
@@ -1516,28 +2613,44 @@
         
           <li class="md-nav__item">
   <a href="#built-in-monitors" class="md-nav__link">
-    Built-in monitors
+    <span class="md-ellipsis">
+      
+        Built-in monitors
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#backward-compatibility" class="md-nav__link">
-    Backward compatibility
+    <span class="md-ellipsis">
+      
+        Backward compatibility
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#port-configuration" class="md-nav__link">
-    Port configuration
+    <span class="md-ellipsis">
+      
+        Port configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#legacy-serialdisablerts-and-serialdisabledtr-properties" class="md-nav__link">
-    Legacy serial.disableRTS and serial.disableDTR properties
+    <span class="md-ellipsis">
+      
+        Legacy serial.disableRTS and serial.disableDTR properties
+      
+    </span>
   </a>
   
 </li>
@@ -1549,14 +2662,22 @@
         
           <li class="md-nav__item">
   <a href="#verbose-parameter" class="md-nav__link">
-    Verbose parameter
+    <span class="md-ellipsis">
+      
+        Verbose parameter
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#sketch-upload-configuration" class="md-nav__link">
-    Sketch upload configuration
+    <span class="md-ellipsis">
+      
+        Sketch upload configuration
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Sketch upload configuration">
@@ -1564,35 +2685,55 @@
         
           <li class="md-nav__item">
   <a href="#properties-from-pluggable-discovery" class="md-nav__link">
-    Properties from pluggable discovery
+    <span class="md-ellipsis">
+      
+        Properties from pluggable discovery
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#user-provided-fields" class="md-nav__link">
-    User provided fields
+    <span class="md-ellipsis">
+      
+        User provided fields
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#upload-verification" class="md-nav__link">
-    Upload verification
+    <span class="md-ellipsis">
+      
+        Upload verification
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#1200-bps-bootloader-reset" class="md-nav__link">
-    1200 bps bootloader reset
+    <span class="md-ellipsis">
+      
+        1200 bps bootloader reset
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#upload-using-programmer-by-default" class="md-nav__link">
-    Upload Using Programmer by default
+    <span class="md-ellipsis">
+      
+        Upload Using Programmer by default
+      
+    </span>
   </a>
   
 </li>
@@ -1604,21 +2745,33 @@
         
           <li class="md-nav__item">
   <a href="#serial-port" class="md-nav__link">
-    Serial port
+    <span class="md-ellipsis">
+      
+        Serial port
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#upload-using-an-external-programmer" class="md-nav__link">
-    Upload using an external programmer
+    <span class="md-ellipsis">
+      
+        Upload using an external programmer
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#burn-bootloader" class="md-nav__link">
-    Burn Bootloader
+    <span class="md-ellipsis">
+      
+        Burn Bootloader
+      
+    </span>
   </a>
   
 </li>
@@ -1630,7 +2783,11 @@
       
         <li class="md-nav__item">
   <a href="#sketch-debugging-configuration" class="md-nav__link">
-    Sketch debugging configuration
+    <span class="md-ellipsis">
+      
+        Sketch debugging configuration
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Sketch debugging configuration">
@@ -1638,28 +2795,44 @@
         
           <li class="md-nav__item">
   <a href="#debugger-configuration-directives" class="md-nav__link">
-    Debugger configuration directives
+    <span class="md-ellipsis">
+      
+        Debugger configuration directives
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#custom-config-for-cortext-debug-plugin-for-arduino-ide" class="md-nav__link">
-    Custom config for Cortext-debug plugin for Arduino IDE
+    <span class="md-ellipsis">
+      
+        Custom config for Cortext-debug plugin for Arduino IDE
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#additional-debugger-config-selection-via-debugadditional_config-directive" class="md-nav__link">
-    Additional debugger config selection via debug.additional_config directive.
+    <span class="md-ellipsis">
+      
+        Additional debugger config selection via debug.additional_config directive.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#optimization-level-for-debugging" class="md-nav__link">
-    Optimization level for debugging
+    <span class="md-ellipsis">
+      
+        Optimization level for debugging
+      
+    </span>
   </a>
   
 </li>
@@ -1671,14 +2844,22 @@
       
         <li class="md-nav__item">
   <a href="#custom-board-options" class="md-nav__link">
-    Custom board options
+    <span class="md-ellipsis">
+      
+        Custom board options
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#referencing-another-core-variant-or-tool" class="md-nav__link">
-    Referencing another core, variant or tool
+    <span class="md-ellipsis">
+      
+        Referencing another core, variant or tool
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Referencing another core, variant or tool">
@@ -1686,28 +2867,44 @@
         
           <li class="md-nav__item">
   <a href="#core-reference" class="md-nav__link">
-    Core reference
+    <span class="md-ellipsis">
+      
+        Core reference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#variant-reference" class="md-nav__link">
-    Variant reference
+    <span class="md-ellipsis">
+      
+        Variant reference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#tool-references" class="md-nav__link">
-    Tool references
+    <span class="md-ellipsis">
+      
+        Tool references
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platform-terminology" class="md-nav__link">
-    Platform Terminology
+    <span class="md-ellipsis">
+      
+        Platform Terminology
+      
+    </span>
   </a>
   
 </li>
@@ -1719,35 +2916,55 @@
       
         <li class="md-nav__item">
   <a href="#boardslocaltxt" class="md-nav__link">
-    boards.local.txt
+    <span class="md-ellipsis">
+      
+        boards.local.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#platform-bundled-libraries" class="md-nav__link">
-    Platform bundled libraries
+    <span class="md-ellipsis">
+      
+        Platform bundled libraries
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#keywordstxt" class="md-nav__link">
-    keywords.txt
+    <span class="md-ellipsis">
+      
+        keywords.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#post-install-script" class="md-nav__link">
-    Post-install script
+    <span class="md-ellipsis">
+      
+        Post-install script
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#pre-uninstall-script" class="md-nav__link">
-    Pre-uninstall script
+    <span class="md-ellipsis">
+      
+        Pre-uninstall script
+      
+    </span>
   </a>
   
 </li>
@@ -1762,14 +2979,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../pluggable-discovery-specification/" class="md-nav__link">
-        Pluggable discovery specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable discovery specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1777,14 +3006,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../pluggable-monitor-specification/" class="md-nav__link">
-        Pluggable monitor specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable monitor specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1792,14 +3033,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../package_index_json-specification/" class="md-nav__link">
-        Package index specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package index specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1807,62 +3060,108 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_20" type="checkbox" id="__nav_20" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_20">
-          Guides
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Guides" data-md-level="1">
-        <label class="md-nav__title" for="__nav_20">
-          <span class="md-nav__icon md-icon"></span>
-          Guides
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
           
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../guides/secure-boot/" class="md-nav__link">
-        Secure boot
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure boot
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../versioning/" class="md-nav__link">
-        Backward compatibility policy
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backward compatibility policy
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1881,7 +3180,6 @@
                   <div class="md-sidebar__inner">
                     
 
-
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
@@ -1895,7 +3193,11 @@
       
         <li class="md-nav__item">
   <a href="#platform-installation-directories" class="md-nav__link">
-    Platform installation directories
+    <span class="md-ellipsis">
+      
+        Platform installation directories
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Platform installation directories">
@@ -1903,7 +3205,11 @@
         
           <li class="md-nav__item">
   <a href="#notes-about-choosing-the-architecture-name" class="md-nav__link">
-    Notes about choosing the architecture name
+    <span class="md-ellipsis">
+      
+        Notes about choosing the architecture name
+      
+    </span>
   </a>
   
 </li>
@@ -1915,7 +3221,11 @@
       
         <li class="md-nav__item">
   <a href="#architecture-configurations" class="md-nav__link">
-    Architecture configurations
+    <span class="md-ellipsis">
+      
+        Architecture configurations
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Architecture configurations">
@@ -1923,7 +3233,11 @@
         
           <li class="md-nav__item">
   <a href="#configuration-files-format" class="md-nav__link">
-    Configuration files format
+    <span class="md-ellipsis">
+      
+        Configuration files format
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Configuration files format">
@@ -1931,21 +3245,33 @@
         
           <li class="md-nav__item">
   <a href="#comments" class="md-nav__link">
-    Comments
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#automatic-property-override-for-specific-os" class="md-nav__link">
-    Automatic property override for specific OS
+    <span class="md-ellipsis">
+      
+        Automatic property override for specific OS
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#global-predefined-properties" class="md-nav__link">
-    Global Predefined properties
+    <span class="md-ellipsis">
+      
+        Global Predefined properties
+      
+    </span>
   </a>
   
 </li>
@@ -1962,7 +3288,11 @@
       
         <li class="md-nav__item">
   <a href="#platformtxt" class="md-nav__link">
-    platform.txt
+    <span class="md-ellipsis">
+      
+        platform.txt
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="platform.txt">
@@ -1970,7 +3300,11 @@
         
           <li class="md-nav__item">
   <a href="#build-process" class="md-nav__link">
-    Build process
+    <span class="md-ellipsis">
+      
+        Build process
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Build process">
@@ -1978,70 +3312,110 @@
         
           <li class="md-nav__item">
   <a href="#security-credential-properties" class="md-nav__link">
-    Security credential properties
+    <span class="md-ellipsis">
+      
+        Security credential properties
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-compile-source-code" class="md-nav__link">
-    Recipes to compile source code
+    <span class="md-ellipsis">
+      
+        Recipes to compile source code
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-build-the-corea-archive-file" class="md-nav__link">
-    Recipes to build the core.a archive file
+    <span class="md-ellipsis">
+      
+        Recipes to build the core.a archive file
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-for-linking" class="md-nav__link">
-    Recipes for linking
+    <span class="md-ellipsis">
+      
+        Recipes for linking
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-for-extraction-of-executable-files-and-other-binary-data" class="md-nav__link">
-    Recipes for extraction of executable files and other binary data
+    <span class="md-ellipsis">
+      
+        Recipes for extraction of executable files and other binary data
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-compute-binary-sketch-size" class="md-nav__link">
-    Recipes to compute binary sketch size
+    <span class="md-ellipsis">
+      
+        Recipes to compute binary sketch size
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-compute-binary-sketch-size-for-more-complex-systems-since-arduino-cli-0210" class="md-nav__link">
-    Recipes to compute binary sketch size for more complex systems (since Arduino CLI &gt;=0.21.0)
+    <span class="md-ellipsis">
+      
+        Recipes to compute binary sketch size for more complex systems (since Arduino CLI &gt;=0.21.0)
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipes-to-export-compiled-binary" class="md-nav__link">
-    Recipes to export compiled binary
+    <span class="md-ellipsis">
+      
+        Recipes to export compiled binary
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#recipe-to-run-the-preprocessor" class="md-nav__link">
-    Recipe to run the preprocessor
+    <span class="md-ellipsis">
+      
+        Recipe to run the preprocessor
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#pre-and-post-build-hooks-since-arduino-ide-165" class="md-nav__link">
-    Pre and post build hooks (since Arduino IDE 1.6.5)
+    <span class="md-ellipsis">
+      
+        Pre and post build hooks (since Arduino IDE 1.6.5)
+      
+    </span>
   </a>
   
 </li>
@@ -2058,21 +3432,33 @@
       
         <li class="md-nav__item">
   <a href="#global-platformtxt" class="md-nav__link">
-    Global platform.txt
+    <span class="md-ellipsis">
+      
+        Global platform.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#platformlocaltxt" class="md-nav__link">
-    platform.local.txt
+    <span class="md-ellipsis">
+      
+        platform.local.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#boardstxt" class="md-nav__link">
-    boards.txt
+    <span class="md-ellipsis">
+      
+        boards.txt
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="boards.txt">
@@ -2080,7 +3466,11 @@
         
           <li class="md-nav__item">
   <a href="#cores" class="md-nav__link">
-    Cores
+    <span class="md-ellipsis">
+      
+        Cores
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Cores">
@@ -2088,7 +3478,11 @@
         
           <li class="md-nav__item">
   <a href="#arduinocore-api" class="md-nav__link">
-    ArduinoCore-API
+    <span class="md-ellipsis">
+      
+        ArduinoCore-API
+      
+    </span>
   </a>
   
 </li>
@@ -2100,28 +3494,44 @@
         
           <li class="md-nav__item">
   <a href="#core-variants" class="md-nav__link">
-    Core Variants
+    <span class="md-ellipsis">
+      
+        Core Variants
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#board-vidpid" class="md-nav__link">
-    Board VID/PID
+    <span class="md-ellipsis">
+      
+        Board VID/PID
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#serial-monitor-control-signal-configuration" class="md-nav__link">
-    Serial Monitor control signal configuration
+    <span class="md-ellipsis">
+      
+        Serial Monitor control signal configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#hiding-boards" class="md-nav__link">
-    Hiding boards
+    <span class="md-ellipsis">
+      
+        Hiding boards
+      
+    </span>
   </a>
   
 </li>
@@ -2133,7 +3543,11 @@
       
         <li class="md-nav__item">
   <a href="#programmerstxt" class="md-nav__link">
-    programmers.txt
+    <span class="md-ellipsis">
+      
+        programmers.txt
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="programmers.txt">
@@ -2141,7 +3555,11 @@
         
           <li class="md-nav__item">
   <a href="#set-a-default-programmer-for-a-board-since-arduino-cli-0350-arduino-ide-230" class="md-nav__link">
-    Set a default programmer for a board (since Arduino CLI &gt;=0.35.0, Arduino IDE &gt;=2.3.0)
+    <span class="md-ellipsis">
+      
+        Set a default programmer for a board (since Arduino CLI &gt;=0.35.0, Arduino IDE &gt;=2.3.0)
+      
+    </span>
   </a>
   
 </li>
@@ -2153,7 +3571,11 @@
       
         <li class="md-nav__item">
   <a href="#tools" class="md-nav__link">
-    Tools
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Tools">
@@ -2161,28 +3583,44 @@
         
           <li class="md-nav__item">
   <a href="#how-to-retrieve-tools-path-via-runtimetools-properties" class="md-nav__link">
-    How to retrieve tools path via {runtime.tools.*} properties
+    <span class="md-ellipsis">
+      
+        How to retrieve tools path via {runtime.tools.*} properties
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#environment-variables" class="md-nav__link">
-    Environment variables
+    <span class="md-ellipsis">
+      
+        Environment variables
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#pluggable-discovery" class="md-nav__link">
-    Pluggable discovery
+    <span class="md-ellipsis">
+      
+        Pluggable discovery
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#pluggable-monitor" class="md-nav__link">
-    Pluggable monitor
+    <span class="md-ellipsis">
+      
+        Pluggable monitor
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Pluggable monitor">
@@ -2190,28 +3628,44 @@
         
           <li class="md-nav__item">
   <a href="#built-in-monitors" class="md-nav__link">
-    Built-in monitors
+    <span class="md-ellipsis">
+      
+        Built-in monitors
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#backward-compatibility" class="md-nav__link">
-    Backward compatibility
+    <span class="md-ellipsis">
+      
+        Backward compatibility
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#port-configuration" class="md-nav__link">
-    Port configuration
+    <span class="md-ellipsis">
+      
+        Port configuration
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#legacy-serialdisablerts-and-serialdisabledtr-properties" class="md-nav__link">
-    Legacy serial.disableRTS and serial.disableDTR properties
+    <span class="md-ellipsis">
+      
+        Legacy serial.disableRTS and serial.disableDTR properties
+      
+    </span>
   </a>
   
 </li>
@@ -2223,14 +3677,22 @@
         
           <li class="md-nav__item">
   <a href="#verbose-parameter" class="md-nav__link">
-    Verbose parameter
+    <span class="md-ellipsis">
+      
+        Verbose parameter
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#sketch-upload-configuration" class="md-nav__link">
-    Sketch upload configuration
+    <span class="md-ellipsis">
+      
+        Sketch upload configuration
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Sketch upload configuration">
@@ -2238,35 +3700,55 @@
         
           <li class="md-nav__item">
   <a href="#properties-from-pluggable-discovery" class="md-nav__link">
-    Properties from pluggable discovery
+    <span class="md-ellipsis">
+      
+        Properties from pluggable discovery
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#user-provided-fields" class="md-nav__link">
-    User provided fields
+    <span class="md-ellipsis">
+      
+        User provided fields
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#upload-verification" class="md-nav__link">
-    Upload verification
+    <span class="md-ellipsis">
+      
+        Upload verification
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#1200-bps-bootloader-reset" class="md-nav__link">
-    1200 bps bootloader reset
+    <span class="md-ellipsis">
+      
+        1200 bps bootloader reset
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#upload-using-programmer-by-default" class="md-nav__link">
-    Upload Using Programmer by default
+    <span class="md-ellipsis">
+      
+        Upload Using Programmer by default
+      
+    </span>
   </a>
   
 </li>
@@ -2278,21 +3760,33 @@
         
           <li class="md-nav__item">
   <a href="#serial-port" class="md-nav__link">
-    Serial port
+    <span class="md-ellipsis">
+      
+        Serial port
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#upload-using-an-external-programmer" class="md-nav__link">
-    Upload using an external programmer
+    <span class="md-ellipsis">
+      
+        Upload using an external programmer
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#burn-bootloader" class="md-nav__link">
-    Burn Bootloader
+    <span class="md-ellipsis">
+      
+        Burn Bootloader
+      
+    </span>
   </a>
   
 </li>
@@ -2304,7 +3798,11 @@
       
         <li class="md-nav__item">
   <a href="#sketch-debugging-configuration" class="md-nav__link">
-    Sketch debugging configuration
+    <span class="md-ellipsis">
+      
+        Sketch debugging configuration
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Sketch debugging configuration">
@@ -2312,28 +3810,44 @@
         
           <li class="md-nav__item">
   <a href="#debugger-configuration-directives" class="md-nav__link">
-    Debugger configuration directives
+    <span class="md-ellipsis">
+      
+        Debugger configuration directives
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#custom-config-for-cortext-debug-plugin-for-arduino-ide" class="md-nav__link">
-    Custom config for Cortext-debug plugin for Arduino IDE
+    <span class="md-ellipsis">
+      
+        Custom config for Cortext-debug plugin for Arduino IDE
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#additional-debugger-config-selection-via-debugadditional_config-directive" class="md-nav__link">
-    Additional debugger config selection via debug.additional_config directive.
+    <span class="md-ellipsis">
+      
+        Additional debugger config selection via debug.additional_config directive.
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#optimization-level-for-debugging" class="md-nav__link">
-    Optimization level for debugging
+    <span class="md-ellipsis">
+      
+        Optimization level for debugging
+      
+    </span>
   </a>
   
 </li>
@@ -2345,14 +3859,22 @@
       
         <li class="md-nav__item">
   <a href="#custom-board-options" class="md-nav__link">
-    Custom board options
+    <span class="md-ellipsis">
+      
+        Custom board options
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#referencing-another-core-variant-or-tool" class="md-nav__link">
-    Referencing another core, variant or tool
+    <span class="md-ellipsis">
+      
+        Referencing another core, variant or tool
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Referencing another core, variant or tool">
@@ -2360,28 +3882,44 @@
         
           <li class="md-nav__item">
   <a href="#core-reference" class="md-nav__link">
-    Core reference
+    <span class="md-ellipsis">
+      
+        Core reference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#variant-reference" class="md-nav__link">
-    Variant reference
+    <span class="md-ellipsis">
+      
+        Variant reference
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#tool-references" class="md-nav__link">
-    Tool references
+    <span class="md-ellipsis">
+      
+        Tool references
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#platform-terminology" class="md-nav__link">
-    Platform Terminology
+    <span class="md-ellipsis">
+      
+        Platform Terminology
+      
+    </span>
   </a>
   
 </li>
@@ -2393,35 +3931,55 @@
       
         <li class="md-nav__item">
   <a href="#boardslocaltxt" class="md-nav__link">
-    boards.local.txt
+    <span class="md-ellipsis">
+      
+        boards.local.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#platform-bundled-libraries" class="md-nav__link">
-    Platform bundled libraries
+    <span class="md-ellipsis">
+      
+        Platform bundled libraries
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#keywordstxt" class="md-nav__link">
-    keywords.txt
+    <span class="md-ellipsis">
+      
+        keywords.txt
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#post-install-script" class="md-nav__link">
-    Post-install script
+    <span class="md-ellipsis">
+      
+        Post-install script
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#pre-uninstall-script" class="md-nav__link">
-    Pre-uninstall script
+    <span class="md-ellipsis">
+      
+        Pre-uninstall script
+      
+    </span>
   </a>
   
 </li>
@@ -2434,18 +3992,21 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
                 
-                  <a href="https://github.com/arduino/arduino-cli/blob/master/docs/platform-specification.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                  <h1>Platform specification</h1>
-                
-                <p>This is the Arduino platform specification, for use with Arduino development software starting from the Arduino IDE
+                  
+
+
+  
+  
+
+
+  <h1>Platform specification</h1>
+
+<p>This is the Arduino platform specification, for use with Arduino development software starting from the Arduino IDE
 1.5.x series.</p>
 <p>Platforms add support for new boards to the Arduino development software. They are installable either via
 <a href="../package_index_json-specification/">Boards Manager</a> or manual installation to the <em>hardware</em> folder of Arduino's
@@ -3814,73 +5375,45 @@ software is in use:</p>
 <li><strong>Arduino CLI</strong>: runs the script for any installed platform when Arduino CLI is in "interactive" mode. This behavior
   <a href="https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_core_install/#options">can be configured</a></li>
 </ul>
-                
-              
-              
-                
 
 
-              
-            </article>
-          </div>
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid" aria-label="Footer">
-      
-        
-        <a href="../library-specification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Library specification" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              Library specification
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../pluggable-discovery-specification/" class="md-footer__link md-footer__link--next" aria-label="Next: Pluggable discovery specification" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              Pluggable discovery specification
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-          <div class="md-footer-copyright__highlight">
-            Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
-          </div>
-        
-        
-          Made with
-          <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-            Material for MkDocs
-          </a>
-        
-        
-      </div>
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
       
     </div>
   </div>
@@ -3890,10 +5423,15 @@ software is in use:</p>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.fcfe8b6d.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.b1047164.min.js"></script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
