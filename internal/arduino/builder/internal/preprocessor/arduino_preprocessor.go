@@ -22,6 +22,7 @@ import (
 	"path/filepath"
 	"runtime"
 
+	"github.com/arduino/arduino-cli/internal/arduino/builder/cpp"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/internal/runner"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/internal/utils"
 	"github.com/arduino/arduino-cli/internal/arduino/sketch"
@@ -65,6 +66,9 @@ func PreprocessSketchWithArduinoPreprocessor(
 		return nil, errors.New(i18n.Tr("arduino-preprocessor pattern is missing"))
 	}
 
+	if err := cpp.ValidateRecipePathProperties(arduinoPreprocessorProperties); err != nil {
+		return nil, err
+	}
 	commandLine := arduinoPreprocessorProperties.ExpandPropsInString(pattern)
 	args, _ := properties.SplitQuotedString(commandLine, `"'`, false)
 	command, err := paths.NewProcess(nil, args...)

@@ -29,6 +29,13 @@ import (
 type Task struct {
 	Args        []string `json:"args"`
 	LimitStderr int      `json:"-"`
+	err         error
+}
+
+// NewFailedTask creates a Task that, when run, does not spawn any process
+// and immediately returns the given error.
+func NewFailedTask(err error) *Task {
+	return &Task{err: err}
 }
 
 // NewTask creates a new Task
@@ -55,6 +62,9 @@ type Result struct {
 
 // Run executes the command and returns the result
 func (t *Task) Run(ctx context.Context) *Result {
+	if t.err != nil {
+		return &Result{Args: t.Args, Error: t.err}
+	}
 	proc, err := paths.NewProcess(nil, t.Args...)
 	if err != nil {
 		return &Result{Args: t.Args, Error: err}

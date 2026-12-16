@@ -26,7 +26,6 @@ import (
 	"github.com/arduino/arduino-cli/internal/i18n"
 	"github.com/arduino/go-paths-helper"
 	"github.com/arduino/go-properties-orderedmap"
-	"go.bug.st/f"
 )
 
 // nolint
@@ -37,7 +36,10 @@ var (
 
 // buildLibraries fixdoc
 func (b *Builder) buildLibraries(includesFolders paths.PathList, importedLibraries libraries.List) error {
-	includes := f.Map(includesFolders.AsStrings(), cpp.WrapWithHyphenI)
+	includes, err := cpp.WrapAllWithHyphenI(includesFolders.AsStrings())
+	if err != nil {
+		return err
+	}
 	libs := importedLibraries
 
 	if err := b.librariesBuildPath.MkdirAll(); err != nil {
@@ -185,8 +187,12 @@ func (b *Builder) compileLibrary(library *libraries.Library, includes []string) 
 				}
 			}
 
+			libPathFlag, err := cpp.QuoteRecipePath("-L" + precompiledPath.String())
+			if err != nil {
+				return nil, err
+			}
 			currLDFlags := b.buildProperties.Get("compiler.libraries.ldflags")
-			b.buildProperties.Set("compiler.libraries.ldflags", currLDFlags+" \"-L"+precompiledPath.String()+"\" "+libsCmd.String()+" ")
+			b.buildProperties.Set("compiler.libraries.ldflags", currLDFlags+" "+libPathFlag+" "+libsCmd.String()+" ")
 
 			// TODO: This codepath is just taken for .a with unusual names that would
 			// be ignored by -L / -l methods.
@@ -225,7 +231,11 @@ func (b *Builder) compileLibrary(library *libraries.Library, includes []string) 
 		}
 	} else {
 		if library.UtilityDir != nil {
-			includes = append(includes, cpp.WrapWithHyphenI(library.UtilityDir.String()))
+			utilityInclude, err := cpp.WrapWithHyphenI(library.UtilityDir.String())
+			if err != nil {
+				return nil, err
+			}
+			includes = append(includes, utilityInclude)
 		}
 		libObjectFiles, err := b.compileFiles(
 			library.SourceDir, libraryBuildPath,

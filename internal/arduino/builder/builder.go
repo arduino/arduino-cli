@@ -25,6 +25,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/arduino/arduino-cli/internal/arduino/builder/cpp"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/internal/compilation"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/internal/detector"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/internal/diagnostics"
@@ -497,6 +498,10 @@ func (b *Builder) prepareCommandForRecipe(buildProperties *properties.Map, recip
 	pattern := buildProperties.Get(recipe)
 	if pattern == "" {
 		return nil, errors.New(i18n.Tr("%[1]s pattern is missing", recipe))
+	}
+
+	if err := cpp.ValidateRecipePathProperties(buildProperties); err != nil {
+		return nil, err
 	}
 
 	commandLine := buildProperties.ExpandPropsInString(pattern)

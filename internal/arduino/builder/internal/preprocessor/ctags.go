@@ -213,6 +213,9 @@ func RunCTags(ctx context.Context, sourceFile *paths.Path, buildProperties *prop
 		return nil, nil, "", errors.New(i18n.Tr("%s pattern is missing", "ctags"))
 	}
 
+	if err := cpp.ValidateRecipePathProperties(ctagsBuildProperties); err != nil {
+		return nil, nil, "", err
+	}
 	commandLine := ctagsBuildProperties.ExpandPropsInString(pattern)
 	parts, err := properties.SplitQuotedString(commandLine, `"'`, false)
 	if err != nil {

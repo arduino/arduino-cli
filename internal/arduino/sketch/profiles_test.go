@@ -20,6 +20,7 @@ import (
 
 	"github.com/arduino/go-paths-helper"
 	"github.com/stretchr/testify/require"
+	"gopkg.in/yaml.v3"
 )
 
 func TestProjectFileLoading(t *testing.T) {
@@ -73,4 +74,40 @@ func TestProjectFileLibraries(t *testing.T) {
 	orig, err := sketchProj.ReadFile()
 	require.NoError(t, err)
 	require.Equal(t, string(orig), proj.AsYaml())
+}
+
+func TestProjectFileLibraryDirValidation(t *testing.T) {
+	parse := func(dir string) (*ProfileLibraryReference, error) {
+		var ref ProfileLibraryReference
+		data, err := yaml.Marshal(map[string]string{"dir": dir})
+		require.NoError(t, err)
+		err = yaml.Unmarshal(data, &ref)
+		return &ref, err
+	}
+
+	for _, dir := range []string{
+		"./lib",
+		"/path/to/lib",
+		"path with spaces/lib",
+		"C:\\path\\to\\lib",
+		"/home/ççç/lib",
+	} {
+		ref, err := parse(dir)
+		require.NoError(t, err, dir)
+		require.Equal(t, dir, ref.InstallDir.String())
+	}
+
+	for _, dir := range []string{
+		"",
+		`./Quoted" -DEXTRA_FLAG -I"`,
+		`./Quoted' -DEXTRA_FLAG -I'`,
+		"./Quoted\x00lib",
+		"./Quoted\nlib",
+		"./Quoted\rlib",
+		"./Quoted\tlib",
+	} {
+		_, err := parse(dir)
+		require.Error(t, err, "%q", dir)
+		require.ErrorContains(t, err, "invalid library reference")
+	}
 }

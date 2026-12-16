@@ -28,7 +28,6 @@ import (
 	"github.com/arduino/arduino-cli/internal/buildcache"
 	"github.com/arduino/arduino-cli/internal/i18n"
 	"github.com/arduino/go-paths-helper"
-	"go.bug.st/f"
 )
 
 // buildCore fixdoc
@@ -67,9 +66,11 @@ func (b *Builder) compileCore() (*paths.Path, paths.PathList, error) {
 	if variantFolder != nil && variantFolder.IsDir() {
 		includes = append(includes, variantFolder.String())
 	}
-	includes = f.Map(includes, cpp.WrapWithHyphenI)
+	includes, err := cpp.WrapAllWithHyphenI(includes)
+	if err != nil {
+		return nil, nil, err
+	}
 
-	var err error
 	variantObjectFiles := paths.NewPathList()
 	if variantFolder != nil && variantFolder.IsDir() {
 		variantObjectFiles, err = b.compileFiles(

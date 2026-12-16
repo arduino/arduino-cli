@@ -16,11 +16,15 @@
 package cpp
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
+	"github.com/arduino/arduino-cli/internal/i18n"
 	"github.com/arduino/go-paths-helper"
+	"github.com/arduino/go-properties-orderedmap"
 )
 
 // QuoteString returns the given string as a quoted string for use with the C
@@ -107,7 +111,70 @@ func ParseString(line string) (string, string, bool) {
 	}
 }
 
-// WrapWithHyphenI fixdoc
-func WrapWithHyphenI(value string) string {
-	return "\"-I" + value + "\""
+// ValidateRecipePath returns an error if the given path cannot be safely
+// interpolated into a platform.txt recipe. Recipes are expanded into a single
+// command line string that is later split into arguments by
+// properties.SplitQuotedString, which has no escaping mechanism: a quote
+// character (or a control character) inside a path would break the
+// tokenization.
+func ValidateRecipePath(p string) error {
+	if strings.ContainsAny(p, "\"'") || strings.IndexFunc(p, unicode.IsControl) >= 0 {
+		return fmt.Errorf("%s: %q", i18n.Tr("path contains characters not allowed in build commands"), p)
+	}
+	return nil
+}
+
+// recipePathProperties is the list of build properties containing paths
+// that are interpolated into recipes.
+var recipePathProperties = []string{
+	"source_file",
+	"object_file",
+	"preprocessed_file_path",
+	"archive_file_path",
+	"sketch_path",
+	"build.path",
+	"build.source.path",
+}
+
+// ValidateRecipePathProperties runs ValidateRecipePath on all the build
+// properties that are known to contain paths interpolated into recipes.
+func ValidateRecipePathProperties(props *properties.Map) error {
+	for _, key := range recipePathProperties {
+		if value, ok := props.GetOk(key); ok {
+			if err := ValidateRecipePath(value); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// QuoteRecipePath returns the given path wrapped in double quotes, ready to be
+// interpolated in a recipe. An error is returned if the path contains
+// characters that can not be safely quoted (see ValidateRecipePath).
+func QuoteRecipePath(value string) (string, error) {
+	if err := ValidateRecipePath(value); err != nil {
+		return "", err
+	}
+	return "\"" + value + "\"", nil
+}
+
+// WrapWithHyphenI returns the given path as a quoted -I compiler flag.
+// An error is returned if the path contains characters that can not be
+// safely quoted (see ValidateRecipePath).
+func WrapWithHyphenI(value string) (string, error) {
+	return QuoteRecipePath("-I" + value)
+}
+
+// WrapAllWithHyphenI applies WrapWithHyphenI to all the given paths.
+func WrapAllWithHyphenI(values []string) ([]string, error) {
+	res := make([]string, 0, len(values))
+	for _, value := range values {
+		wrapped, err := WrapWithHyphenI(value)
+		if err != nil {
+			return nil, err
+		}
+		res = append(res, wrapped)
+	}
+	return res, nil
 }
