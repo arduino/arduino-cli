@@ -21,7 +21,7 @@ msgstr ""
 msgid "%[1]s %[2]s Version: %[3]s Commit: %[4]s Date: %[5]s"
 msgstr "%[1]s %[2]s Versión: %[3]s Commit: %[4]s Fecha: %[5]s"
 
-#: internal/arduino/builder/internal/detector/detector.go:635
+#: internal/arduino/builder/internal/detector/detector.go:682
 msgid "%[1]s folder is no longer supported! See %[2]s for more information"
 msgstr "¡%[1]s ya no es compatible con la carpeta! %[2]s Para más información"
 
@@ -33,7 +33,7 @@ msgstr "%[1]s inválido, reconstruyendo todo"
 msgid "%[1]s is required but %[2]s is currently installed."
 msgstr "%[1]s es requerido pero %[2]s está actualmente instalado."
 
-#: internal/arduino/builder/builder.go:496
+#: internal/arduino/builder/builder.go:500
 msgid "%[1]s pattern is missing"
 msgstr "No se encuentra patrón %[1]s"
 
@@ -70,7 +70,7 @@ msgstr "%s debe ser >= 1024"
 msgid "%s must be installed."
 msgstr "%s debe ser instalado."
 
-#: internal/arduino/builder/internal/preprocessor/ctags.go:201
+#: internal/arduino/builder/internal/preprocessor/ctags.go:213
 msgid "%s pattern is missing"
 msgstr "Falta el patrón %s "
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "(hidden)"
 msgstr "(oculto)"
 
-#: internal/arduino/builder/libraries.go:320
+#: internal/arduino/builder/libraries.go:330
 msgid "(legacy)"
 msgstr "(legado)"
 
@@ -165,16 +165,16 @@ msgstr "Todos los núcleos están en su última versión"
 msgid "Already installed %s"
 msgstr "Ya está instalado %s"
 
-#: internal/arduino/builder/internal/detector/detector.go:103
+#: internal/arduino/builder/internal/detector/detector.go:105
 msgid "Alternatives for %[1]s: %[2]s"
 msgstr "Alternativas para %[1]s: %[2]s"
 
-#: internal/arduino/builder/internal/preprocessor/ctags.go:70
-#: internal/arduino/builder/internal/preprocessor/ctags.go:248
+#: internal/arduino/builder/internal/preprocessor/ctags.go:82
+#: internal/arduino/builder/internal/preprocessor/ctags.go:263
 msgid "An error occurred adding prototypes"
 msgstr "Ocurrió un error añadiendo prototipos"
 
-#: internal/arduino/builder/internal/detector/detector.go:264
+#: internal/arduino/builder/internal/detector/detector.go:302
 msgid "An error occurred detecting libraries"
 msgstr "Ocurrió un error detectando librerías"
 
@@ -190,7 +190,7 @@ msgstr "Arquitectura: %s"
 msgid "Archive already exists"
 msgstr "El archivo ya existe"
 
-#: internal/arduino/builder/core.go:164
+#: internal/arduino/builder/core.go:165
 msgid "Archiving built core (caching) in: %[1]s"
 msgstr "Archivando el núcleo construido (cacheado) en: %[1]s"
 
@@ -282,21 +282,23 @@ msgstr "Nombre de la placa:"
 msgid "Board version:"
 msgstr "Versión de la placa:"
 
-#: internal/arduino/builder/sketch.go:269
+#: internal/arduino/builder/sketch.go:271
 msgid "Bootloader file specified but missing: %[1]s"
 msgstr "Fichero Bootloader especificado pero ausente: %[1]s"
 
 #: internal/cli/profile/profile.go:29 internal/cli/profile/profile.go:30
 msgid "Build profile operations."
-msgstr ""
+msgstr "Compilar operaciones de perfil."
 
 #: internal/cli/compile/compile.go:105
 msgid ""
 "Builds of cores and sketches are saved into this path to be cached and "
 "reused."
 msgstr ""
+"Las compilaciones de núcleos y sketches están en esta ruta guardadas en "
+"caché para ser reutilizadas."
 
-#: internal/arduino/resources/index.go:71
+#: internal/arduino/resources/index.go:83
 msgid "Can't create data directory %s"
 msgstr "No se puede crear el directorio de datos %s"
 
@@ -391,7 +393,7 @@ msgstr "No se puede eliminar la llave de configuración %[1]s: %[2]v"
 
 #: internal/cli/profile/profile_set-default.go:52
 msgid "Cannot set %s as default profile: %v"
-msgstr ""
+msgstr "No se puede establecer%s como perfil predeterminado: %v"
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:122
 msgid "Cannot upgrade platform"
@@ -436,13 +438,13 @@ msgstr ""
 
 #: internal/cli/profile/profile_lib.go:29
 msgid "Commands to manage libraries in sketch profiles."
-msgstr ""
+msgstr "Comandos para gestionar las librerías en los perfiles de sketch."
 
 #: commands/service_debug_config.go:177 commands/service_upload.go:451
 msgid "Compiled sketch not found in %s"
 msgstr "Proyecto compilado no encontrado en %s"
 
-#: internal/arduino/builder/internal/runner/task.go:76
+#: internal/arduino/builder/internal/runner/task.go:86
 msgid "Compiler error output has been truncated."
 msgstr "El mensaje de error del compilador ha sido truncado."
 
@@ -450,19 +452,19 @@ msgstr "El mensaje de error del compilador ha sido truncado."
 msgid "Compiles Arduino sketches."
 msgstr "Compila los sketch de Arduino"
 
-#: internal/arduino/builder/builder.go:430
+#: internal/arduino/builder/builder.go:434
 msgid "Compiling core..."
 msgstr "Compilando el núcleo..."
 
-#: internal/arduino/builder/builder.go:409
+#: internal/arduino/builder/builder.go:413
 msgid "Compiling libraries..."
 msgstr "Compilando librerías..."
 
-#: internal/arduino/builder/libraries.go:147
+#: internal/arduino/builder/libraries.go:149
 msgid "Compiling library \"%[1]s\""
 msgstr "Compilando librería \"%[1]s\""
 
-#: internal/arduino/builder/builder.go:393
+#: internal/arduino/builder/builder.go:397
 msgid "Compiling sketch..."
 msgstr "Compilando el sketch..."
 
@@ -486,6 +488,8 @@ msgid ""
 "Configure communication port settings. The format is "
 "<ID>=<value>[,<ID>=<value>]..."
 msgstr ""
+"Configurar los ajustes del puerto de comunicación. El formato "
+"es<ID>=<value>[,<ID>=<value>]..."
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:143
 msgid "Configuring platform."
@@ -493,7 +497,7 @@ msgstr "Configurando plataforma."
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:319
 msgid "Configuring tool."
-msgstr ""
+msgstr "Configurando herramienta."
 
 #: internal/cli/board/list.go:197
 msgid "Connected"
@@ -507,13 +511,15 @@ msgstr "Conectando a %s. Presionar CTRL-C para salir."
 msgid "Core"
 msgstr "Núcleo"
 
-#: commands/instances.go:573
+#: commands/instances.go:576
 msgid "Could not create index directory"
 msgstr "No se ha podido crear el directorio índice."
 
-#: internal/arduino/builder/core.go:42
+#: internal/arduino/builder/core.go:41
 msgid "Couldn't deeply cache core build: %[1]s"
 msgstr ""
+"No se pudo almacenar en caché de forma exhaustiva el resultado de la "
+"compilación del núcleo: %[1]s"
 
 #: internal/arduino/builder/sizer.go:155
 msgid "Couldn't determine program size"
@@ -529,11 +535,11 @@ msgstr "Crear un nuevo Sketch"
 
 #: internal/cli/compile/compile.go:102
 msgid "Create and print a profile configuration from the build."
-msgstr ""
+msgstr "Crear e imprimir una configuración de perfil desde la compilación."
 
 #: internal/cli/profile/profile_create.go:37
 msgid "Create or update a profile in the sketch project file."
-msgstr ""
+msgstr "Crear o actualizar un perfil en el archivo sketch del proyecto."
 
 #: internal/cli/sketch/archive.go:37 internal/cli/sketch/archive.go:38
 msgid "Creates a zip file containing all sketch files."
@@ -550,6 +556,7 @@ msgstr ""
 #: internal/cli/profile/profile_create.go:39
 msgid "Creates or updates the sketch project file in the current directory."
 msgstr ""
+"Crea o actualiza el archivo sketch del proyecto en el directorio actual."
 
 #: internal/cli/debug/debug.go:266
 msgid "Custom configuration for %s:"
@@ -572,6 +579,7 @@ msgstr "Depurar sketches de Arduino."
 msgid ""
 "Debug Arduino sketches. (this command opens an interactive gdb session)"
 msgstr ""
+"Depurar los sketches Arduino. (este comando abre una sesión gdb interactiva)"
 
 #: internal/cli/debug/debug.go:70 internal/cli/debug/debug_check.go:51
 msgid "Debug interpreter e.g.: %s"
@@ -595,7 +603,7 @@ msgstr ""
 
 #: internal/cli/profile/profile_set-default.go:64
 msgid "Default profile set to: %s"
-msgstr ""
+msgstr "Perfil predeterminado configurado como: %s"
 
 #: internal/cli/board/attach.go:116
 msgid "Default programmer set to"
@@ -603,7 +611,7 @@ msgstr ""
 
 #: internal/cli/cache/clean.go:32
 msgid "Delete Boards/Library Manager download cache."
-msgstr ""
+msgstr "Borrar el caché de descargas del Administrador de Placas/Librería."
 
 #: internal/cli/cache/clean.go:33
 msgid ""
@@ -623,7 +631,7 @@ msgstr "Dependencias: %s"
 msgid "Description"
 msgstr "Descripción"
 
-#: internal/arduino/builder/builder.go:314
+#: internal/arduino/builder/builder.go:315
 msgid "Detecting libraries used..."
 msgstr "Detectando las librerías usadas..."
 
@@ -673,7 +681,7 @@ msgstr "No instale dependencias."
 
 #: internal/cli/profile/profile_lib_add.go:57
 msgid "Do not overwrite already added libraries."
-msgstr ""
+msgstr "No sobrescribir librerías ya añadidas."
 
 #: internal/cli/lib/install.go:63
 msgid "Do not overwrite already installed libraries."
@@ -708,17 +716,17 @@ msgstr "Error al descargar"
 msgid "Downloading %s"
 msgstr "Descargando %s"
 
-#: internal/arduino/resources/index.go:149
+#: internal/arduino/resources/index.go:176
 msgid "Downloading index signature: %s"
-msgstr ""
+msgstr "Descargando firma de índice: %s"
 
-#: commands/instances.go:650 commands/instances.go:668
-#: commands/instances.go:682 commands/instances.go:699
-#: internal/arduino/resources/index.go:93
+#: commands/instances.go:653 commands/instances.go:671
+#: commands/instances.go:685 commands/instances.go:702
+#: internal/arduino/resources/index.go:112
 msgid "Downloading index: %s"
 msgstr "Descargando el índice: %s"
 
-#: commands/instances.go:417
+#: commands/instances.go:420
 msgid "Downloading library %s"
 msgstr "Descargando la librería %s"
 
@@ -762,13 +770,13 @@ msgstr "Introducir la url de git para librerías alojadas en repositorios"
 
 #: internal/cli/profile/profile_lib_add.go:87
 msgid "Error adding %s: %v"
-msgstr ""
+msgstr "Error al añadir %s: %v"
 
 #: commands/service_sketch_archive.go:105
 msgid "Error adding file to sketch archive"
 msgstr "Error añadiendo sketch al archivo de sketch"
 
-#: internal/arduino/builder/core.go:170
+#: internal/arduino/builder/core.go:171
 msgid "Error archiving built core (caching) in %[1]s: %[2]s"
 msgstr ""
 
@@ -827,15 +835,15 @@ msgstr "Error al descargar %[1]s: %[2]v"
 msgid "Error downloading %s"
 msgstr "Error descargando %s"
 
-#: commands/instances.go:747 internal/arduino/resources/index.go:94
+#: commands/instances.go:750 internal/arduino/resources/index.go:113
 msgid "Error downloading index '%s'"
 msgstr "Error descargando el índice '%s'"
 
-#: internal/arduino/resources/index.go:150
+#: internal/arduino/resources/index.go:177
 msgid "Error downloading index signature '%s'"
 msgstr "Error descargando el índice de firmas '%s'"
 
-#: commands/instances.go:430 commands/instances.go:436
+#: commands/instances.go:433 commands/instances.go:439
 msgid "Error downloading library %s"
 msgstr "Error descargando la librería %s"
 
@@ -884,8 +892,8 @@ msgstr "Error durante la desinstalacion: %v"
 msgid "Error during upgrade: %v"
 msgstr "Error durante la actualización: %v"
 
-#: internal/arduino/resources/index.go:116
-#: internal/arduino/resources/index.go:135
+#: internal/arduino/resources/index.go:137
+#: internal/arduino/resources/index.go:158
 msgid "Error extracting %s"
 msgstr "Error extrayendo %s"
 
@@ -915,6 +923,8 @@ msgid ""
 "Error getting default port from `sketch.yaml`. Check if you're in the "
 "correct sketch folder or provide the --port flag: %s"
 msgstr ""
+"Error obteniendo el puerto por defecto de `sketch.yaml`. Comprobar si está "
+"en la carpeta de sketch correcta o proporcionar la bandera --port: %s"
 
 #: commands/service_compile.go:338 commands/service_library_list.go:115
 msgid "Error getting information for library %s"
@@ -942,7 +952,7 @@ msgstr ""
 
 #: internal/cli/profile/profile_create.go:71
 msgid "Error initializing the project file: %v"
-msgstr ""
+msgstr "Error inicializando el archivo del proyecto: %v"
 
 #: internal/cli/lib/install.go:148
 msgid "Error installing %s: %v"
@@ -956,7 +966,7 @@ msgstr "Error al instalar la librería de Git: %v"
 msgid "Error installing Zip Library: %v"
 msgstr ""
 
-#: commands/instances.go:446
+#: commands/instances.go:449
 msgid "Error installing library %s"
 msgstr ""
 
@@ -992,7 +1002,7 @@ msgstr ""
 msgid "Error loading index %s"
 msgstr ""
 
-#: internal/arduino/resources/index.go:110
+#: internal/arduino/resources/index.go:131
 msgid "Error opening %s"
 msgstr ""
 
@@ -1018,7 +1028,7 @@ msgstr "Error leyendo los archivos del sketch"
 
 #: internal/cli/profile/profile_lib_remove.go:88
 msgid "Error removing library %[1]s from the profile"
-msgstr ""
+msgstr "Error eliminando la librería %[1]s desde el perfil"
 
 #: internal/cli/lib/check_deps.go:73
 msgid "Error resolving dependencies for %[1]s: %[2]s"
@@ -1032,17 +1042,17 @@ msgstr ""
 msgid "Error rolling-back changes: %s"
 msgstr "Error al revertir los cambios: %s"
 
-#: internal/arduino/resources/index.go:177
-#: internal/arduino/resources/index.go:189
-#: internal/arduino/resources/index.go:192
+#: internal/arduino/resources/index.go:203
+#: internal/arduino/resources/index.go:215
+#: internal/arduino/resources/index.go:218
 msgid "Error saving downloaded index"
 msgstr ""
 
-#: internal/arduino/resources/index.go:184
-#: internal/arduino/resources/index.go:196
-#: internal/arduino/resources/index.go:199
+#: internal/arduino/resources/index.go:210
+#: internal/arduino/resources/index.go:222
+#: internal/arduino/resources/index.go:225
 msgid "Error saving downloaded index signature"
-msgstr ""
+msgstr "Error guardando la firma de índice descargada"
 
 #: internal/cli/board/search.go:63
 msgid "Error searching boards: %v"
@@ -1058,7 +1068,7 @@ msgstr ""
 
 #: internal/arduino/builder/internal/compilation/database.go:67
 msgid "Error serializing compilation database: %s"
-msgstr ""
+msgstr "Error al serializar la base de datos de compilación: %s"
 
 #: internal/cli/monitor/monitor.go:225
 msgid "Error setting raw mode: %s"
@@ -1088,12 +1098,12 @@ msgstr ""
 msgid "Error upgrading platform: %s"
 msgstr ""
 
-#: internal/arduino/resources/index.go:159
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:186
+#: internal/arduino/resources/index.go:192
 msgid "Error verifying signature"
-msgstr ""
+msgstr "Error verificando firma"
 
-#: internal/arduino/builder/internal/detector/detector.go:510
+#: internal/arduino/builder/internal/detector/detector.go:557
 msgid "Error while detecting libraries included by %[1]s"
 msgstr ""
 
@@ -1140,6 +1150,8 @@ msgstr "Archivo ejecutable por depurar"
 #: commands/service_debug_config.go:180 commands/service_upload.go:454
 msgid "Expected compiled sketch in directory %s, but is a file instead"
 msgstr ""
+"Se esperaba un sketch compilado en el directorio %s, pero en cambio es un "
+"archivo"
 
 #: internal/cli/board/attach.go:35 internal/cli/board/details.go:42
 #: internal/cli/board/list.go:103 internal/cli/board/list.go:141
@@ -1190,7 +1202,7 @@ msgid "Failed to listen on TCP port: %s. Address already in use."
 msgstr ""
 "No se pudo escuchar en el puerto TCP: %s. La dirección ya está en uso."
 
-#: internal/arduino/builder/internal/detector/detector.go:306
+#: internal/arduino/builder/internal/detector/detector.go:344
 msgid "Failed to load library discovery cache: %[1]s"
 msgstr "No se pudo cargar el caché de la librería discovery: %[1]s"
 
@@ -1242,6 +1254,8 @@ msgstr ""
 msgid ""
 "Force skip of pre-uninstall scripts (if the CLI is running interactively)."
 msgstr ""
+"Forzar salto de los scripts previos a la desinstalación (si el CLI está "
+"corriendo interactivamente)."
 
 #: commands/cmderrors/cmderrors.go:896
 msgid "Found %d platforms matching \"%s\": %s"
@@ -1268,7 +1282,7 @@ msgstr "Genera scripts de autocompletado"
 msgid "Generates completion scripts for various shells"
 msgstr "Genera scripts de autocompletado para distintas interfaces"
 
-#: internal/arduino/builder/builder.go:343
+#: internal/arduino/builder/builder.go:347
 msgid "Generating function prototypes..."
 msgstr ""
 
@@ -1342,7 +1356,7 @@ msgstr "Instalado %s"
 msgid "Installing %s"
 msgstr "Instalando %s"
 
-#: commands/instances.go:444
+#: commands/instances.go:447
 msgid "Installing library %s"
 msgstr "Instalando la librería %s"
 
@@ -1365,7 +1379,7 @@ msgstr ""
 msgid "Installs one or more specified libraries into the system."
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:552
+#: internal/arduino/builder/internal/detector/detector.go:599
 msgid "Internal error in cache"
 msgstr "Error interno en la cache"
 
@@ -1389,7 +1403,7 @@ msgstr "URL inválida"
 msgid "Invalid additional URL: %v"
 msgstr "URL adicional inválida: %v"
 
-#: internal/arduino/resources/index.go:122
+#: internal/arduino/resources/index.go:145
 msgid "Invalid archive: file %[1]s not found in archive %[2]s"
 msgstr ""
 
@@ -1411,7 +1425,7 @@ msgstr ""
 msgid "Invalid eeprom size regexp: %s"
 msgstr ""
 
-#: commands/instances.go:683
+#: commands/instances.go:686
 msgid "Invalid index URL: %s"
 msgstr ""
 
@@ -1429,13 +1443,13 @@ msgstr "Librería inválida"
 
 #: commands/instances.go:400
 msgid "Invalid library directory in sketch project: %s"
-msgstr ""
+msgstr "Directorio de librería inválido en proyecto sketch: %s"
 
 #: internal/cli/cli.go:267
 msgid "Invalid logging level: %s"
 msgstr ""
 
-#: commands/instances.go:700
+#: commands/instances.go:703
 msgid "Invalid network configuration: %s"
 msgstr ""
 
@@ -1447,7 +1461,7 @@ msgstr ""
 msgid "Invalid output format: %s"
 msgstr "Formato de salida inválido: %s"
 
-#: commands/instances.go:667
+#: commands/instances.go:670
 msgid "Invalid package index in %s"
 msgstr ""
 
@@ -1510,7 +1524,7 @@ msgstr ""
 msgid "Latest"
 msgstr "Última"
 
-#: internal/arduino/builder/libraries.go:106
+#: internal/arduino/builder/libraries.go:108
 msgid "Library %[1]s has been declared precompiled:"
 msgstr ""
 
@@ -1523,7 +1537,7 @@ msgstr ""
 
 #: commands/service_platform_install.go:166
 msgid "Library %s already installed"
-msgstr ""
+msgstr "La librería %s ya está instalada"
 
 #: commands/service_library_upgrade.go:137
 msgid "Library %s is already at the latest version"
@@ -1533,7 +1547,7 @@ msgstr "La librería %s ya se encuentra en la versión más reciente"
 msgid "Library %s is not installed"
 msgstr "La librería %s no está instalada"
 
-#: commands/instances.go:423
+#: commands/instances.go:426
 msgid "Library %s not found"
 msgstr "Librería %s no encontrada"
 
@@ -1541,9 +1555,13 @@ msgstr "Librería %s no encontrada"
 msgid "Library '%s' not found"
 msgstr "La librería '%s' no fue encontrada"
 
-#: internal/arduino/builder/internal/detector/detector.go:644
+#: internal/arduino/builder/internal/detector/detector.go:691
 msgid ""
 "Library can't use both '%[1]s' and '%[2]s' folders. Double check in '%[3]s'."
+msgstr ""
+
+#: commands/instances.go:404
+msgid "Library directory %s in sketch project is outside the sketch folder"
 msgstr ""
 
 #: commands/cmderrors/cmderrors.go:612
@@ -1559,7 +1577,7 @@ msgstr "Librería instalada"
 msgid "License: %s"
 msgstr "Licencia: %s"
 
-#: internal/arduino/builder/builder.go:446
+#: internal/arduino/builder/builder.go:450
 msgid "Linking everything together..."
 msgstr ""
 
@@ -1620,7 +1638,7 @@ msgstr "Ubicación"
 #: internal/cli/profile/profile_lib_remove.go:57
 #: internal/cli/profile/profile_set-default.go:42
 msgid "Location of the sketch."
-msgstr ""
+msgstr "Ubicación del sketch."
 
 #: internal/arduino/builder/sizer.go:216
 msgid "Low memory available, stability problems may occur."
@@ -1629,7 +1647,7 @@ msgstr ""
 
 #: internal/cli/lib/search.go:200
 msgid "Maintainer: %s"
-msgstr ""
+msgstr "Responsable de mantenimiento: %s"
 
 #: internal/cli/compile/compile.go:141
 msgid ""
@@ -1646,7 +1664,7 @@ msgid ""
 "Messages with this level and above will be logged. Valid levels are: %s"
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:639
+#: internal/arduino/builder/internal/detector/detector.go:686
 msgid "Missing '%[1]s' from library in %[2]s"
 msgstr "Falta '%[1]s' de la biblioteca en %[2]s"
 
@@ -1656,7 +1674,7 @@ msgstr ""
 
 #: commands/cmderrors/cmderrors.go:950
 msgid "Missing Profile name"
-msgstr ""
+msgstr "Falta el nombre del perfil"
 
 #: commands/cmderrors/cmderrors.go:278
 msgid "Missing port"
@@ -1684,7 +1702,7 @@ msgstr "Falta tamaño de regexp"
 
 #: commands/cmderrors/cmderrors.go:535
 msgid "Missing sketch path"
-msgstr ""
+msgstr "Ruta de sketch faltante"
 
 #: commands/cmderrors/cmderrors.go:376
 msgid "Monitor '%s' not found"
@@ -1694,7 +1712,7 @@ msgstr "Monitor '%s' no encontrado"
 msgid "Monitor port settings:"
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:201
+#: internal/arduino/builder/internal/detector/detector.go:203
 msgid "Multiple libraries were found for \"%[1]s\""
 msgstr "Se encontraron varias bibliotecas para \"%[1]s\""
 
@@ -1774,7 +1792,7 @@ msgstr ""
 "No hay suficiente memoria, ver %[1]s para obtener consejos sobre cómo "
 "optimizar su código."
 
-#: internal/arduino/builder/internal/detector/detector.go:204
+#: internal/arduino/builder/internal/detector/detector.go:206
 msgid "Not used: %[1]s"
 msgstr "No utilizado: %[1]s"
 
@@ -1833,6 +1851,8 @@ msgid ""
 "Optional. Path to a .json file that contains a set of replacements of the "
 "sketch source code."
 msgstr ""
+"Opcional. Ruta a un archivo .json que contiene un conjunto de reemplazos del"
+" código fuente del sketch."
 
 #: internal/cli/compile/compile.go:113
 msgid ""
@@ -1863,7 +1883,7 @@ msgstr "Sobrescribe un archivo ya existente"
 
 #: internal/cli/sketch/new.go:46
 msgid "Overwrites an existing .ino sketch."
-msgstr ""
+msgstr "Sobrescribe un sketch .ino existente."
 
 #: internal/cli/core/download.go:35 internal/cli/core/install.go:37
 #: internal/cli/core/uninstall.go:36 internal/cli/core/upgrade.go:38
@@ -1876,7 +1896,7 @@ msgstr ""
 
 #: internal/cli/board/details.go:165
 msgid "Package maintainer:"
-msgstr ""
+msgstr "Responsable de mantenimiento del paquete:"
 
 #: internal/cli/board/details.go:164
 msgid "Package name:"
@@ -1922,7 +1942,7 @@ msgstr ""
 
 #: commands/service_upload.go:518
 msgid "Performing 1200-bps touch reset on serial port %s"
-msgstr ""
+msgstr "Realizando el reinicio táctil de 1200-bps en el puerto serie %s"
 
 #: commands/service_platform_install.go:97
 #: commands/service_platform_install.go:119
@@ -2017,8 +2037,8 @@ msgstr "Puerto cerrado: %v"
 msgid "Port monitor error"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:115
-#: internal/arduino/builder/libraries.go:123
+#: internal/arduino/builder/libraries.go:117
+#: internal/arduino/builder/libraries.go:125
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr ""
 
@@ -2048,7 +2068,7 @@ msgstr ""
 
 #: commands/cmderrors/cmderrors.go:224
 msgid "Profile '%s' already exists"
-msgstr ""
+msgstr "El perfil '%s' ya existe"
 
 #: commands/cmderrors/cmderrors.go:206
 msgid "Profile '%s' not found"
@@ -2072,7 +2092,7 @@ msgstr "Programadores:"
 
 #: internal/cli/profile/profile_create.go:85
 msgid "Project file created in: %s"
-msgstr ""
+msgstr "Archivo de proyecto creado en: %s"
 
 #: commands/cmderrors/cmderrors.go:409
 msgid "Property '%s' is undefined"
@@ -2091,6 +2111,8 @@ msgid ""
 "Removes a library from a sketch profile with its dependencies if no longer "
 "needed."
 msgstr ""
+"Elimina una librería de un perfil de sketch con sus dependencias si ya no se"
+" necesita."
 
 #: internal/cli/config/remove.go:34 internal/cli/config/remove.go:35
 msgid "Removes one or more values from a setting."
@@ -2117,14 +2139,14 @@ msgstr ""
 msgid "Run the Arduino CLI as a gRPC daemon."
 msgstr ""
 
-#: internal/arduino/builder/core.go:43
+#: internal/arduino/builder/core.go:42
 msgid "Running normal build of the core..."
 msgstr ""
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:261
 #: internal/arduino/cores/packagemanager/install_uninstall.go:367
 msgid "Running uninstall script."
-msgstr ""
+msgstr "Corriendo el script de desinstalación."
 
 #: internal/cli/lib/search.go:39
 msgid "SEARCH_TERM"
@@ -2230,11 +2252,11 @@ msgstr ""
 #: internal/cli/profile/profile_set-default.go:33
 #: internal/cli/profile/profile_set-default.go:34
 msgid "Set the default build profile."
-msgstr ""
+msgstr "Establecer el perfil de compilación predeterminado."
 
 #: internal/cli/profile/profile_create.go:50
 msgid "Set the profile as the default one."
-msgstr ""
+msgstr "Establecer perfil como el predeterminado."
 
 #: internal/cli/config/set.go:34 internal/cli/config/set.go:35
 msgid "Sets a setting value."
@@ -2366,6 +2388,8 @@ msgid ""
 "Sketch cannot be located in build path. Please specify a different build "
 "path"
 msgstr ""
+"El sketch no puede ser ubicado en la ruta de compilación. Favor de "
+"especificar una ruta de compilación diferente"
 
 #: internal/cli/sketch/new.go:98
 msgid "Sketch created in: %s"
@@ -2373,7 +2397,7 @@ msgstr "Sketch creado en: %s"
 
 #: internal/cli/arguments/profiles.go:33
 msgid "Sketch profile to use"
-msgstr ""
+msgstr "Perfil del sketch a usar"
 
 #: internal/arduino/builder/sizer.go:198
 msgid "Sketch too big; see %[1]s for tips on reducing it."
@@ -2390,56 +2414,63 @@ msgstr ""
 #: internal/arduino/builder/sizer.go:166
 msgid "Sketch uses %s bytes of program storage space."
 msgstr ""
+"El sketch utiliza %s bytes del espacio de almacenamiento del programa."
 
 #: internal/cli/feedback/warn_deprecated.go:40
 msgid ""
 "Sketches with .pde extension are deprecated, please rename the following "
 "files to .ino:"
 msgstr ""
+"Los sketches con la extensión .pde son obsoletos, favor de renombrar los "
+"siguientes archivos .ino:"
 
 #: internal/arduino/builder/linker.go:31
 msgid "Skip linking of final executable."
-msgstr ""
+msgstr "Saltar el enlace del archivo ejecutable final."
 
 #: commands/service_upload.go:511
 msgid "Skipping 1200-bps touch reset: no serial port selected!"
 msgstr ""
+"Saltando el reinicio táctil de 1200-bps: no hay un puerto serie "
+"seleccionado!"
 
 #: internal/arduino/builder/archive_compiled_files.go:28
 msgid "Skipping archive creation of: %[1]s"
-msgstr ""
+msgstr "Saltando la creación del archivo de: %[1]s"
 
 #: internal/arduino/builder/compilation.go:154
 msgid "Skipping compile of: %[1]s"
-msgstr ""
+msgstr "Saltando la compilación de: %[1]s"
 
-#: internal/arduino/builder/internal/detector/detector.go:153
+#: internal/arduino/builder/internal/detector/detector.go:155
 msgid "Skipping dependencies detection for precompiled library %[1]s"
 msgstr ""
+"Saltando la detección de dependencias para librería precompilada %[1]s"
 
 #: commands/service_platform_install.go:171
 msgid ""
 "Skipping installation of library %[1]s, because %[2]s is already installed"
 msgstr ""
+"Saltando la instalación de la librería %[1]s, porque %[2]s ya está instalada"
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:147
 msgid "Skipping platform configuration."
-msgstr ""
+msgstr "Saltando la configuración de la plataforma."
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:322
 msgid "Skipping tool configuration."
-msgstr ""
+msgstr "Saltando la configuración de herramientas."
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:264
 #: internal/arduino/cores/packagemanager/install_uninstall.go:370
 msgid "Skipping uninstall script."
-msgstr ""
+msgstr "Saltando el script de desinstalación."
 
 #: internal/arduino/builder/recipe.go:48
 msgid "Skipping: %[1]s"
-msgstr ""
+msgstr "Saltando: %[1]s"
 
-#: commands/instances.go:720
+#: commands/instances.go:723
 msgid "Some indexes could not be updated."
 msgstr ""
 
@@ -2466,6 +2497,9 @@ msgid ""
 "The flag --build-cache-path has been deprecated. Please use just --build-"
 "path alone or configure the build cache path in the Arduino CLI settings."
 msgstr ""
+"La bandera --build-cache-path es obsoleta. Favor de usar solamente --build-"
+"path o configurar la ruta de almacenamiento en caché para archivos "
+"compilados en la configuración de Arduino CLI."
 
 #: internal/cli/daemon/daemon.go:103
 msgid "The flag --debug-file must be used with --debug."
@@ -2473,17 +2507,19 @@ msgstr ""
 
 #: internal/cli/profile/profile_lib_add.go:110
 msgid "The following libraries were added to the profile %s:"
-msgstr ""
+msgstr "Las siguientes librerías fueron añadidas al perfil %s:"
 
 #: internal/cli/profile/profile_lib_add.go:116
 msgid ""
 "The following libraries were already present in the profile %s and were not "
 "modified:"
 msgstr ""
+"Las siguientes librerías ya estaban presentes en el perfil %s y no fueron "
+"modificadas:"
 
 #: internal/cli/profile/profile_lib_remove.go:107
 msgid "The following libraries were removed from the profile %s:"
-msgstr ""
+msgstr "Las siguientes librerías fueron eliminadas del perfil %s:"
 
 #: internal/cli/debug/debug_check.go:94
 msgid "The given board/programmer configuration does NOT support debugging."
@@ -2509,19 +2545,21 @@ msgid ""
 "Maybe use '%[2]s'?"
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:526
+#: internal/arduino/builder/internal/detector/detector.go:573
 msgid "The library %[1]s has been added from sketch project."
-msgstr ""
+msgstr "La librería %[1]s ha sido agregada del proyecto sketch."
 
-#: internal/arduino/builder/internal/detector/detector.go:375
+#: internal/arduino/builder/internal/detector/detector.go:414
 msgid "The library %[1]s has been queued for inclusion from sketch project."
 msgstr ""
+"La librería %[1]s se ha puesto en espera para su inclusión desde el proyecto"
+" sketch."
 
 #: commands/cmderrors/cmderrors.go:916
 msgid "The library %s has multiple installations:"
 msgstr "La librería %s tiene múltiples instalaciones:"
 
-#: internal/arduino/builder/builder.go:332
+#: internal/arduino/builder/builder.go:336
 msgid ""
 "The list of included libraries has been changed... rebuilding all libraries."
 msgstr ""
@@ -2548,13 +2586,15 @@ msgid ""
 "binary. Used only by the platforms that support it."
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:165
+#: internal/arduino/builder/libraries.go:167
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr "La plataforma no permite '%[1]s' para librerías precompiladas."
 
-#: commands/instances.go:477
+#: commands/instances.go:480
 msgid "The platform requires library %[1]s, but profile forces version %[2]s."
 msgstr ""
+"La plataforma requiere la librería %[1]s, pero el perfil obliga a usar la "
+"versión %[2]s."
 
 #: internal/cli/lib/upgrade.go:36
 msgid ""
@@ -2625,10 +2665,12 @@ msgstr "Tipos: %s"
 msgid "URL:"
 msgstr "URL:"
 
-#: internal/arduino/builder/core.go:166
+#: internal/arduino/builder/core.go:167
 msgid ""
 "Unable to cache built core, please tell %[1]s maintainers to follow %[2]s"
 msgstr ""
+"No es posible almacenar en caché el núcleo compilado, favor de avisar a los "
+"responsables de mantenimiento %[1]s que sigan %[2]s"
 
 #: internal/cli/configuration/configuration.go:96
 msgid "Unable to get Documents Folder: %v"
@@ -2647,7 +2689,7 @@ msgstr ""
 msgid "Unable to open file for logging: %s"
 msgstr "No es posible abrir el archivo para el logging: %s"
 
-#: commands/instances.go:649
+#: commands/instances.go:652
 msgid "Unable to parse URL"
 msgstr ""
 
@@ -2734,6 +2776,7 @@ msgstr "Cargar sketches de Arduino."
 msgid ""
 "Upload Arduino sketches. This does NOT compile the sketch prior to upload."
 msgstr ""
+"Cargar sketches de Arduino. Esto NO compila el sketch antes de cargarlo."
 
 #: internal/cli/arguments/port.go:44
 msgid "Upload port address, e.g.: COM3 or /dev/ttyACM2"
@@ -2745,7 +2788,7 @@ msgstr "Puerto de carga se encuentra en %s"
 
 #: internal/cli/arguments/port.go:48
 msgid "Upload port protocol, e.g: serial"
-msgstr ""
+msgstr "Cargar el protocolo del puerto, por ejemplo: serie"
 
 #: internal/cli/compile/compile.go:124
 msgid "Upload the binary after the compilation."
@@ -2786,7 +2829,7 @@ msgstr ""
 msgid "Used platform"
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:202
+#: internal/arduino/builder/internal/detector/detector.go:204
 msgid "Used: %[1]s"
 msgstr "Usado: %[1]s"
 
@@ -2794,7 +2837,7 @@ msgstr "Usado: %[1]s"
 msgid "Using board '%[1]s' from platform in folder: %[2]s"
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:474
+#: internal/arduino/builder/internal/detector/detector.go:518
 msgid "Using cached library dependencies for file: %[1]s"
 msgstr ""
 "Usando las dependencias de librería almacenadas en caché para el archivo: "
@@ -2802,7 +2845,7 @@ msgstr ""
 
 #: internal/arduino/builder/preprocess_sketch.go:43
 msgid "Using cached sketch with function prototypes."
-msgstr ""
+msgstr "Usando sketch almacenado en caché con prototipos de función."
 
 #: commands/service_compile.go:362
 msgid "Using core '%[1]s' from platform in folder: %[2]s"
@@ -2818,20 +2861,20 @@ msgid ""
 "WARNING: Your board may require different settings to work!\n"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:340
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr "Usando librería %[1]s con versión %[2]s en la carpeta: %[3]s %[4]s"
 
-#: internal/arduino/builder/libraries.go:324
+#: internal/arduino/builder/libraries.go:334
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "Utilizando biblioteca %[1]s en carpeta: %[2]s %[3]s"
 
-#: internal/arduino/builder/core.go:121 internal/arduino/builder/core.go:133
+#: internal/arduino/builder/core.go:122 internal/arduino/builder/core.go:134
 msgid "Using precompiled core: %[1]s"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:112
-#: internal/arduino/builder/libraries.go:120
+#: internal/arduino/builder/libraries.go:114
+#: internal/arduino/builder/libraries.go:122
 msgid "Using precompiled library in %[1]s"
 msgstr ""
 
@@ -2839,6 +2882,10 @@ msgstr ""
 #: internal/arduino/builder/compilation.go:148
 msgid "Using previously compiled file: %[1]s"
 msgstr "Utilizando archivo previamente compilado: %[1]s"
+
+#: internal/arduino/builder/internal/preprocessor/ctags.go:68
+msgid "Using the preprocessed sketch from the library detection: %[1]s"
+msgstr "Utilizando el sketch preprocesado de la detección de librería: %[1]s"
 
 #: internal/cli/core/download.go:35 internal/cli/core/install.go:37
 msgid "VERSION"
@@ -2870,18 +2917,18 @@ msgstr ""
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:143
 msgid "WARNING: cannot configure platform"
-msgstr ""
+msgstr "ADVERTENCIA: no se puede configurar la plataforma"
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:319
 msgid "WARNING: cannot configure tool"
-msgstr ""
+msgstr "ADVERTENCIA: no se puede configurar la herramienta"
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:261
 #: internal/arduino/cores/packagemanager/install_uninstall.go:367
 msgid "WARNING: cannot run uninstall script"
-msgstr ""
+msgstr "ADVERTENCIA: no se puede correr el script para desinstalar"
 
-#: internal/arduino/builder/libraries.go:301
+#: internal/arduino/builder/libraries.go:311
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -2898,6 +2945,8 @@ msgstr ""
 msgid ""
 "Warning: Board %[1]s doesn't define a %[2]s preference. Auto-set to: %[3]s"
 msgstr ""
+"Precaución: La placa %[1]s no define una preferencia%[2]s. Autoconfigurar "
+"como: %[3]s"
 
 #: internal/cli/lib/search.go:203
 msgid "Website: %s"
@@ -2917,7 +2966,7 @@ msgstr ""
 msgid "You cannot use the %s flag while compiling with a profile."
 msgstr "No se puede usar la bandera %s mientras se compila usando un perfil."
 
-#: internal/arduino/sketch/profiles.go:231
+#: internal/arduino/sketch/profiles.go:232
 msgid ""
 "all platforms in a profile must either require a specific version or not"
 msgstr ""
@@ -2938,7 +2987,7 @@ msgstr ""
 msgid "archivePath"
 msgstr ""
 
-#: internal/arduino/builder/internal/preprocessor/arduino_preprocessor.go:65
+#: internal/arduino/builder/internal/preprocessor/arduino_preprocessor.go:66
 msgid "arduino-preprocessor pattern is missing"
 msgstr ""
 
@@ -2953,6 +3002,8 @@ msgstr ""
 #: internal/cli/lib/search.go:89
 msgid "basic search for \"esp32\" and \"display\" limited to official Maintainer"
 msgstr ""
+"la búsqueda básica para \"esp32\" y \"display\" está limitada al responsable"
+" oficial de mantenimiento"
 
 #: commands/service_upload.go:791
 msgid "binary file not found in %s"
@@ -2982,7 +3033,7 @@ msgstr "no se puede encontrar la última versión de la herramienta %s"
 msgid "can't find pattern for discovery with id %s"
 msgstr ""
 
-#: internal/arduino/builder/internal/detector/detector.go:105
+#: internal/arduino/builder/internal/detector/detector.go:107
 msgid "candidates"
 msgstr "Candidatos"
 
@@ -3043,13 +3094,13 @@ msgstr "no se pudo eliminar la antigua librería"
 #: internal/arduino/sketch/yaml.go:81 internal/arduino/sketch/yaml.go:85
 #: internal/arduino/sketch/yaml.go:89
 msgid "could not update sketch project file"
-msgstr ""
+msgstr "no se pudo actualizar el archivo de proyecto sketch"
 
 #: internal/arduino/resources/install.go:89
 msgid "creating %[1]s: %[2]s"
-msgstr ""
+msgstr "creando %[1]s: %[2]s"
 
-#: internal/arduino/builder/core.go:117 internal/arduino/builder/core.go:141
+#: internal/arduino/builder/core.go:118 internal/arduino/builder/core.go:142
 msgid "creating core cache folder: %s"
 msgstr "creando carpeta núcleo de caché: %s"
 
@@ -3120,13 +3171,13 @@ msgstr "identificador de placa vacío"
 
 #: internal/arduino/sketch/sketch.go:93
 msgid "error loading sketch project file:"
-msgstr ""
+msgstr "error cargando el archivo sketch del proyecto:"
 
 #: internal/arduino/cores/packagemanager/loader.go:632
 msgid "error opening %s"
 msgstr ""
 
-#: internal/arduino/sketch/profiles.go:370
+#: internal/arduino/sketch/profiles.go:371
 msgid "error parsing version constraints"
 msgstr ""
 
@@ -3211,7 +3262,7 @@ msgstr ""
 #: internal/arduino/resources/checksums.go:66
 #: internal/arduino/resources/checksums.go:89
 #: internal/arduino/resources/download.go:36
-#: internal/arduino/resources/helpers.go:39
+#: internal/arduino/resources/helpers.go:45
 #: internal/arduino/resources/install.go:67
 msgid "getting archive path: %s"
 msgstr "obteniendo la ruta del archivo: %s"
@@ -3248,7 +3299,7 @@ msgstr ""
 msgid "interactive terminal not supported for the '%s' output format"
 msgstr ""
 
-#: internal/arduino/sketch/profiles.go:365
+#: internal/arduino/sketch/profiles.go:366
 msgid "invalid '%s' directive"
 msgstr ""
 
@@ -3292,6 +3343,11 @@ msgstr "versión de la librería vacía e inválida: %s"
 msgid "invalid empty option found"
 msgstr ""
 
+#: internal/arduino/resources/filename.go:36
+#: internal/arduino/resources/filename.go:49
+msgid "invalid file name: %q"
+msgstr "nombre de archivo inválido: %q"
+
 #: internal/arduino/libraries/librariesmanager/install.go:279
 #: internal/arduino/libraries/librariesmanager/install.go:282
 #: internal/arduino/libraries/librariesmanager/install.go:289
@@ -3313,14 +3369,19 @@ msgstr "la estructura de la librería no es válida: %s"
 
 #: internal/arduino/libraries/libraries_location.go:97
 msgid "invalid library location: %s"
+msgstr "la ubicación de la librería no es válida: %s"
+
+#: commands/service_profile_lib_add.go:58
+msgid "invalid library path"
 msgstr ""
 
-#: internal/arduino/sketch/profiles.go:410
-#: internal/arduino/sketch/profiles.go:418
-#: internal/arduino/sketch/profiles.go:423
-#: internal/arduino/sketch/profiles.go:433
+#: internal/arduino/sketch/profiles.go:409
+#: internal/arduino/sketch/profiles.go:421
+#: internal/arduino/sketch/profiles.go:431
+#: internal/arduino/sketch/profiles.go:436
+#: internal/arduino/sketch/profiles.go:446
 msgid "invalid library reference"
-msgstr ""
+msgstr "referencia de librería inválida"
 
 #: internal/arduino/libraries/loader.go:140
 msgid "invalid library: no header files found"
@@ -3328,11 +3389,11 @@ msgstr ""
 
 #: internal/arduino/cores/board.go:148
 msgid "invalid option '%s'"
-msgstr ""
+msgstr "opción inválida '%s'"
 
 #: internal/cli/arguments/show_properties.go:52
 msgid "invalid option '%s'."
-msgstr ""
+msgstr "opción inválida '%s'."
 
 #: internal/inventory/inventory.go:92
 msgid "invalid path creating config dir: %[1]s error"
@@ -3342,11 +3403,11 @@ msgstr ""
 msgid "invalid path writing inventory file: %[1]s error"
 msgstr ""
 
-#: internal/arduino/sketch/profiles.go:377
+#: internal/arduino/sketch/profiles.go:378
 msgid "invalid platform identifier"
 msgstr ""
 
-#: internal/arduino/sketch/profiles.go:388
+#: internal/arduino/sketch/profiles.go:389
 msgid "invalid platform index URL:"
 msgstr ""
 
@@ -3360,7 +3421,7 @@ msgstr ""
 
 #: internal/cli/monitor/monitor.go:182
 msgid "invalid port configuration: %s=%s"
-msgstr ""
+msgstr "configuración de puerto inválida: %s=%s"
 
 #: commands/service_sketch_new.go:86
 msgid ""
@@ -3368,14 +3429,17 @@ msgid ""
 "\"_\", the following ones can also contain \"-\" and \".\". The last one "
 "cannot be \".\"."
 msgstr ""
+"nombre del sketch inválido \"%[1]s\": el primer carácter debe ser "
+"alfanumérico o \"_\", los siguientes también pueden contener \"-\" y \".\". "
+"El último no puede ser \".\"."
 
 #: internal/arduino/cores/board.go:152
 msgid "invalid value '%[1]s' for option '%[2]s'"
 msgstr ""
 
-#: internal/arduino/sketch/profiles.go:435
+#: internal/arduino/sketch/profiles.go:448
 msgid "invalid version"
-msgstr ""
+msgstr "versión inválida"
 
 #: internal/arduino/cores/packagemanager/loader.go:251
 msgid "invalid version directory %s"
@@ -3417,7 +3481,7 @@ msgstr ""
 msgid "library not valid"
 msgstr "librería inválida"
 
-#: internal/arduino/builder/internal/preprocessor/ctags.go:249
+#: internal/arduino/builder/internal/preprocessor/ctags.go:264
 msgid "line too long\n"
 msgstr ""
 
@@ -3475,7 +3539,7 @@ msgstr ""
 msgid "main file missing from sketch: %s"
 msgstr "falta el archivo main en el sketch: %s"
 
-#: internal/arduino/sketch/profiles.go:363
+#: internal/arduino/sketch/profiles.go:364
 msgid "missing '%s' directive"
 msgstr ""
 
@@ -3501,9 +3565,9 @@ msgstr ""
 "falta la versión de plataforma %[1]s:%[2]s a la cual hace referencia la "
 "placa %[3]s"
 
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:192
 msgid "missing signature"
-msgstr ""
+msgstr "firma faltante"
 
 #: internal/arduino/cores/packagemanager/package_manager.go:772
 msgid "monitor release not found: %s"
@@ -3535,7 +3599,7 @@ msgstr ""
 
 #: commands/service_upload.go:813
 msgid "no sketch or build directory/file specified"
-msgstr ""
+msgstr "ningún sketch ni directorio/archivo de compilación especificado"
 
 #: internal/arduino/sketch/sketch.go:56
 msgid "no such file or directory"
@@ -3576,7 +3640,7 @@ msgstr "abriendo boards.txt"
 
 #: internal/arduino/security/signatures.go:82
 msgid "opening signature file: %s"
-msgstr ""
+msgstr "abriendo el archivo de firma: %s"
 
 #: internal/arduino/security/signatures.go:78
 msgid "opening target file: %s"
@@ -3595,6 +3659,10 @@ msgstr ""
 #: internal/arduino/cores/board.go:168
 #: internal/arduino/cores/packagemanager/package_manager.go:271
 msgid "parsing fqbn: %s"
+msgstr ""
+
+#: internal/arduino/builder/cpp/cpp.go:122
+msgid "path contains characters not allowed in build commands"
 msgstr ""
 
 #: internal/arduino/cores/packagemanager/loader.go:199
@@ -3659,7 +3727,7 @@ msgstr "leyendo el directorio %s"
 msgid "reading directory %s content"
 msgstr ""
 
-#: internal/arduino/builder/sketch.go:98
+#: internal/arduino/builder/sketch.go:97
 msgid "reading file %[1]s: %[2]s"
 msgstr ""
 
@@ -3685,7 +3753,7 @@ msgstr ""
 
 #: internal/arduino/sketch/sketch.go:108
 msgid "reading sketch files"
-msgstr ""
+msgstr "leyendo archivos sketch"
 
 #: commands/service_upload.go:716
 msgid "recipe not found '%s'"
@@ -3723,7 +3791,7 @@ msgstr ""
 #: internal/arduino/libraries/loader.go:117
 #: internal/arduino/libraries/loader.go:155
 msgid "scanning sketch examples"
-msgstr ""
+msgstr "escaneando ejemplos del sketch"
 
 #: internal/arduino/resources/install.go:85
 msgid "searching package root dir: %s"
@@ -3732,23 +3800,26 @@ msgstr ""
 #: internal/arduino/security/signatures.go:87
 msgid "signature expired: is your system clock set correctly?"
 msgstr ""
+"la firma expiró: el reloj de su sistema está correctamente establecido?"
 
 #: commands/service_sketch_new.go:78
 msgid "sketch name cannot be empty"
-msgstr ""
+msgstr "el nombre del sketch no puede estar vacío"
 
 #: commands/service_sketch_new.go:91
 msgid "sketch name cannot be the reserved name \"%[1]s\""
-msgstr ""
+msgstr "el nombre del sketch no puede ser el identificador reservado \"%[1]s\""
 
 #: commands/service_sketch_new.go:81
 msgid ""
 "sketch name too long (%[1]d characters). Maximum allowed length is %[2]d"
 msgstr ""
+"el nombre del sketch es demasiado largo (%[1]d caracteres). La longitud "
+"máxima autorizada es %[2]d"
 
 #: internal/arduino/sketch/sketch.go:49 internal/arduino/sketch/sketch.go:54
 msgid "sketch path is not valid"
-msgstr ""
+msgstr "la ruta del sketch no es válida"
 
 #: internal/cli/board/attach.go:35 internal/cli/sketch/archive.go:36
 msgid "sketchPath"
@@ -3761,11 +3832,11 @@ msgstr ""
 #: internal/arduino/resources/install.go:95
 #: internal/arduino/resources/install.go:124
 msgid "syncing extracted archive to disk: %s"
-msgstr ""
+msgstr "sincronizando archivo extraído al disco: %s"
 
 #: internal/arduino/libraries/librariesmanager/install.go:143
 msgid "syncing library to disk:"
-msgstr ""
+msgstr "sincronizando librería al disco:"
 
 #: internal/arduino/resources/checksums.go:117
 msgid "testing archive checksum: %s"
@@ -3787,14 +3858,14 @@ msgstr "probando la integridad del archivo local: %s"
 msgid "text section exceeds available space in board"
 msgstr "la sección de código text excede el espacio disponible en la placa"
 
-#: internal/arduino/builder/internal/detector/detector.go:265
-#: internal/arduino/builder/internal/preprocessor/ctags.go:71
+#: internal/arduino/builder/internal/detector/detector.go:303
+#: internal/arduino/builder/internal/preprocessor/ctags.go:83
 msgid "the compilation database may be incomplete or inaccurate"
 msgstr ""
 
-#: commands/instances.go:486
+#: commands/instances.go:489
 msgid "the platforms requires library %[1]s, but it was not found"
-msgstr ""
+msgstr "las plataformas requieren la librería %[1]s, pero no fue encontrada"
 
 #: commands/service_board_identify.go:191
 msgid "the server responded with status %s"
@@ -3835,16 +3906,16 @@ msgid ""
 "two different versions of the library %[1]s are required: %[2]s and %[3]s"
 msgstr ""
 
-#: internal/arduino/builder/sketch.go:91
-#: internal/arduino/builder/sketch.go:142
+#: internal/arduino/builder/sketch.go:90
+#: internal/arduino/builder/sketch.go:141
 msgid "unable to compute relative path to the sketch for the item"
 msgstr ""
 
-#: internal/arduino/builder/sketch.go:53
+#: internal/arduino/builder/sketch.go:52
 msgid "unable to create a folder to save the sketch"
-msgstr ""
+msgstr "no se puede crear una carpeta para guardar el sketch"
 
-#: internal/arduino/builder/sketch.go:148
+#: internal/arduino/builder/sketch.go:147
 msgid "unable to create the folder containing the item"
 msgstr ""
 
@@ -3852,15 +3923,15 @@ msgstr ""
 msgid "unable to marshal config to YAML: %v"
 msgstr ""
 
-#: internal/arduino/builder/sketch.go:188
+#: internal/arduino/builder/sketch.go:187
 msgid "unable to read contents of the destination item"
 msgstr ""
 
-#: internal/arduino/builder/sketch.go:159
+#: internal/arduino/builder/sketch.go:158
 msgid "unable to read contents of the source item"
 msgstr ""
 
-#: internal/arduino/builder/sketch.go:171
+#: internal/arduino/builder/sketch.go:170
 msgid "unable to write to destination file"
 msgstr ""
 
@@ -3874,7 +3945,7 @@ msgstr ""
 
 #: internal/arduino/sketch/sketch.go:137
 msgid "unknown sketch file extension '%s'"
-msgstr ""
+msgstr "extensión de archivo sketch '%s' desconocida"
 
 #: internal/arduino/resources/checksums.go:61
 msgid "unsupported hash algorithm: %s"
@@ -3883,7 +3954,7 @@ msgstr ""
 #: internal/arduino/cores/packagemanager/package_manager.go:521
 #: internal/arduino/cores/packagemanager/package_manager.go:523
 msgid "updating platform metadata: %s"
-msgstr ""
+msgstr "actualizando metadata de la plataforma: %s"
 
 #: internal/arduino/cores/packagemanager/package_manager.go:519
 msgid "upgdating platform metadata: %s"
