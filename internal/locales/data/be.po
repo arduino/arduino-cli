@@ -12,7 +12,7 @@ msgstr ""
 msgid "%[1]s %[2]s Version: %[3]s Commit: %[4]s Date: %[5]s"
 msgstr "%[2]s%[1]sВерсія: %[3]s Фіксацыі: %[4]s Дата: %[5]s"
 
-#: internal/arduino/builder/internal/detector/detector.go:635
+#: internal/arduino/builder/internal/detector/detector.go:682
 msgid "%[1]s folder is no longer supported! See %[2]s for more information"
 msgstr ""
 "%[1]s каталог больш не падтрымліваецца!\n"
@@ -26,7 +26,7 @@ msgstr "%[1]s несапраўдны, перабудаваць усё"
 msgid "%[1]s is required but %[2]s is currently installed."
 msgstr "Патрабуецца %[1]s, але ў дадзены момант усталяваны %[2]s."
 
-#: internal/arduino/builder/builder.go:496
+#: internal/arduino/builder/builder.go:500
 msgid "%[1]s pattern is missing"
 msgstr "Шаблон %[1]s адсутнічае"
 
@@ -63,7 +63,7 @@ msgstr "%s павинны быць >= 1024"
 msgid "%s must be installed."
 msgstr "%s павінен быць усталяваны."
 
-#: internal/arduino/builder/internal/preprocessor/ctags.go:201
+#: internal/arduino/builder/internal/preprocessor/ctags.go:213
 msgid "%s pattern is missing"
 msgstr "Шаблон %s адсутнічае"
 
@@ -83,7 +83,7 @@ msgstr ""
 msgid "(hidden)"
 msgstr "(схаваны)"
 
-#: internal/arduino/builder/libraries.go:320
+#: internal/arduino/builder/libraries.go:330
 msgid "(legacy)"
 msgstr "(састарэлы)"
 
@@ -158,16 +158,16 @@ msgstr "Усе ядры ўжо ўсталяваныя ў апошняй верс
 msgid "Already installed %s"
 msgstr "%s ужо ўсталяваны"
 
-#: internal/arduino/builder/internal/detector/detector.go:103
+#: internal/arduino/builder/internal/detector/detector.go:105
 msgid "Alternatives for %[1]s: %[2]s"
 msgstr "Варыянт для %[1]s: %[2]s"
 
-#: internal/arduino/builder/internal/preprocessor/ctags.go:70
-#: internal/arduino/builder/internal/preprocessor/ctags.go:248
+#: internal/arduino/builder/internal/preprocessor/ctags.go:82
+#: internal/arduino/builder/internal/preprocessor/ctags.go:263
 msgid "An error occurred adding prototypes"
 msgstr "Адбылася памылка пры даданні прататыпаў"
 
-#: internal/arduino/builder/internal/detector/detector.go:264
+#: internal/arduino/builder/internal/detector/detector.go:302
 msgid "An error occurred detecting libraries"
 msgstr "Адбылася памылка пры выяўленні бібліятэк"
 
@@ -183,7 +183,7 @@ msgstr "Архітэктура: %s"
 msgid "Archive already exists"
 msgstr "Архіў ужо існуе"
 
-#: internal/arduino/builder/core.go:164
+#: internal/arduino/builder/core.go:165
 msgid "Archiving built core (caching) in: %[1]s"
 msgstr "Архіваванне ўбудаванага ядра (кэшаванне) у: %[1]s"
 
@@ -274,7 +274,7 @@ msgstr "Назва платы:"
 msgid "Board version:"
 msgstr "Версія платы:"
 
-#: internal/arduino/builder/sketch.go:269
+#: internal/arduino/builder/sketch.go:271
 msgid "Bootloader file specified but missing: %[1]s"
 msgstr "Паказаны файл загрузніка адсутнічае: %[1]s"
 
@@ -290,7 +290,7 @@ msgstr ""
 "Зборкі ядраў і сцэнараў захоўваюцца ў дадзеных каталогу для кэшавання і "
 "паўторнага ўжывання."
 
-#: internal/arduino/resources/index.go:71
+#: internal/arduino/resources/index.go:83
 msgid "Can't create data directory %s"
 msgstr "Не атрымалася стварыць каталог дадзеных %s"
 
@@ -438,7 +438,7 @@ msgstr "Каманды для кіравання бібліятэкамі ў п�
 msgid "Compiled sketch not found in %s"
 msgstr "Скампіляваны сцэнар не знойдзены ў %s"
 
-#: internal/arduino/builder/internal/runner/task.go:76
+#: internal/arduino/builder/internal/runner/task.go:86
 msgid "Compiler error output has been truncated."
 msgstr "Выходныя дадзеныя пра памылку кампілятара былі ўсечаныя."
 
@@ -446,19 +446,19 @@ msgstr "Выходныя дадзеныя пра памылку кампілят
 msgid "Compiles Arduino sketches."
 msgstr "Кампіляцыя сцэнараў Arduino."
 
-#: internal/arduino/builder/builder.go:430
+#: internal/arduino/builder/builder.go:434
 msgid "Compiling core..."
 msgstr "Кампіляцыя ядра..."
 
-#: internal/arduino/builder/builder.go:409
+#: internal/arduino/builder/builder.go:413
 msgid "Compiling libraries..."
 msgstr "Кампіляцыя бібліятэкі..."
 
-#: internal/arduino/builder/libraries.go:147
+#: internal/arduino/builder/libraries.go:149
 msgid "Compiling library \"%[1]s\""
 msgstr "Кампіляцыя бібліятэкі \"%[1]s\""
 
-#: internal/arduino/builder/builder.go:393
+#: internal/arduino/builder/builder.go:397
 msgid "Compiling sketch..."
 msgstr "Кампіляцыя сцэнара"
 
@@ -506,11 +506,11 @@ msgstr ""
 msgid "Core"
 msgstr "Ядро"
 
-#: commands/instances.go:573
+#: commands/instances.go:576
 msgid "Could not create index directory"
 msgstr "Не атрымалася стварыць індэксны каталог"
 
-#: internal/arduino/builder/core.go:42
+#: internal/arduino/builder/core.go:41
 msgid "Couldn't deeply cache core build: %[1]s"
 msgstr "Не атрымалася глыбока кэшаваць зборку ядра: %[1]s"
 
@@ -625,7 +625,7 @@ msgstr "Залежнасці: %s"
 msgid "Description"
 msgstr "Апісанне"
 
-#: internal/arduino/builder/builder.go:314
+#: internal/arduino/builder/builder.go:315
 msgid "Detecting libraries used..."
 msgstr "Выяўленне бібліятэк, якія ўжываюцца..."
 
@@ -709,17 +709,17 @@ msgstr "Памылка спампоўкі"
 msgid "Downloading %s"
 msgstr "Спампоўка %s"
 
-#: internal/arduino/resources/index.go:149
+#: internal/arduino/resources/index.go:176
 msgid "Downloading index signature: %s"
 msgstr "Спампоўка індэкснай сігнатуры: %s"
 
-#: commands/instances.go:650 commands/instances.go:668
-#: commands/instances.go:682 commands/instances.go:699
-#: internal/arduino/resources/index.go:93
+#: commands/instances.go:653 commands/instances.go:671
+#: commands/instances.go:685 commands/instances.go:702
+#: internal/arduino/resources/index.go:112
 msgid "Downloading index: %s"
 msgstr "Спамоўка індэксаў: %s"
 
-#: commands/instances.go:417
+#: commands/instances.go:420
 msgid "Downloading library %s"
 msgstr "Спампоўка бібліятэкі %s"
 
@@ -768,7 +768,7 @@ msgstr "Памылка дадання %s: %v"
 msgid "Error adding file to sketch archive"
 msgstr "Памылка пры даданні файла ў архіў сцэнараў"
 
-#: internal/arduino/builder/core.go:170
+#: internal/arduino/builder/core.go:171
 msgid "Error archiving built core (caching) in %[1]s: %[2]s"
 msgstr "Памылка архівавання ўбудаванага ядра (кэшавання) у %[1]s: %[2]s"
 
@@ -827,15 +827,15 @@ msgstr "Памылка пры спампоўцы %[1]s: %[2]v"
 msgid "Error downloading %s"
 msgstr "Памылка пры спампоўцы %s"
 
-#: commands/instances.go:747 internal/arduino/resources/index.go:94
+#: commands/instances.go:750 internal/arduino/resources/index.go:113
 msgid "Error downloading index '%s'"
 msgstr "Памылка пры спампоўцы індэксу '%s'"
 
-#: internal/arduino/resources/index.go:150
+#: internal/arduino/resources/index.go:177
 msgid "Error downloading index signature '%s'"
 msgstr "Памылка пры спампоўцы індэкснай сігнатуры '%s'"
 
-#: commands/instances.go:430 commands/instances.go:436
+#: commands/instances.go:433 commands/instances.go:439
 msgid "Error downloading library %s"
 msgstr "Памылка пры спамоўцы бібліятэкі %s"
 
@@ -884,8 +884,8 @@ msgstr "Памылка падчас выдалення: %v"
 msgid "Error during upgrade: %v"
 msgstr "Памылка падчас абнаўлення: %v"
 
-#: internal/arduino/resources/index.go:116
-#: internal/arduino/resources/index.go:135
+#: internal/arduino/resources/index.go:137
+#: internal/arduino/resources/index.go:158
 msgid "Error extracting %s"
 msgstr "Памылка пыр выманні %s"
 
@@ -958,7 +958,7 @@ msgstr "Памылка пры ўсталяванні бібліятэкі Git: %
 msgid "Error installing Zip Library: %v"
 msgstr "Памылка пры ўсталяванні бібліятэкі Zip: %v"
 
-#: commands/instances.go:446
+#: commands/instances.go:449
 msgid "Error installing library %s"
 msgstr "Памылка пры ўсталяванні бібліятэкі %s"
 
@@ -994,7 +994,7 @@ msgstr "Памылка пры загрузцы апаратнай платфор
 msgid "Error loading index %s"
 msgstr "Памылка пры загрузцы індэкса %s"
 
-#: internal/arduino/resources/index.go:110
+#: internal/arduino/resources/index.go:131
 msgid "Error opening %s"
 msgstr "Памылка пры адкрыцці %s"
 
@@ -1035,15 +1035,15 @@ msgstr "Памылка пры выманні спісу ядраў: %v"
 msgid "Error rolling-back changes: %s"
 msgstr "Памылка пры адкаце змяненняў: %s"
 
-#: internal/arduino/resources/index.go:177
-#: internal/arduino/resources/index.go:189
-#: internal/arduino/resources/index.go:192
+#: internal/arduino/resources/index.go:203
+#: internal/arduino/resources/index.go:215
+#: internal/arduino/resources/index.go:218
 msgid "Error saving downloaded index"
 msgstr "Памылка пры захаванні спампаванага індэкса"
 
-#: internal/arduino/resources/index.go:184
-#: internal/arduino/resources/index.go:196
-#: internal/arduino/resources/index.go:199
+#: internal/arduino/resources/index.go:210
+#: internal/arduino/resources/index.go:222
+#: internal/arduino/resources/index.go:225
 msgid "Error saving downloaded index signature"
 msgstr "Памылка пры захаванні спампаванай індэкснай сігнатуры"
 
@@ -1091,12 +1091,12 @@ msgstr "Памылка пры абнаўленні бібліятэк"
 msgid "Error upgrading platform: %s"
 msgstr "Памылка пры абнаўленні платформы: %s"
 
-#: internal/arduino/resources/index.go:159
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:186
+#: internal/arduino/resources/index.go:192
 msgid "Error verifying signature"
 msgstr "Памылка пры праверцы сігнатуры"
 
-#: internal/arduino/builder/internal/detector/detector.go:510
+#: internal/arduino/builder/internal/detector/detector.go:557
 msgid "Error while detecting libraries included by %[1]s"
 msgstr "Памылка пры выяўленні бібліятэк, якія ўключаныя %[1]s"
 
@@ -1200,7 +1200,7 @@ msgstr ""
 "Не атрымалася праслухаць порт TCP: %s.\n"
 "Адрас, які ўжо ўжываецца."
 
-#: internal/arduino/builder/internal/detector/detector.go:306
+#: internal/arduino/builder/internal/detector/detector.go:344
 msgid "Failed to load library discovery cache: %[1]s"
 msgstr "Не атрымалася загрузіць кэш выяўлення бібліятэкі: %[1]s"
 
@@ -1289,7 +1289,7 @@ msgstr "Стварэнне сцэнару завяршэння"
 msgid "Generates completion scripts for various shells"
 msgstr "Стварэнне сцэнару завяршэння для розных абалонак"
 
-#: internal/arduino/builder/builder.go:343
+#: internal/arduino/builder/builder.go:347
 msgid "Generating function prototypes..."
 msgstr "Стварэнне прататыпаў функцый..."
 
@@ -1367,7 +1367,7 @@ msgstr "Усталявана %s"
 msgid "Installing %s"
 msgstr "Усталяванне %s"
 
-#: commands/instances.go:444
+#: commands/instances.go:447
 msgid "Installing library %s"
 msgstr "Усталяванне бібліятэкі %s"
 
@@ -1389,7 +1389,7 @@ msgstr ""
 msgid "Installs one or more specified libraries into the system."
 msgstr "Усталёўвае ў сістэму адну ці некалькі названых бібліятэк."
 
-#: internal/arduino/builder/internal/detector/detector.go:552
+#: internal/arduino/builder/internal/detector/detector.go:599
 msgid "Internal error in cache"
 msgstr "Унутраная памылка ў кэшы"
 
@@ -1413,7 +1413,7 @@ msgstr "Хібны адрас URL"
 msgid "Invalid additional URL: %v"
 msgstr "Хібны дадатковы адрас URL: %v"
 
-#: internal/arduino/resources/index.go:122
+#: internal/arduino/resources/index.go:145
 msgid "Invalid archive: file %[1]s not found in archive %[2]s"
 msgstr "Хібны архіў: файл %[1]s не знойдзены ў архіве %[2]s"
 
@@ -1435,7 +1435,7 @@ msgstr "Хібны памер дадзеных рэгулярнага выраз
 msgid "Invalid eeprom size regexp: %s"
 msgstr "Хібны памер eeprom рэгулярнага выразу: %s"
 
-#: commands/instances.go:683
+#: commands/instances.go:686
 msgid "Invalid index URL: %s"
 msgstr "Хібны індэкс адрасу URL: %s"
 
@@ -1459,7 +1459,7 @@ msgstr "Хібны каталог бібліятэкі ў праекце сцэ�
 msgid "Invalid logging level: %s"
 msgstr "Хібны ўзровень вядзення часопіса: %s"
 
-#: commands/instances.go:700
+#: commands/instances.go:703
 msgid "Invalid network configuration: %s"
 msgstr "Хібная канфігурацыя сеткі: %s"
 
@@ -1471,7 +1471,7 @@ msgstr "Хібны network.proxy '%[1]s': %[2]s"
 msgid "Invalid output format: %s"
 msgstr "Хібны фармат вываду: %s"
 
-#: commands/instances.go:667
+#: commands/instances.go:670
 msgid "Invalid package index in %s"
 msgstr "Хібны індэкс пакету ў %s"
 
@@ -1534,7 +1534,7 @@ msgstr "Назва бібліятэкі"
 msgid "Latest"
 msgstr "Апошні"
 
-#: internal/arduino/builder/libraries.go:106
+#: internal/arduino/builder/libraries.go:108
 msgid "Library %[1]s has been declared precompiled:"
 msgstr "Бібліятэка %[1]s была абвешчаная папярэдне скампіляванай:"
 
@@ -1556,7 +1556,7 @@ msgstr "Бібліятэка %s ужо апошняй версіі"
 msgid "Library %s is not installed"
 msgstr "Бібліятэка %s не ўсталяваная"
 
-#: commands/instances.go:423
+#: commands/instances.go:426
 msgid "Library %s not found"
 msgstr "Бібліятэка %s не знойдзеная"
 
@@ -1564,12 +1564,16 @@ msgstr "Бібліятэка %s не знойдзеная"
 msgid "Library '%s' not found"
 msgstr "Бібліятэка '%s' не знойдзеная"
 
-#: internal/arduino/builder/internal/detector/detector.go:644
+#: internal/arduino/builder/internal/detector/detector.go:691
 msgid ""
 "Library can't use both '%[1]s' and '%[2]s' folders. Double check in '%[3]s'."
 msgstr ""
 "Бібліятэка не можа ўжываць абодва каталога '%[1]s' і '%[2]s'.\n"
 "Праверце '%[3]s' яшчэ раз."
+
+#: commands/instances.go:404
+msgid "Library directory %s in sketch project is outside the sketch folder"
+msgstr ""
 
 #: commands/cmderrors/cmderrors.go:612
 msgid "Library install failed"
@@ -1584,7 +1588,7 @@ msgstr "Бібліятэка ўсталяваная"
 msgid "License: %s"
 msgstr "Ліцэнзія: %s"
 
-#: internal/arduino/builder/builder.go:446
+#: internal/arduino/builder/builder.go:450
 msgid "Linking everything together..."
 msgstr "Звязваць усё разам..."
 
@@ -1679,7 +1683,7 @@ msgstr ""
 "Паведамленні з дадзеным узроўнем і вышэй будуць рэгістравацца.\n"
 "Дапушчальнымі ўзроўнямі з'яўляюцца:"
 
-#: internal/arduino/builder/internal/detector/detector.go:639
+#: internal/arduino/builder/internal/detector/detector.go:686
 msgid "Missing '%[1]s' from library in %[2]s"
 msgstr "Адсутнічае '%[1]s' з бібліятэкі ў %[2]s"
 
@@ -1727,7 +1731,7 @@ msgstr "Манітор '%s' не знойдзены"
 msgid "Monitor port settings:"
 msgstr "Налады манітора порта:"
 
-#: internal/arduino/builder/internal/detector/detector.go:201
+#: internal/arduino/builder/internal/detector/detector.go:203
 msgid "Multiple libraries were found for \"%[1]s\""
 msgstr "Было знойдзена некалькі бібліятэк для \"%[1]s\""
 
@@ -1807,7 +1811,7 @@ msgstr ""
 "Недастаткова памяці; азнаёмцеся %[1]s з парадамі па памяншэнні займаемага "
 "памеру."
 
-#: internal/arduino/builder/internal/detector/detector.go:204
+#: internal/arduino/builder/internal/detector/detector.go:206
 msgid "Not used: %[1]s"
 msgstr "Не ўжываецца: %[1]s"
 
@@ -2068,8 +2072,8 @@ msgstr "Порт зачынены: %v"
 msgid "Port monitor error"
 msgstr "Памылка манитора порта"
 
-#: internal/arduino/builder/libraries.go:115
-#: internal/arduino/builder/libraries.go:123
+#: internal/arduino/builder/libraries.go:117
+#: internal/arduino/builder/libraries.go:125
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr "Папярэдне скампіляваная бібліятэка ў \"%[1]s\" не знойдзеная"
 
@@ -2172,7 +2176,7 @@ msgstr ""
 msgid "Run the Arduino CLI as a gRPC daemon."
 msgstr "Запусціць Arduino CLI як дэман gRPC."
 
-#: internal/arduino/builder/core.go:43
+#: internal/arduino/builder/core.go:42
 msgid "Running normal build of the core..."
 msgstr "Выконваецца звычайная зборка ядра..."
 
@@ -2509,7 +2513,7 @@ msgstr "Прапускаць стварэння архіва: %[1]s"
 msgid "Skipping compile of: %[1]s"
 msgstr "Прапускаць кампіляцыі: %[1]s"
 
-#: internal/arduino/builder/internal/detector/detector.go:153
+#: internal/arduino/builder/internal/detector/detector.go:155
 msgid "Skipping dependencies detection for precompiled library %[1]s"
 msgstr ""
 "Выяўленне прапушчаных залежнасцяў для папярэдне скампіляванай бібліятэкі "
@@ -2538,7 +2542,7 @@ msgstr "Прапускаць сцэнар uninstall "
 msgid "Skipping: %[1]s"
 msgstr "Прапускаць: %[1]s"
 
-#: commands/instances.go:720
+#: commands/instances.go:723
 msgid "Some indexes could not be updated."
 msgstr "Некаторыя індэксы не атрымалася абнавіць."
 
@@ -2617,11 +2621,11 @@ msgstr ""
 "Ключ '%[1]v' не з'яўляецца спісам элементаў, не можа быць выдалены з яго.\n"
 "Ці можа быць трэба ўжываць '%[2]s'?"
 
-#: internal/arduino/builder/internal/detector/detector.go:526
+#: internal/arduino/builder/internal/detector/detector.go:573
 msgid "The library %[1]s has been added from sketch project."
 msgstr "Бібліятэка %[1]s была дададзеная з праекту сцэнара."
 
-#: internal/arduino/builder/internal/detector/detector.go:375
+#: internal/arduino/builder/internal/detector/detector.go:414
 msgid "The library %[1]s has been queued for inclusion from sketch project."
 msgstr ""
 "Бібліятэка %[1]s была пастаўленая ў чаргу на ўключэнне ў праект сцэнара."
@@ -2630,7 +2634,7 @@ msgstr ""
 msgid "The library %s has multiple installations:"
 msgstr "Бібліятэка %s мае некалькі ўсталяванняў:"
 
-#: internal/arduino/builder/builder.go:332
+#: internal/arduino/builder/builder.go:336
 msgid ""
 "The list of included libraries has been changed... rebuilding all libraries."
 msgstr "Спіс уключаных бібліятэк быў зменены... перабудоўваем усе бібліятэкі."
@@ -2663,11 +2667,11 @@ msgstr ""
 "Шлях да каталога каталогаў для пошуку карыстальніцкіх ключоў для подпісу і шыфравання двайковага файла.\n"
 "Ужываецца толькі платформамі, якія яго падтрымліваюць."
 
-#: internal/arduino/builder/libraries.go:165
+#: internal/arduino/builder/libraries.go:167
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr "Платформа не падтрымлівае '%[1]s' папярэдне скампіляваныя бібліятэкі."
 
-#: commands/instances.go:477
+#: commands/instances.go:480
 msgid "The platform requires library %[1]s, but profile forces version %[2]s."
 msgstr ""
 "Для платформы патрабуецца бібліятэка %[1]s, але профіль вызначае версію "
@@ -2741,7 +2745,7 @@ msgstr "Тыпы: %s"
 msgid "URL:"
 msgstr "Адрас URL:"
 
-#: internal/arduino/builder/core.go:166
+#: internal/arduino/builder/core.go:167
 msgid ""
 "Unable to cache built core, please tell %[1]s maintainers to follow %[2]s"
 msgstr ""
@@ -2765,7 +2769,7 @@ msgstr "Няма доступу да хатняга каталогу карыс�
 msgid "Unable to open file for logging: %s"
 msgstr "Не атрымалася адчыніць файл для вядзення часопіса: %s"
 
-#: commands/instances.go:649
+#: commands/instances.go:652
 msgid "Unable to parse URL"
 msgstr "Не атрымалася разабраць адрас URL"
 
@@ -2910,7 +2914,7 @@ msgstr "Ужытая бібліятэка"
 msgid "Used platform"
 msgstr "Ужытая платформа"
 
-#: internal/arduino/builder/internal/detector/detector.go:202
+#: internal/arduino/builder/internal/detector/detector.go:204
 msgid "Used: %[1]s"
 msgstr "Ужыта: %[1]s"
 
@@ -2918,7 +2922,7 @@ msgstr "Ужыта: %[1]s"
 msgid "Using board '%[1]s' from platform in folder: %[2]s"
 msgstr "Ужыванне платы '%[1]s' з платформы ў каталог: %[2]s"
 
-#: internal/arduino/builder/internal/detector/detector.go:474
+#: internal/arduino/builder/internal/detector/detector.go:518
 msgid "Using cached library dependencies for file: %[1]s"
 msgstr "Ужыванне кэшаванай бібліятэкі залежнасцяў для файла: %[1]s"
 
@@ -2942,20 +2946,20 @@ msgstr ""
 "Ужыванне стандартнай канфігурацыі манітора.\n"
 "Увага: для працы вашай платы могуць спатрэбіцца іншыя налады!\n"
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:340
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr "Ужыванне бібліятэкі %[1]s з версіяй %[2]s у каталогу: %[3]s %[4]s"
 
-#: internal/arduino/builder/libraries.go:324
+#: internal/arduino/builder/libraries.go:334
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "Ужыванне бібліятэкі %[1]s у каталогу: %[2]s %[3]s"
 
-#: internal/arduino/builder/core.go:121 internal/arduino/builder/core.go:133
+#: internal/arduino/builder/core.go:122 internal/arduino/builder/core.go:134
 msgid "Using precompiled core: %[1]s"
 msgstr "Ужыванне папярэдне скампіляванага ядра: %[1]s"
 
-#: internal/arduino/builder/libraries.go:112
-#: internal/arduino/builder/libraries.go:120
+#: internal/arduino/builder/libraries.go:114
+#: internal/arduino/builder/libraries.go:122
 msgid "Using precompiled library in %[1]s"
 msgstr "Ужыванне папярэдне скампіляванай бібліятэкі ў %[1]s"
 
@@ -2963,6 +2967,10 @@ msgstr "Ужыванне папярэдне скампіляванай бібл�
 #: internal/arduino/builder/compilation.go:148
 msgid "Using previously compiled file: %[1]s"
 msgstr "Ужыванне раней скампіляванага файла: %[1]s"
+
+#: internal/arduino/builder/internal/preprocessor/ctags.go:68
+msgid "Using the preprocessed sketch from the library detection: %[1]s"
+msgstr ""
 
 #: internal/cli/core/download.go:35 internal/cli/core/install.go:37
 msgid "VERSION"
@@ -3005,7 +3013,7 @@ msgstr "Увага: не атрымалася канфігураваць інс�
 msgid "WARNING: cannot run uninstall script"
 msgstr "Увага: не атрымалася запусціць сцэнар uninstall"
 
-#: internal/arduino/builder/libraries.go:301
+#: internal/arduino/builder/libraries.go:311
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -3043,7 +3051,7 @@ msgstr "Запіс бягучай канфігурацыі ў файл канф�
 msgid "You cannot use the %s flag while compiling with a profile."
 msgstr "Вы не можаце ўжываць аргумент %s пры кампіляцыі з ужываннем профілю."
 
-#: internal/arduino/sketch/profiles.go:231
+#: internal/arduino/sketch/profiles.go:232
 msgid ""
 "all platforms in a profile must either require a specific version or not"
 msgstr ""
@@ -3067,7 +3075,7 @@ msgstr "архіў несапраўдны: файлы верхняга ўзро�
 msgid "archivePath"
 msgstr "шлях да архіва"
 
-#: internal/arduino/builder/internal/preprocessor/arduino_preprocessor.go:65
+#: internal/arduino/builder/internal/preprocessor/arduino_preprocessor.go:66
 msgid "arduino-preprocessor pattern is missing"
 msgstr "адсутнічае шаблон arduino-preprocessor"
 
@@ -3111,7 +3119,7 @@ msgstr "не атрымлася знайсці апошнюю версію ін�
 msgid "can't find pattern for discovery with id %s"
 msgstr "не атрымалася знайсці шаблон для выяўлення з ідэнтыфікатарам %s"
 
-#: internal/arduino/builder/internal/detector/detector.go:105
+#: internal/arduino/builder/internal/detector/detector.go:107
 msgid "candidates"
 msgstr "кандыдаты"
 
@@ -3178,7 +3186,7 @@ msgstr "не атрымалася абнавіць сцэнар праекту"
 msgid "creating %[1]s: %[2]s"
 msgstr "стварэнне %[1]s: %[2]s"
 
-#: internal/arduino/builder/core.go:117 internal/arduino/builder/core.go:141
+#: internal/arduino/builder/core.go:118 internal/arduino/builder/core.go:142
 msgid "creating core cache folder: %s"
 msgstr "стварэнне асноўнага каталогу кэша: %s"
 
@@ -3255,7 +3263,7 @@ msgstr "памылка пры загрузцы сцэнара праекту:"
 msgid "error opening %s"
 msgstr "памылка пры адкрыцці %s"
 
-#: internal/arduino/sketch/profiles.go:370
+#: internal/arduino/sketch/profiles.go:371
 msgid "error parsing version constraints"
 msgstr "памылка пры разборы абмежаванняў версіі"
 
@@ -3341,7 +3349,7 @@ msgstr "атрыманне інфармацыі пра архіў: %s"
 #: internal/arduino/resources/checksums.go:66
 #: internal/arduino/resources/checksums.go:89
 #: internal/arduino/resources/download.go:36
-#: internal/arduino/resources/helpers.go:39
+#: internal/arduino/resources/helpers.go:45
 #: internal/arduino/resources/install.go:67
 msgid "getting archive path: %s"
 msgstr "атрыманне шляху да архіва: %"
@@ -3378,7 +3386,7 @@ msgstr "усталяванне платформы %[1]s: %[2]s"
 msgid "interactive terminal not supported for the '%s' output format"
 msgstr "інтэрактыўны тэрмінал не падтрымліваецца для выхаднога фармату '%s'"
 
-#: internal/arduino/sketch/profiles.go:365
+#: internal/arduino/sketch/profiles.go:366
 msgid "invalid '%s' directive"
 msgstr "хібная дырэктыва '%s'"
 
@@ -3422,6 +3430,11 @@ msgstr "хібная пустая версія адра: %s"
 msgid "invalid empty option found"
 msgstr "знойдзена хібная пустая налада"
 
+#: internal/arduino/resources/filename.go:36
+#: internal/arduino/resources/filename.go:49
+msgid "invalid file name: %q"
+msgstr ""
+
 #: internal/arduino/libraries/librariesmanager/install.go:279
 #: internal/arduino/libraries/librariesmanager/install.go:282
 #: internal/arduino/libraries/librariesmanager/install.go:289
@@ -3445,10 +3458,15 @@ msgstr "хібны макет бібліятэкі: %s"
 msgid "invalid library location: %s"
 msgstr "хібнае размяшчэнне бібліятэкі: %s"
 
-#: internal/arduino/sketch/profiles.go:410
-#: internal/arduino/sketch/profiles.go:418
-#: internal/arduino/sketch/profiles.go:423
-#: internal/arduino/sketch/profiles.go:433
+#: commands/service_profile_lib_add.go:58
+msgid "invalid library path"
+msgstr ""
+
+#: internal/arduino/sketch/profiles.go:409
+#: internal/arduino/sketch/profiles.go:421
+#: internal/arduino/sketch/profiles.go:431
+#: internal/arduino/sketch/profiles.go:436
+#: internal/arduino/sketch/profiles.go:446
 msgid "invalid library reference"
 msgstr "хібны спасылак на бібліятэку"
 
@@ -3472,11 +3490,11 @@ msgstr "хібны шлях для стварэння каталога канф�
 msgid "invalid path writing inventory file: %[1]s error"
 msgstr "хібны шлях для запісу файла інвентарызацыі: памылка %[1]s"
 
-#: internal/arduino/sketch/profiles.go:377
+#: internal/arduino/sketch/profiles.go:378
 msgid "invalid platform identifier"
 msgstr "хібны ідэнтыфікатар платформы"
 
-#: internal/arduino/sketch/profiles.go:388
+#: internal/arduino/sketch/profiles.go:389
 msgid "invalid platform index URL:"
 msgstr "хібны адрас URL індэкса платформы:"
 
@@ -3505,7 +3523,7 @@ msgstr ""
 msgid "invalid value '%[1]s' for option '%[2]s'"
 msgstr "хібнае значэнне '%[1]s' для налады '%[2]s'"
 
-#: internal/arduino/sketch/profiles.go:435
+#: internal/arduino/sketch/profiles.go:448
 msgid "invalid version"
 msgstr "хібная версія"
 
@@ -3551,7 +3569,7 @@ msgstr "бібліятэка %s ужо ўсталяваная"
 msgid "library not valid"
 msgstr "бібліятэка несапраўдная"
 
-#: internal/arduino/builder/internal/preprocessor/ctags.go:249
+#: internal/arduino/builder/internal/preprocessor/ctags.go:264
 msgid "line too long\n"
 msgstr "радок занадта доўгі\n"
 
@@ -3609,7 +3627,7 @@ msgstr "пошук артэфактаў зборкі"
 msgid "main file missing from sketch: %s"
 msgstr "асноўны файл адсутнічае ў сцэнары: %s"
 
-#: internal/arduino/sketch/profiles.go:363
+#: internal/arduino/sketch/profiles.go:364
 msgid "missing '%s' directive"
 msgstr "адсутнічае дырэктыва '%s'"
 
@@ -3635,7 +3653,7 @@ msgid "missing platform release %[1]s:%[2]s referenced by board %[3]s"
 msgstr ""
 "адсутнічае выпуск платформы %[1]s: %[2]s на які спасылаецца плата %[3]s"
 
-#: internal/arduino/resources/index.go:165
+#: internal/arduino/resources/index.go:192
 msgid "missing signature"
 msgstr "адсутнічае сігнатура"
 
@@ -3736,6 +3754,10 @@ msgstr "пакет '%s' не знойдзены"
 msgid "parsing fqbn: %s"
 msgstr "разбор fqbn: %s"
 
+#: internal/arduino/builder/cpp/cpp.go:122
+msgid "path contains characters not allowed in build commands"
+msgstr ""
+
 #: internal/arduino/cores/packagemanager/loader.go:199
 msgid "path is not a platform directory: %s"
 msgstr "шлях не з'яўляецца каталогам платформы: %s"
@@ -3798,7 +3820,7 @@ msgstr "чытанне каталогу %s"
 msgid "reading directory %s content"
 msgstr "чытанне зместу каталога %s"
 
-#: internal/arduino/builder/sketch.go:98
+#: internal/arduino/builder/sketch.go:97
 msgid "reading file %[1]s: %[2]s"
 msgstr "чытанне файлу %[1]s: %[2]s"
 
@@ -3930,12 +3952,12 @@ msgstr "Праверка цэласнасці лакальнага архіва:
 msgid "text section exceeds available space in board"
 msgstr "тэкставы падзел займае больш месца на плаце"
 
-#: internal/arduino/builder/internal/detector/detector.go:265
-#: internal/arduino/builder/internal/preprocessor/ctags.go:71
+#: internal/arduino/builder/internal/detector/detector.go:303
+#: internal/arduino/builder/internal/preprocessor/ctags.go:83
 msgid "the compilation database may be incomplete or inaccurate"
 msgstr "база дадзеных для складання можа быць няпоўнай ці недакладнай"
 
-#: commands/instances.go:486
+#: commands/instances.go:489
 msgid "the platforms requires library %[1]s, but it was not found"
 msgstr ""
 "для платформаў патрабуецца бібліятэка %[1]s, але яна не была знойдзеная"
@@ -3979,16 +4001,16 @@ msgid ""
 "two different versions of the library %[1]s are required: %[2]s and %[3]s"
 msgstr "патрабуюцца дзве розныя версіі бібліятэкі%[1]s: %[2]s і %[3]s"
 
-#: internal/arduino/builder/sketch.go:91
-#: internal/arduino/builder/sketch.go:142
+#: internal/arduino/builder/sketch.go:90
+#: internal/arduino/builder/sketch.go:141
 msgid "unable to compute relative path to the sketch for the item"
 msgstr "не атрымалася вылічыць адносны шлях да сцэнара элемента"
 
-#: internal/arduino/builder/sketch.go:53
+#: internal/arduino/builder/sketch.go:52
 msgid "unable to create a folder to save the sketch"
 msgstr "не атрымалася стварыць каталог для захавання сцэнара"
 
-#: internal/arduino/builder/sketch.go:148
+#: internal/arduino/builder/sketch.go:147
 msgid "unable to create the folder containing the item"
 msgstr "не атрымалася стварыць каталог, які змяшчае элемент"
 
@@ -3996,15 +4018,15 @@ msgstr "не атрымалася стварыць каталог, які змя
 msgid "unable to marshal config to YAML: %v"
 msgstr "не атрымалася пераўтварыць канфігурацыю ў YAML: %v"
 
-#: internal/arduino/builder/sketch.go:188
+#: internal/arduino/builder/sketch.go:187
 msgid "unable to read contents of the destination item"
 msgstr "не атрымалася прачытаць змест элементу прызначэння"
 
-#: internal/arduino/builder/sketch.go:159
+#: internal/arduino/builder/sketch.go:158
 msgid "unable to read contents of the source item"
 msgstr "не атрымалася прачытаць змест зыходнага элемента"
 
-#: internal/arduino/builder/sketch.go:171
+#: internal/arduino/builder/sketch.go:170
 msgid "unable to write to destination file"
 msgstr "не атрымалася запісаць у файл прызначэння"
 
