@@ -10,11 +10,20 @@
       
       
       
-      
         <link rel="canonical" href="https://arduino.github.io/arduino-cli/1.6/pluggable-discovery-specification/">
       
+      
+        <link rel="prev" href="../platform-specification/">
+      
+      
+        <link rel="next" href="../pluggable-monitor-specification/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -22,31 +31,31 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.a57b2b03.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#009485">
-        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
-    
-    
-    
-      
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
-      
-    
-    
-    
-    
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
     
     
@@ -58,10 +67,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="teal" data-md-color-accent="orange">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
   
-    
-    <script>function __prefix(e){return new URL("..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -78,9 +85,16 @@
       
     </div>
     
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Arduino CLI" class="md-header__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
       
@@ -88,7 +102,8 @@
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -107,49 +122,57 @@
       </div>
     </div>
     
-    
-    
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
       
-<div class="md-search" data-md-component="search" role="dialog">
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
-        
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -179,6 +202,7 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Arduino CLI" class="md-nav__button md-logo" aria-label="Arduino CLI" data-md-component="logo">
@@ -190,11 +214,10 @@
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/arduino/arduino-cli" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     arduino/arduino-cli
@@ -206,14 +229,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href=".." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -221,14 +256,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../installation/" class="md-nav__link">
-        Installation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -236,14 +283,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../UPGRADING/" class="md-nav__link">
-        Upgrading
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -251,14 +310,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../getting-started/" class="md-nav__link">
-        Getting started
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -266,14 +337,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../command-line-completion/" class="md-nav__link">
-        Command line completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -281,14 +364,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../CONTRIBUTING/" class="md-nav__link">
-        How to contribute
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to contribute
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -296,14 +391,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../FAQ/" class="md-nav__link">
-        FAQ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -311,796 +418,1730 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_8">
-          Command reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Command reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_8">
-          <span class="md-nav__icon md-icon"></span>
-          Command reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
           
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Command reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli/" class="md-nav__link">
-        arduino-cli
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arduino-cli
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board/" class="md-nav__link">
-        board
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_attach/" class="md-nav__link">
-        board attach
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board attach
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_details/" class="md-nav__link">
-        board details
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board details
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_list/" class="md-nav__link">
-        board list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_listall/" class="md-nav__link">
-        board listall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board listall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_board_search/" class="md-nav__link">
-        board search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    board search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_burn-bootloader/" class="md-nav__link">
-        burn-bootloader
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    burn-bootloader
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_cache/" class="md-nav__link">
-        cache
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_cache_clean/" class="md-nav__link">
-        cache clean
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache clean
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_compile/" class="md-nav__link">
-        compile
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compile
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_completion/" class="md-nav__link">
-        completion
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    completion
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config/" class="md-nav__link">
-        config
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_dump/" class="md-nav__link">
-        config dump
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config dump
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_init/" class="md-nav__link">
-        config init
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config init
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_add/" class="md-nav__link">
-        config add
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config add
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_delete/" class="md-nav__link">
-        config delete
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config delete
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_get/" class="md-nav__link">
-        config get
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config get
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_remove/" class="md-nav__link">
-        config remove
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config remove
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_config_set/" class="md-nav__link">
-        config set
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config set
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core/" class="md-nav__link">
-        core
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_download/" class="md-nav__link">
-        core download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_install/" class="md-nav__link">
-        core install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_list/" class="md-nav__link">
-        core list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_search/" class="md-nav__link">
-        core search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_uninstall/" class="md-nav__link">
-        core uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_update-index/" class="md-nav__link">
-        core update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_core_upgrade/" class="md-nav__link">
-        core upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_daemon/" class="md-nav__link">
-        daemon
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    daemon
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_debug/" class="md-nav__link">
-        debug
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_debug_check/" class="md-nav__link">
-        debug check
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    debug check
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib/" class="md-nav__link">
-        lib
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_deps/" class="md-nav__link">
-        lib deps
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib deps
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_download/" class="md-nav__link">
-        lib download
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib download
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_examples/" class="md-nav__link">
-        lib examples
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib examples
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_install/" class="md-nav__link">
-        lib install
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib install
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_list/" class="md-nav__link">
-        lib list
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib list
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_search/" class="md-nav__link">
-        lib search
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib search
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_uninstall/" class="md-nav__link">
-        lib uninstall
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib uninstall
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_update-index/" class="md-nav__link">
-        lib update-index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib update-index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_lib_upgrade/" class="md-nav__link">
-        lib upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lib upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_monitor/" class="md-nav__link">
-        monitor
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_outdated/" class="md-nav__link">
-        outdated
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    outdated
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/arduino-cli_profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/arduino-cli_profile_create/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    profile create
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/arduino-cli_profile_lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    profile lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/arduino-cli_profile_lib_add/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    profile lib add
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/arduino-cli_profile_lib_remove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    profile lib remove
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/arduino-cli_profile_set-default/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    profile set-default
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch/" class="md-nav__link">
-        sketch
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch_archive/" class="md-nav__link">
-        sketch archive
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch archive
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_sketch_new/" class="md-nav__link">
-        sketch new
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sketch new
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_update/" class="md-nav__link">
-        update
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    update
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_upgrade/" class="md-nav__link">
-        upgrade
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upgrade
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_upload/" class="md-nav__link">
-        upload
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upload
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../commands/arduino-cli_version/" class="md-nav__link">
-        version
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    version
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_9">
-          gRPC reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="gRPC reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_9">
-          <span class="md-nav__icon md-icon"></span>
-          gRPC reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
           
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    gRPC reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../rpc/commands/" class="md-nav__link">
-        commands
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    commands
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
-        Configuration
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1108,14 +2149,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../integration-options/" class="md-nav__link">
-        Integration options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1123,14 +2176,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-build-process/" class="md-nav__link">
-        Sketch build process
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch build process
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1138,14 +2203,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-specification/" class="md-nav__link">
-        Sketch specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1153,14 +2230,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sketch-project-file/" class="md-nav__link">
-        Sketch project file
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sketch project file
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1168,14 +2257,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../library-specification/" class="md-nav__link">
-        Library specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1183,14 +2284,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../platform-specification/" class="md-nav__link">
-        Platform specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1198,30 +2311,54 @@
     
       
       
-      
-
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Pluggable discovery specification
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable discovery specification
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Pluggable discovery specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable discovery specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-
 
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
@@ -1236,7 +2373,11 @@
       
         <li class="md-nav__item">
   <a href="#pluggable-discovery-api-via-stdinstdout" class="md-nav__link">
-    Pluggable discovery API via stdin/stdout
+    <span class="md-ellipsis">
+      
+        Pluggable discovery API via stdin/stdout
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Pluggable discovery API via stdin/stdout">
@@ -1244,49 +2385,77 @@
         
           <li class="md-nav__item">
   <a href="#hello-command" class="md-nav__link">
-    HELLO command
+    <span class="md-ellipsis">
+      
+        HELLO command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#start-command" class="md-nav__link">
-    START command
+    <span class="md-ellipsis">
+      
+        START command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#stop-command" class="md-nav__link">
-    STOP command
+    <span class="md-ellipsis">
+      
+        STOP command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#quit-command" class="md-nav__link">
-    QUIT command
+    <span class="md-ellipsis">
+      
+        QUIT command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#list-command" class="md-nav__link">
-    LIST command
+    <span class="md-ellipsis">
+      
+        LIST command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#start_sync-command" class="md-nav__link">
-    START_SYNC command
+    <span class="md-ellipsis">
+      
+        START_SYNC command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#invalid-commands" class="md-nav__link">
-    Invalid commands
+    <span class="md-ellipsis">
+      
+        Invalid commands
+      
+    </span>
   </a>
   
 </li>
@@ -1298,29 +2467,111 @@
       
         <li class="md-nav__item">
   <a href="#state-machine" class="md-nav__link">
-    State machine
+    <span class="md-ellipsis">
+      
+        State machine
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#board-identification" class="md-nav__link">
-    Board identification
+    <span class="md-ellipsis">
+      
+        Board identification
+      
+    </span>
   </a>
   
-    <nav class="md-nav" aria-label="Board identification">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-programming-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Programming Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-native-usb-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Native USB Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        --------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-mkr1000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino MKR1000
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -----------------------
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="-----------------------">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#an-important-note-about-vid-and-pid" class="md-nav__link">
-    An important note about vid and pid
+    <span class="md-ellipsis">
+      
+        An important note about vid and pid
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#identification-of-board-options" class="md-nav__link">
-    Identification of board options
+    <span class="md-ellipsis">
+      
+        Identification of board options
+      
+    </span>
   </a>
   
 </li>
@@ -1340,14 +2591,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../pluggable-monitor-specification/" class="md-nav__link">
-        Pluggable monitor specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pluggable monitor specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1355,14 +2618,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../package_index_json-specification/" class="md-nav__link">
-        Package index specification
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package index specification
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1370,62 +2645,108 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_20" type="checkbox" id="__nav_20" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_20">
-          Guides
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Guides" data-md-level="1">
-        <label class="md-nav__title" for="__nav_20">
-          <span class="md-nav__icon md-icon"></span>
-          Guides
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
           
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../guides/secure-boot/" class="md-nav__link">
-        Secure boot
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure boot
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../versioning/" class="md-nav__link">
-        Backward compatibility policy
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backward compatibility policy
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -1444,7 +2765,6 @@
                   <div class="md-sidebar__inner">
                     
 
-
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
@@ -1458,7 +2778,11 @@
       
         <li class="md-nav__item">
   <a href="#pluggable-discovery-api-via-stdinstdout" class="md-nav__link">
-    Pluggable discovery API via stdin/stdout
+    <span class="md-ellipsis">
+      
+        Pluggable discovery API via stdin/stdout
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Pluggable discovery API via stdin/stdout">
@@ -1466,49 +2790,77 @@
         
           <li class="md-nav__item">
   <a href="#hello-command" class="md-nav__link">
-    HELLO command
+    <span class="md-ellipsis">
+      
+        HELLO command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#start-command" class="md-nav__link">
-    START command
+    <span class="md-ellipsis">
+      
+        START command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#stop-command" class="md-nav__link">
-    STOP command
+    <span class="md-ellipsis">
+      
+        STOP command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#quit-command" class="md-nav__link">
-    QUIT command
+    <span class="md-ellipsis">
+      
+        QUIT command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#list-command" class="md-nav__link">
-    LIST command
+    <span class="md-ellipsis">
+      
+        LIST command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#start_sync-command" class="md-nav__link">
-    START_SYNC command
+    <span class="md-ellipsis">
+      
+        START_SYNC command
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#invalid-commands" class="md-nav__link">
-    Invalid commands
+    <span class="md-ellipsis">
+      
+        Invalid commands
+      
+    </span>
   </a>
   
 </li>
@@ -1520,29 +2872,111 @@
       
         <li class="md-nav__item">
   <a href="#state-machine" class="md-nav__link">
-    State machine
+    <span class="md-ellipsis">
+      
+        State machine
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#board-identification" class="md-nav__link">
-    Board identification
+    <span class="md-ellipsis">
+      
+        Board identification
+      
+    </span>
   </a>
   
-    <nav class="md-nav" aria-label="Board identification">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-programming-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Programming Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-zero-native-usb-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Zero (Native USB Port)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        --------------------------------------
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-mkr1000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino MKR1000
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -----------------------
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="-----------------------">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#an-important-note-about-vid-and-pid" class="md-nav__link">
-    An important note about vid and pid
+    <span class="md-ellipsis">
+      
+        An important note about vid and pid
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#identification-of-board-options" class="md-nav__link">
-    Identification of board options
+    <span class="md-ellipsis">
+      
+        Identification of board options
+      
+    </span>
   </a>
   
 </li>
@@ -1560,18 +2994,19 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
                 
-                  <a href="https://github.com/arduino/arduino-cli/blob/master/docs/pluggable-discovery-specification.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                  <h1>Pluggable discovery specification</h1>
-                
-                <p>Discovery tools are a special kind of tool used to find supported boards, a platform developer can create their own
+                  
+
+
+  
+  
+
+
+<p>Discovery tools are a special kind of tool used to find supported boards, a platform developer can create their own
 following the specification below. These tools must be in the form of executables that can be launched as a subprocess
 using a <code>platform.txt</code> command line recipe. They communicate to the parent process via stdin/stdout, accepting commands
 as plain text strings from stdin and sending answers back in JSON format on stdout. Each tool will implement the
@@ -1598,12 +3033,12 @@ pluggable discovery protocol that the client/IDE supports. The syntax of the com
 <li><code>HELLO 1 "arduino-cli 1.2.3"</code></li>
 </ul>
 <p>the response to the command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hello&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;protocolVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "hello",
+  "protocolVersion": 1,
+  "message": "OK"
+}</code></p>
 <p>The <code>protocolVersion</code> field represents the protocol version that will be used in the rest of the communication. There
 are three possible cases:</p>
 <ul>
@@ -1619,56 +3054,56 @@ are three possible cases:</p>
 <h4 id="start-command">START command<a class="headerlink" href="#start-command" title="Permanent link">&para;</a></h4>
 <p>The <code>START</code> command initializes and starts the discovery internal subroutines. This command must be called before
 <code>LIST</code>. The response to the start command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start",
+  "message": "OK"
+}</code></p>
 <p>If the discovery could not start, for any reason, it must report the error with:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Permission error&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start",
+  "error": true,
+  "message": "Permission error"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <h4 id="stop-command">STOP command<a class="headerlink" href="#stop-command" title="Permanent link">&para;</a></h4>
 <p>The <code>STOP</code> command stops the discovery internal subroutines and possibly frees the internally used resources. This
 command should be called if the client wants to pause the discovery for a while. The response to the command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stop&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "stop",
+  "message": "OK"
+}</code></p>
 <p>If an error occurs:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stop&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource busy&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "stop",
+  "error": true,
+  "message": "Resource busy"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <h4 id="quit-command">QUIT command<a class="headerlink" href="#quit-command" title="Permanent link">&para;</a></h4>
 <p>The <code>QUIT</code> command terminates the discovery. The response to <code>QUIT</code> is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;quit&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "quit",
+  "message": "OK"
+}</code></p>
 <p>after this output the discovery exits. This command is supposed to always succeed.</p>
 <h4 id="list-command">LIST command<a class="headerlink" href="#list-command" title="Permanent link">&para;</a></h4>
 <p>The <code>LIST</code> command executes an enumeration of the ports and returns a list of the available ports at the moment of the
 call. The format of the response is the following:</p>
-<div class="highlight"><pre><span></span><code>{
-  &quot;eventType&quot;: &quot;list&quot;,
-  &quot;ports&quot;: [
+<p><code>{
+  "eventType": "list",
+  "ports": [
     {
-      &quot;address&quot;:       &lt;-- THE ADDRESS OF THE PORT
-      &quot;label&quot;:         &lt;-- HOW THE PORT IS DISPLAYED ON THE GUI
-      &quot;protocol&quot;:      &lt;-- THE PROTOCOL USED BY THE BOARD
-      &quot;protocolLabel&quot;: &lt;-- HOW THE PROTOCOL IS DISPLAYED ON THE GUI
-      &quot;hardwareId&quot;:    &lt;-- A STRING THAT UNIQUELY IDENTIFIES A BOARD INSTANCE
-      &quot;properties&quot;: {
+      "address":       &lt;-- THE ADDRESS OF THE PORT
+      "label":         &lt;-- HOW THE PORT IS DISPLAYED ON THE GUI
+      "protocol":      &lt;-- THE PROTOCOL USED BY THE BOARD
+      "protocolLabel": &lt;-- HOW THE PROTOCOL IS DISPLAYED ON THE GUI
+      "hardwareId":    &lt;-- A STRING THAT UNIQUELY IDENTIFIES A BOARD INSTANCE
+      "properties": {
                        &lt;-- A LIST OF PROPERTIES OF THE PORT
       }
     },
@@ -1676,8 +3111,7 @@ call. The format of the response is the following:</p>
       ...              &lt;-- OTHER PORTS...
     }
   ]
-}
-</code></pre></div>
+}</code></p>
 <p>The <code>ports</code> field contains a list of the available ports.</p>
 <p>Each port has:</p>
 <ul>
@@ -1699,25 +3133,25 @@ call. The format of the response is the following:</p>
 <li><code>properties</code> is a list of key/value pairs that represent information relative to the specific port.</li>
 </ul>
 <p>To make the above more clear let's show an example output from the <code>serial-discovery</code> builtin in the Arduino CLI:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;list&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;ports&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;serial&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;protocolLabel&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Serial Port (USB)&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;hardwareId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;pid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x804e&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;vid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x2341&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;serialNumber&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "list",
+  "ports": [
+    {
+      "address": "/dev/ttyACM0",
+      "label": "ttyACM0",
+      "protocol": "serial",
+      "protocolLabel": "Serial Port (USB)",
+      "hardwareId": "EBEABFD6514D32364E202020FF10181E",
+      "properties": {
+        "pid": "0x804e",
+        "vid": "0x2341",
+        "serialNumber": "EBEABFD6514D32364E202020FF10181E",
+        "name": "ttyACM0"
+      }
+    }
+  ]
+}</code></p>
 <p>In this case the serial port metadata comes from a USB serial converter. Inside the <code>properties</code> we have all the
 properties of the port, and some of them may be useful for product identification (in this case only USB VID/PID is
 useful to identify the board model).</p>
@@ -1729,74 +3163,74 @@ without any additional delay.</p>
 require some seconds to receive the broadcasts from all available clients) in that case it is fine to answer with an
 empty or incomplete list.</p>
 <p>If an error occurs and the discovery can't complete the enumeration, it must report the error with:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;list&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource busy&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "list",
+  "error": true,
+  "message": "Resource busy"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <h4 id="start_sync-command">START_SYNC command<a class="headerlink" href="#start_sync-command" title="Permanent link">&para;</a></h4>
 <p>The <code>START_SYNC</code> command puts the tool in "events" mode: the discovery will send <code>add</code> and <code>remove</code> events each time a
 new port is detected or removed respectively. If the discovery goes into "events" mode successfully the response to this
 command is:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start_sync&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OK&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start_sync",
+  "message": "OK"
+}</code></p>
 <p>After this message the discovery will send <code>add</code> and <code>remove</code> events asynchronously (more on that later). If an error
 occurs and the discovery can't go in "events" mode the error must be reported as:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start_sync&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource busy&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "start_sync",
+  "error": true,
+  "message": "Resource busy"
+}</code></p>
 <p>The <code>error</code> field must be set to <code>true</code> and the <code>message</code> field should contain a description of the error.</p>
 <p>Once in "event" mode, the discovery is allowed to send <code>add</code> and <code>remove</code> messages asynchronously in realtime, this
 means that the client must be able to handle these incoming messages at any moment.</p>
 <p>The <code>add</code> event looks like the following:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;hardwareId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;pid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x804e&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;vid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x2341&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;serialNumber&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EBEABFD6514D32364E202020FF10181E&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ttyACM0&quot;</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;serial&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;protocolLabel&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Serial Port (USB)&quot;</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "add",
+  "port": {
+    "address": "/dev/ttyACM0",
+    "label": "ttyACM0",
+    "hardwareId": "EBEABFD6514D32364E202020FF10181E",
+    "properties": {
+      "pid": "0x804e",
+      "vid": "0x2341",
+      "serialNumber": "EBEABFD6514D32364E202020FF10181E",
+      "name": "ttyACM0"
+    },
+    "protocol": "serial",
+    "protocolLabel": "Serial Port (USB)"
+  }
+}</code></p>
 <p>It basically provides the same information as the <code>list</code> event but for a single port. After calling <code>START_SYNC</code> an
 initial burst of add events must be generated in sequence to report all the ports available at the moment of the start.</p>
 <p>The <code>remove</code> event looks like the following:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;remove&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;protocol&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;serial&quot;</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "remove",
+  "port": {
+    "address": "/dev/ttyACM0",
+    "protocol": "serial"
+  }
+}</code></p>
 <p>The content is straightforward, in this case only the <code>address</code> and <code>protocol</code> fields are reported.</p>
 <p>If the information about a port needs to be updated the discovery may send a new <code>add</code> message for the same port address
 and protocol without sending a <code>remove</code> first: this means that all the previous information about the port must be
 discarded and replaced with the new one.</p>
 <h4 id="invalid-commands">Invalid commands<a class="headerlink" href="#invalid-commands" title="Permanent link">&para;</a></h4>
 <p>If the client sends an invalid or malformed command, the discovery should answer with:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;eventType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;command_error&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Unknown command XXXX&quot;</span>
-<span class="p">}</span>
-</code></pre></div>
+<p><code>JSON
+{
+  "eventType": "command_error",
+  "error": true,
+  "message": "Unknown command XXXX"
+}</code></p>
 <h3 id="state-machine">State machine<a class="headerlink" href="#state-machine" title="Permanent link">&para;</a></h3>
 <p>A well behaved pluggable discovery tool must reflect the following state machine.</p>
 <p><img alt="Pluggable discovery state machine" src="../img/pluggable-discovery-state-machine.png" /></p>
@@ -1817,27 +3251,27 @@ same set of <code>properties</code>, that's why we called it "candidate". The bo
 if they allows to match the board model beyond any doubt.</p>
 <p>Let's see an example to clarify things a bit, let's suppose that we have the following <code>properties</code> coming from the
 serial discovery:</p>
-<div class="highlight"><pre><span></span><code>  &quot;port&quot;: {
-    &quot;address&quot;: &quot;/dev/ttyACM0&quot;,
-    &quot;properties&quot;: {
-      &quot;pid&quot;: &quot;0x804e&quot;,
-      &quot;vid&quot;: &quot;0x2341&quot;,
-      &quot;serialNumber&quot;: &quot;EBEABFD6514D32364E202020FF10181E&quot;,
-      &quot;name&quot;: &quot;ttyACM0&quot;
+<p><code>"port": {
+    "address": "/dev/ttyACM0",
+    "properties": {
+      "pid": "0x804e",
+      "vid": "0x2341",
+      "serialNumber": "EBEABFD6514D32364E202020FF10181E",
+      "name": "ttyACM0"
     },
-    ...
-</code></pre></div>
+    ...</code></p>
 <p>in this case we can use <code>vid</code> and <code>pid</code> to identify the board. The <code>serialNumber</code>, instead, is unique for that specific
 instance of the board so it can't be used to identify the board model. Let's suppose we have the following <code>boards.txt</code>:</p>
-<div class="highlight"><pre><span></span><code># Arduino Zero (Programming Port)
-# ---------------------------------------
-arduino_zero_edbg.name=Arduino Zero (Programming Port)
+<p>```</p>
+<h1 id="arduino-zero-programming-port">Arduino Zero (Programming Port)<a class="headerlink" href="#arduino-zero-programming-port" title="Permanent link">&para;</a></h1>
+<h1 id="-">---------------------------------------<a class="headerlink" href="#-" title="Permanent link">&para;</a></h1>
+<p>arduino_zero_edbg.name=Arduino Zero (Programming Port)
 arduino_zero_edbg.upload_port.vid=0x03eb
 arduino_zero_edbg.upload_port.pid=0x2157
-[...CUT...]
-# Arduino Zero (Native USB Port)
-# --------------------------------------
-arduino_zero_native.name=Arduino Zero (Native USB Port)
+[...CUT...]</p>
+<h1 id="arduino-zero-native-usb-port">Arduino Zero (Native USB Port)<a class="headerlink" href="#arduino-zero-native-usb-port" title="Permanent link">&para;</a></h1>
+<h1 id="-_1">--------------------------------------<a class="headerlink" href="#-_1" title="Permanent link">&para;</a></h1>
+<p>arduino_zero_native.name=Arduino Zero (Native USB Port)
 arduino_zero_native.upload_port.0.vid=0x2341
 arduino_zero_native.upload_port.0.pid=0x804d
 arduino_zero_native.upload_port.1.vid=0x2341
@@ -1846,10 +3280,10 @@ arduino_zero_native.upload_port.2.vid=0x2341
 arduino_zero_native.upload_port.2.pid=0x824d
 arduino_zero_native.upload_port.3.vid=0x2341
 arduino_zero_native.upload_port.3.pid=0x024d
-[...CUT...]
-# Arduino MKR1000
-# -----------------------
-mkr1000.name=Arduino MKR1000
+[...CUT...]</p>
+<h1 id="arduino-mkr1000">Arduino MKR1000<a class="headerlink" href="#arduino-mkr1000" title="Permanent link">&para;</a></h1>
+<h1 id="-_2">-----------------------<a class="headerlink" href="#-_2" title="Permanent link">&para;</a></h1>
+<p>mkr1000.name=Arduino MKR1000
 mkr1000.upload_port.0.vid=0x2341       &lt;------- MATCHING IDs
 mkr1000.upload_port.0.pid=0x804e       &lt;------- MATCHING IDs
 mkr1000.upload_port.1.vid=0x2341
@@ -1859,23 +3293,21 @@ mkr1000.upload_port.2.pid=0x824e
 mkr1000.upload_port.3.vid=0x2341
 mkr1000.upload_port.3.pid=0x024e
 [...CUT...]
-</code></pre></div>
+```</p>
 <p>As we can see the only board that has the two properties matching is the <code>mkr1000</code>, in this case the CLI knows that the
 board is surely an MKR1000.</p>
 <p>Note that <code>vid</code> and <code>pid</code> properties are just free text key/value pairs: the discovery may return basically anything,
 the board just needs to have the same properties defined in <code>boards.txt</code> as <code>upload_port.*</code> to be identified.</p>
 <p>We can also specify multiple identification properties for the same board using the <code>.N</code> suffix, for example:</p>
-<div class="highlight"><pre><span></span><code>myboard.name=My Wonderful Arduino Compatible Board
+<p><code>myboard.name=My Wonderful Arduino Compatible Board
 myboard.upload_port.pears=20
-myboard.upload_port.apples=30
-</code></pre></div>
+myboard.upload_port.apples=30</code></p>
 <p>will match on <code>pears=20, apples=30</code> but:</p>
-<div class="highlight"><pre><span></span><code>myboard.name=My Wonderful Arduino Compatible Board
+<p><code>myboard.name=My Wonderful Arduino Compatible Board
 myboard.upload_port.0.pears=20
 myboard.upload_port.0.apples=30
 myboard.upload_port.1.pears=30
-myboard.upload_port.1.apples=40
-</code></pre></div>
+myboard.upload_port.1.apples=40</code></p>
 <p>will match on both <code>pears=20, apples=30</code> and <code>pears=30, apples=40</code> but not <code>pears=20, apples=40</code>, in that sense each
 "set" of identification properties is independent from each other and cannot be mixed for port matching.</p>
 <h4 id="an-important-note-about-vid-and-pid">An important note about <code>vid</code> and <code>pid</code><a class="headerlink" href="#an-important-note-about-vid-and-pid" title="Permanent link">&para;</a></h4>
@@ -1888,14 +3320,12 @@ all the other boards using the same chip. In such cases the board identification
 <p>Identification property values are associated with a custom board option by the board definition in
 <a href="../platform-specification/#boardstxt"><code>boards.txt</code></a>. Two formats are available.</p>
 <p>If only a single set of identification properties are associated with the option:</p>
-<div class="highlight"><pre><span></span><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE
-</code></pre></div>
+<p><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE</code></p>
 <p>If one or more sets of identification properties are associated with the option, an index number is used for each set:</p>
-<div class="highlight"><pre><span></span><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.SET_INDEX.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE
-</code></pre></div>
+<p><code>BOARD_ID.menu.MENU_ID.OPTION_ID.upload_port.SET_INDEX.PORT_PROPERTY_KEY=PORT_PROPERTY_VALUE</code></p>
 <p>If multiple identification properties are associated within a set, all must match for the option to be identified.</p>
 <p>Let's see an example to clarify it, in the following <code>boards.txt</code>:</p>
-<div class="highlight"><pre><span></span><code>myboard.upload_port.pid=0x0010
+<p><code>myboard.upload_port.pid=0x0010
 myboard.upload_port.vid=0x2341
 myboard.menu.cpu.atmega1280=ATmega1280
 myboard.menu.cpu.atmega1280.upload_port.c=atmega1280          &lt;--- identification property for cpu=atmega1280
@@ -1910,98 +3340,66 @@ myboard.menu.mem.2k=2KB
 myboard.menu.mem.2k.upload_port.1.mem=2                       &lt;------ identification property for mem=2k (case 1)
 myboard.menu.mem.2k.upload_port.2.ab=ef                       &lt;---\
 myboard.menu.mem.2k.upload_port.2.cd=gh                       &lt;---+-- identification property for mem=2k (case 2)
-myboard.menu.mem.2k.build_mem=2048
-</code></pre></div>
+myboard.menu.mem.2k.build_mem=2048</code></p>
 <p>we have a board called <code>myboard</code> with two custom menu options <code>cpu</code> and <code>mem</code>.</p>
 <p>A port with the following identification properties:</p>
-<div class="highlight"><pre><span></span><code>vid=0x0010
+<p><code>vid=0x0010
 pid=0x2341
-c=atmega2560
-</code></pre></div>
+c=atmega2560</code></p>
 <p>will be identified as FQBN <code>mypackage:avr:myboard:cpu=atmega2560</code> because of the property <code>c=atmega2560</code>.</p>
 <p>A port with the following identification properties:</p>
-<div class="highlight"><pre><span></span><code>vid=0x0010
+<p><code>vid=0x0010
 pid=0x2341
 c=atmega2560
-mem=2
-</code></pre></div>
+mem=2</code></p>
 <p>will be identified as FQBN <code>mypackage:avr:myboard:cpu=atmega2560,mem=2k</code>.</p>
 <p>A port with the following identification properties:</p>
-<div class="highlight"><pre><span></span><code>vid=0x0010
+<p><code>vid=0x0010
 pid=0x2341
 c=atmega2560
 ab=ef
-cd=gh
-</code></pre></div>
+cd=gh</code></p>
 <p>will be identified as FQBN <code>mypackage:avr:myboard:cpu=atmega2560,mem=2k</code> too (they will match the second identification
 properties set for <code>mem=2k</code>).</p>
-                
-              
-              
-                
 
 
-              
-            </article>
-          </div>
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid" aria-label="Footer">
-      
-        
-        <a href="../platform-specification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Platform specification" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              Platform specification
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../pluggable-monitor-specification/" class="md-footer__link md-footer__link--next" aria-label="Next: Pluggable monitor specification" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              Pluggable monitor specification
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-          <div class="md-footer-copyright__highlight">
-            Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
-          </div>
-        
-        
-          Made with
-          <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-            Material for MkDocs
-          </a>
-        
-        
-      </div>
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2020 ARDUINO SA (http://www.arduino.cc/)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
       
     </div>
   </div>
@@ -2011,10 +3409,15 @@ properties set for <code>mem=2k</code>).</p>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.fcfe8b6d.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.b1047164.min.js"></script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
