@@ -1,12 +1,12 @@
 ---
 name: github.com/klauspost/compress/huff0
-version: v1.20.3
+version: v1.20.5
 type: go
-summary: arm64 stubs and dispatch for the asm loops used by decompress_asm.go.
+summary: amd64 stubs and dispatch for the asm loops used by decompress_asm.go.
 homepage: https://pkg.go.dev/github.com/klauspost/compress/huff0
 license: bsd-3-clause
 licenses:
-- sources: compress@v1.20.3/LICENSE
+- sources: compress@v1.20.5/LICENSE
   text: |
     Copyright (c) 2012 The Go Authors. All rights reserved.
     Copyright (c) 2019 Klaus Post. All rights reserved.
