@@ -85,11 +85,11 @@ func ObjFileIsUpToDate(sourceFile, objectFile, dependencyFile *paths.Path) (bool
 		return true, nil
 	}
 
-	if deps.ObjectFile != objectFile.String() {
+	if deps.ObjectFile != objectFile.String() && deps.ObjectFile != cpp.ToShortPath(objectFile.String()) {
 		logrus.Debugf("Depfile is about different object file: %v (expected %v)", deps.ObjectFile, objectFile)
 		return false, nil
 	}
-	if deps.Dependencies[0] != sourceFile.String() {
+	if deps.Dependencies[0] != sourceFile.String() && deps.Dependencies[0] != cpp.ToShortPath(sourceFile.String()) {
 		logrus.Debugf("Depfile is about different source file: %v (expected %v)", deps.Dependencies[0], sourceFile)
 		return false, nil
 	}

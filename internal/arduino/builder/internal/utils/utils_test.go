@@ -17,9 +17,11 @@ package utils
 
 import (
 	"os"
+	"runtime"
 	"testing"
 	"time"
 
+	"github.com/arduino/arduino-cli/internal/arduino/builder/cpp"
 	"github.com/arduino/go-paths-helper"
 	"github.com/stretchr/testify/require"
 )
@@ -171,4 +173,29 @@ func TestObjFileIsUpToDateDepIsWrong(t *testing.T) {
 	upToDate, err := ObjFileIsUpToDate(sourceFile, objFile, depFile)
 	require.NoError(t, err)
 	require.False(t, upToDate)
+}
+
+func TestObjFileIsUpToDateShortSourcePath(t *testing.T) {
+	dir := paths.New(t.TempDir())
+	nonASCII := dir.Join("мікроконтролер")
+	require.NoError(t, nonASCII.MkdirAll())
+
+	sourceFile := nonASCII.Join("source.cpp")
+	require.NoError(t, sourceFile.WriteFile([]byte("source")))
+	if runtime.GOOS == "windows" && cpp.ToShortPath(sourceFile.String()) == sourceFile.String() {
+		t.Skip("8.3 short paths are unavailable on this volume")
+	}
+	time.Sleep(time.Second)
+
+	objFile := nonASCII.Join("source.cpp.o")
+	require.NoError(t, objFile.WriteFile([]byte("object")))
+	depFile := dir.Join("source.cpp.d")
+	// On Windows the compiler receives the 8.3 short form of the paths, so
+	// the dependency file records the short paths instead of the original ones.
+	depContent := cpp.ToShortPath(objFile.String()) + ": \\\n\t" + cpp.ToShortPath(sourceFile.String())
+	require.NoError(t, depFile.WriteFile([]byte(depContent)))
+
+	upToDate, err := ObjFileIsUpToDate(sourceFile, objFile, depFile)
+	require.NoError(t, err)
+	require.True(t, upToDate)
 }
