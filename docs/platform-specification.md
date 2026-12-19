@@ -1208,8 +1208,18 @@ that is translated to:
 {serial.port} = 192.168.1.232                  # for backward compatibility
 ```
 
-This configuration, together with protocol selection, allows to remove the hardcoded `network_pattern`. Now we can
-replace the legacy recipe (split into multiple lines for clarity):
+For new platforms, use a protocol-specific upload tool in `boards.txt` (for example,
+`myboard.upload.tool.ssh=arduino_ota`) and define that tool's normal `upload.pattern` in `platform.txt`. The suffix in
+`upload.tool.ssh` must match the protocol reported by the discovery, not its display label.
+
+For legacy platforms without pluggable discovery or monitor declarations, Arduino CLI still recognizes
+`tools.TOOL_ID.upload.network_pattern`. It converts this recipe to a separate upload tool for the `network` protocol,
+leaving the original tool available for serial uploads. If a board uses the legacy tool and has no explicit
+`upload.tool.network` setting, Arduino CLI selects the converted tool for network ports. The `network_pattern` spelling
+is a legacy compatibility key, not a general override syntax. A property such as `network_cmd` is simply a variable
+used by the recipe to name the uploader.
+
+For example, replace this legacy recipe (split into multiple lines for clarity):
 
 ```
 tools.bossac.upload.network_pattern="{runtime.tools.arduinoOTA.path}/bin/arduinoOTA"
