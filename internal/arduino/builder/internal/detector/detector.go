@@ -173,8 +173,10 @@ func (l *SketchLibrariesDetector) stageLibraryForInclusion(library *libraries.Li
 // commitStagedLibrary checks if the given path is inside any of the staged libraries,
 // and if so, it removes that library from the staged list and returns it.
 func (l *SketchLibrariesDetector) commitStagedLibrary(p *paths.Path) *libraries.Library {
+	shortP := paths.New(cpp.ToShortPath(p.String()))
 	for libPath := range maps.Keys(l.stagedLibraries) {
-		if inside, _ := p.IsInsideDir(libPath); inside {
+		shortLibPath := paths.New(cpp.ToShortPath(libPath.String()))
+		if inside, _ := shortP.IsInsideDir(shortLibPath); inside {
 			library := l.stagedLibraries[libPath]
 			delete(l.stagedLibraries, libPath)
 			return library

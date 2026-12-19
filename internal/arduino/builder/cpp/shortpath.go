@@ -16,7 +16,6 @@
 package cpp
 
 import (
-	"os"
 	"strings"
 )
 
@@ -31,9 +30,9 @@ import (
 // Upstream: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=108865 (fixed in GCC 13,
 // requested for AVR in https://github.com/arduino/toolchain-avr/issues/95)
 //
-// Only existing on-disk paths and -I include directories are converted;
-// flags are left untouched. On non-Windows platforms, and when a short
-// path is unavailable (e.g. 8.3 names disabled on the volume), the
+// Non-flag arguments (include dirs, source files, and compiler outputs) are
+// converted; flags are left untouched. On non-Windows platforms, and when a
+// short path is unavailable (e.g. 8.3 names disabled on the volume), the
 // arguments are returned unchanged.
 func ShortenCompilerArgs(args []string) []string {
 	res := make([]string, len(args))
@@ -48,9 +47,10 @@ func ShortenCompilerArgs(args []string) []string {
 			}
 			continue
 		}
-		if _, err := os.Stat(arg); err == nil {
-			res[i] = ToShortPath(arg)
+		if strings.HasPrefix(arg, "-") {
+			continue
 		}
+		res[i] = ToShortPath(arg)
 	}
 	return res
 }

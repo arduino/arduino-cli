@@ -59,6 +59,11 @@ func ToShortPath(path string) string {
 		for i := len(suffix) - 1; i >= 0; i-- {
 			short = filepath.Join(short, suffix[i])
 		}
+		if !isASCII(short) {
+			// A non-existing suffix still contains non-ASCII characters, so
+			// it cannot be shortened. Keep the original path as a fallback.
+			return path
+		}
 		return short
 	}
 	return path

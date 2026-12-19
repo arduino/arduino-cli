@@ -75,6 +75,16 @@ func TestShortenCompilerArgs(t *testing.T) {
 			got[0] == "-I"+nonASCII || isASCII(got[0]),
 			"expected short ASCII form or unchanged fallback, got %q", got[0])
 	}
+
+	// A non-existing compiler output under the non-ASCII directory must also
+	// be converted when 8.3 names are available (and fall back otherwise).
+	output := filepath.Join(nonASCII, "output.o")
+	shortOutput := cpp.ToShortPath(output)
+	gotOut := cpp.ShortenCompilerArgs([]string{"-o", output})
+	require.Equal(t, []string{"-o", shortOutput}, gotOut)
+	if runtime.GOOS != "windows" {
+		require.Equal(t, []string{"-o", output}, gotOut)
+	}
 }
 
 func isASCII(s string) bool {
