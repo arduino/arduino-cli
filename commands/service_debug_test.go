@@ -152,12 +152,31 @@ func TestGetDebugPropertiesWithDiscoveryPortProperties(t *testing.T) {
 		require.NotContains(t, custom, "{upload.port.")
 	})
 
-	t.Run("NoPortLeavesTokensVerbatim", func(t *testing.T) {
-		resp, err := srv.getDebugProperties(newReq(), pme, false)
-		require.NoError(t, err)
-		custom := resp.GetCustomConfigs()["cortex-debug"]
-		require.Contains(t, custom, "{upload.port.address}")
-	})
+	for _, tc := range []struct {
+		name string
+		port *rpc.Port
+		want string
+	}{
+		{
+			"NoPortUsesEmptyValues",
+			nil,
+			"    {upload.port.properties.serialNumber} {upload.port.properties.vid}",
+		},
+		{
+			"IDERequestDefaultProtocolUsesDefaultProtocol",
+			&rpc.Port{Protocol: "default"},
+			"  default  {upload.port.properties.serialNumber} {upload.port.properties.vid}",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := newReq()
+			req.Port = tc.port
+			resp, err := srv.getDebugProperties(req, pme, false)
+			require.NoError(t, err)
+			custom := resp.GetCustomConfigs()["cortex-debug"]
+			require.Contains(t, custom, `"test_upload_port_props": "`+tc.want+`"`)
+		})
+	}
 }
 
 func TestConvertToJSONMap(t *testing.T) {
