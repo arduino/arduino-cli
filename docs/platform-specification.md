@@ -1216,8 +1216,8 @@ For legacy platforms without pluggable discovery or monitor declarations, Arduin
 `tools.TOOL_ID.upload.network_pattern`. It converts this recipe to a separate upload tool for the `network` protocol,
 leaving the original tool available for serial uploads. If a board uses the legacy tool and has no explicit
 `upload.tool.network` setting, Arduino CLI selects the converted tool for network ports. The `network_pattern` spelling
-is a legacy compatibility key, not a general override syntax. A property such as `network_cmd` is simply a variable
-used by the recipe to name the uploader.
+is a legacy compatibility key, not a general override syntax. A property such as `network_cmd` is simply a variable used
+by the recipe to name the uploader.
 
 For example, replace this legacy recipe (split into multiple lines for clarity):
 
