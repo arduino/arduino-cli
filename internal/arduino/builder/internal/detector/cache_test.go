@@ -80,9 +80,16 @@ func TestWriteFileAtomic(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, "new", string(data))
 		// The replacement must be a rename, keeping WriteFile permissions.
+		// Compare against a reference file after Chmod since Windows reports
+		// writable files as 0666 regardless of the mode passed to Chmod.
+		reference := paths.New(dir, "reference.cache")
+		require.NoError(t, reference.WriteFile([]byte("ref")))
+		require.NoError(t, reference.Chmod(0o644))
+		refInfo, err := os.Stat(reference.String())
+		require.NoError(t, err)
 		info, err := os.Stat(target.String())
 		require.NoError(t, err)
-		require.Equal(t, os.FileMode(0644), info.Mode().Perm())
+		require.Equal(t, refInfo.Mode().Perm(), info.Mode().Perm())
 	})
 
 	t.Run("NoTempLitter", func(t *testing.T) {
