@@ -68,6 +68,7 @@ func TestCompile(t *testing.T) {
 		{"WithMultipleMainFiles", compileWithMultipleMainFiles},
 		{"CaseMismatchFails", compileCaseMismatchFails},
 		{"OnlyCompilationDatabaseFlag", compileOnlyCompilationDatabaseFlag},
+		{"OnlyCompilationDatabasePostbuildHooks", compileOnlyCompilationDatabasePostbuildHooks},
 		{"UsingPlatformLocalTxt", compileUsingPlatformLocalTxt},
 		{"UsingBoardsLocalTxt", compileUsingBoardsLocalTxt},
 		{"WithInvalidBuildOptionJson", compileWithInvalidBuildOptionJson},
@@ -693,6 +694,90 @@ func compileOnlyCompilationDatabaseFlag(t *testing.T, env *integrationtest.Envir
 
 	// Verifies no binaries are exported
 	require.NoDirExists(t, buildPath.String())
+}
+
+func compileOnlyCompilationDatabasePostbuildHooks(t *testing.T, env *integrationtest.Environment, cli *integrationtest.ArduinoCLI) {
+	// See: https://github.com/arduino/arduino-cli/issues/3367
+	sketchName := "CompileSketchOnlyCompilationDatabasePostbuildHooks"
+	sketchPath := cli.SketchbookDir().Join(sketchName)
+	defer sketchPath.RemoveAll()
+	fqbn := "arduino:avr:uno"
+
+	_, _, err := cli.Run("sketch", "new", sketchPath.String())
+	require.NoError(t, err)
+
+	// Inject marker hooks via platform.local.txt. Each post-hook writes a marker
+	// file into the build path. The core pre/post-build pair mimics the file_opts
+	// handling from the issue report: the pre-build hook dirties hook_state.txt
+	// and the post-build hook must clean it back. The .windows variants provide
+	// the same hooks for Windows CI runners.
+	platformLocalTxt := cli.DataDir().Join("packages", "arduino", "hardware", "avr", "1.8.5", "platform.local.txt")
+	hooks := `
+recipe.hooks.sketch.postbuild.1.pattern=touch "{build.path}/hook-sketch-postbuild.marker"
+recipe.hooks.sketch.postbuild.1.pattern.windows=cmd /c "echo sketch-postbuild> {build.path}/hook-sketch-postbuild.marker"
+recipe.hooks.libraries.postbuild.1.pattern=touch "{build.path}/hook-libraries-postbuild.marker"
+recipe.hooks.libraries.postbuild.1.pattern.windows=cmd /c "echo libraries-postbuild> {build.path}/hook-libraries-postbuild.marker"
+recipe.hooks.core.prebuild.1.pattern=sh -c "echo DIRTY > {build.path}/hook_state.txt"
+recipe.hooks.core.prebuild.1.pattern.windows=cmd /c "echo DIRTY> {build.path}/hook_state.txt"
+recipe.hooks.core.postbuild.1.pattern=touch "{build.path}/hook-core-postbuild.marker"
+recipe.hooks.core.postbuild.1.pattern.windows=cmd /c "echo core-postbuild> {build.path}/hook-core-postbuild.marker"
+recipe.hooks.core.postbuild.2.pattern=sh -c ": > {build.path}/hook_state.txt"
+recipe.hooks.core.postbuild.2.pattern.windows=cmd /c "type nul > {build.path}/hook_state.txt"
+recipe.hooks.linking.postlink.1.pattern=touch "{build.path}/hook-linking-postlink.marker"
+recipe.hooks.linking.postlink.1.pattern.windows=cmd /c "echo linking-postlink> {build.path}/hook-linking-postlink.marker"
+recipe.hooks.objcopy.postobjcopy.1.pattern=touch "{build.path}/hook-objcopy-postobjcopy.marker"
+recipe.hooks.objcopy.postobjcopy.1.pattern.windows=cmd /c "echo objcopy-postobjcopy> {build.path}/hook-objcopy-postobjcopy.marker"
+recipe.hooks.postbuild.1.pattern=touch "{build.path}/hook-global-postbuild.marker"
+recipe.hooks.postbuild.1.pattern.windows=cmd /c "echo global-postbuild> {build.path}/hook-global-postbuild.marker"
+`
+	err = platformLocalTxt.WriteFile([]byte(hooks))
+	require.NoError(t, err)
+	// Remove the file at the end of the test to avoid disrupting following tests
+	defer platformLocalTxt.Remove()
+
+	// Compile with the --only-compilation-database flag
+	buildDbPath := sketchPath.Join("build-db")
+	_, _, err = cli.Run("compile", "--clean", "-b", fqbn, "--only-compilation-database", "--build-path", buildDbPath.String(), sketchPath.String())
+	require.NoError(t, err)
+
+	// Verifies the compilation database is produced
+	require.FileExists(t, buildDbPath.Join("compile_commands.json").String())
+
+	// Verifies the sketch, libraries and core post-build hooks ran
+	require.FileExists(t, buildDbPath.Join("hook-sketch-postbuild.marker").String())
+	require.FileExists(t, buildDbPath.Join("hook-libraries-postbuild.marker").String())
+	require.FileExists(t, buildDbPath.Join("hook-core-postbuild.marker").String())
+
+	// Verifies the core post-build hook cleaned the state dirtied by the
+	// matching pre-build hook (the issue's repro: stale state must not survive)
+	hookState := buildDbPath.Join("hook_state.txt")
+	require.FileExists(t, hookState.String())
+	hookStateContent, err := hookState.ReadFile()
+	require.NoError(t, err)
+	require.Empty(t, hookStateContent)
+
+	// Verifies the linking, objcopy and global post-build hooks are still skipped
+	require.NoFileExists(t, buildDbPath.Join("hook-linking-postlink.marker").String())
+	require.NoFileExists(t, buildDbPath.Join("hook-objcopy-postobjcopy.marker").String())
+	require.NoFileExists(t, buildDbPath.Join("hook-global-postbuild.marker").String())
+
+	// A full build with the same hooks must produce the same markers for the
+	// sketch, libraries and core post-build hooks, and additionally run the
+	// linking, objcopy and global post-build hooks (proving those hook
+	// patterns are valid and only skipped in db-only mode).
+	buildFullPath := sketchPath.Join("build-full")
+	_, _, err = cli.Run("compile", "--clean", "-b", fqbn, "--build-path", buildFullPath.String(), sketchPath.String())
+	require.NoError(t, err)
+
+	require.FileExists(t, buildFullPath.Join("hook-sketch-postbuild.marker").String())
+	require.FileExists(t, buildFullPath.Join("hook-libraries-postbuild.marker").String())
+	require.FileExists(t, buildFullPath.Join("hook-core-postbuild.marker").String())
+	fullHookStateContent, err := buildFullPath.Join("hook_state.txt").ReadFile()
+	require.NoError(t, err)
+	require.Empty(t, fullHookStateContent)
+	require.FileExists(t, buildFullPath.Join("hook-linking-postlink.marker").String())
+	require.FileExists(t, buildFullPath.Join("hook-objcopy-postobjcopy.marker").String())
+	require.FileExists(t, buildFullPath.Join("hook-global-postbuild.marker").String())
 }
 
 func compileUsingPlatformLocalTxt(t *testing.T, env *integrationtest.Environment, cli *integrationtest.ArduinoCLI) {
