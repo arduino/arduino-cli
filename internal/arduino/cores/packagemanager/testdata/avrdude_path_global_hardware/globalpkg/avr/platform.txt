@@ -1,0 +1,3 @@
+name=Global Override AVR Boards
+version=1.0.0
+tools.avrdude.path=/usr

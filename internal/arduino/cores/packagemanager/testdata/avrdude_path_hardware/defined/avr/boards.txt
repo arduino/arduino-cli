@@ -1,0 +1,4 @@
+platform_board.name=Platform Path Board
+
+board_board.name=Board Path Board
+board_board.tools.avrdude.path=/board/avr

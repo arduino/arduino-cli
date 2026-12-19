@@ -393,7 +393,9 @@ func (pme *Explorer) ResolveFQBN(fqbn *fqbn.FQBN) (
 	}
 
 	// Deprecated properties
-	buildProperties.Set("tools.avrdude.path", "{runtime.tools.avrdude.path}")
+	if !buildProperties.ContainsKey("tools.avrdude.path") {
+		buildProperties.Set("tools.avrdude.path", "{runtime.tools.avrdude.path}")
+	}
 	buildProperties.Set("ide_version", "10607")
 	buildProperties.Set("runtime.ide.version", "10607")
 	if !buildProperties.ContainsKey("software") {
