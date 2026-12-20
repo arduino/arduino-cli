@@ -66,7 +66,7 @@ configuration file.
 - The `build_cache.path` default is OS-dependent:
   - on Linux (and other Unix-based OS) is: if
     [`$XDG_CACHE_HOME`](https://specifications.freedesktop.org/basedir-spec/latest/#variables) is defined,
-    `$XDG_CACHE_HOME/arduino`. Otherwise `{HOME}/.config/arduino`.
+    `$XDG_CACHE_HOME/arduino`. Otherwise `{HOME}/.cache/arduino`.
   - on Windows is: `{HOME}/AppData/Local/arduino`
   - on MacOS is: `{HOME}/Library/Caches/arduino`
 
