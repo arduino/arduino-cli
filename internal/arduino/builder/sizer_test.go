@@ -21,6 +21,24 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestParseUploadSize(t *testing.T) {
+	for input, expected := range map[string]int{
+		"0":       0,
+		"01024":   1024,
+		"0x20000": 131072,
+		"0X7e00":  32256,
+	} {
+		size, err := parseUploadSize(input)
+		require.NoError(t, err, input)
+		require.Equal(t, expected, size, input)
+	}
+
+	for _, input := range []string{"0x", "0x-1", "0xGG", "0b10", "0x8000000000000000"} {
+		_, err := parseUploadSize(input)
+		require.Error(t, err, input)
+	}
+}
+
 func TestSizerWithAVRData(t *testing.T) {
 	output := []byte(`/tmp/test597119152/sketch.ino.elf  :
 section           size      addr
