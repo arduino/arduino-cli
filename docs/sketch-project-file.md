@@ -139,6 +139,10 @@ profiles:
 default_profile: nanorp
 ```
 
+When you run `arduino-cli compile --dump-profile`, the CLI checks the library name and version against the local
+Library Manager index. If the index is available but lacks that release, the CLI writes a `dir:` entry. Before sharing
+the profile, check that the directory will also be available on the other machine.
+
 ### Building a sketch
 
 When a sketch project file is present, it can be leveraged to compile the sketch with the `--profile/-m` flag in the
