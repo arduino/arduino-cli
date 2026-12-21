@@ -1,0 +1,1 @@
+bool enabled = readEnabled();

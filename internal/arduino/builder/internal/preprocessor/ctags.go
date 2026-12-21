@@ -22,6 +22,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -127,6 +128,21 @@ func PreprocessSketchWithCtags(
 	}
 
 	insertionLine := firstFunctionLine + lineOffset - 1
+	if len(sketch.OtherSketchFiles) > 0 {
+		early, late := parser.SplitPrototypes(prototypes, firstFunctionLine)
+		if len(late) > 0 {
+			marker := "#line 1 " + cpp.QuoteString(sketch.OtherSketchFiles[0].String())
+			if i := slices.Index(sourceRows, marker); i >= 0 {
+				// Do not declare setup and loop before an explicit Arduino.h.
+				if insertionLine == 0 {
+					early, late = nil, prototypes
+				}
+				sourceRows[i] = joinPrototypes(late) + "\n" + marker
+				source = strings.Join(sourceRows, "\n")
+				prototypes = early
+			}
+		}
+	}
 	firstFunctionChar := len(strings.Join(sourceRows[:insertionLine], "\n")) + 1
 	prototypeSection := composePrototypeSection(firstFunctionLine, prototypes)
 	preprocessedSource := source[:firstFunctionChar] + prototypeSection + source[firstFunctionChar:]
@@ -203,7 +219,7 @@ func RunCTags(ctx context.Context, sourceFile *paths.Path, buildProperties *prop
 	ctagsBuildProperties := properties.NewMap()
 	ctagsBuildProperties.Set("tools.ctags.path", "{runtime.tools.ctags.path}")
 	ctagsBuildProperties.Set("tools.ctags.cmd.path", "{path}/ctags")
-	ctagsBuildProperties.Set("tools.ctags.pattern", `"{cmd.path}" -u --language-force=c++ -f - --c++-kinds=svpf --fields=KSTtzns --line-directives "{source_file}"`)
+	ctagsBuildProperties.Set("tools.ctags.pattern", `"{cmd.path}" -u --language-force=c++ -f - --c++-kinds=svpfgtcu --fields=KSTtzns --line-directives "{source_file}"`)
 	ctagsBuildProperties.Merge(buildProperties)
 	ctagsBuildProperties.Merge(ctagsBuildProperties.SubTree("tools").SubTree("ctags"))
 	ctagsBuildProperties.SetPath("source_file", sourceFile)

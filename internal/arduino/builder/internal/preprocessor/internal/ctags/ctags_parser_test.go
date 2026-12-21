@@ -33,6 +33,26 @@ func produceTags(t *testing.T, filename string) []*Tag {
 	return parser.tags
 }
 
+func TestSplitPrototypes(t *testing.T) {
+	main := paths.New("Main.ino")
+	parser := Parser{}
+	parser.Parse([]byte("Mode\tMain.ino\t/^enum Mode { ON };$/;\"\tkind:enum\tline:1\n"+
+		"Config\tOther.ino\t/^struct Config {};$/;\"\tkind:struct\tline:1\n"), main)
+	read := &Prototype{Prototype: "int readValue(int Mode);"}
+	set := &Prototype{Prototype: "void setMode(int pin, const Mode &mode);"}
+	get := &Prototype{Prototype: "enum Mode getMode();"}
+	other := &Prototype{Prototype: "void configure(Config config);"}
+	prototypes := []*Prototype{read, set, get, other}
+
+	early, late := parser.SplitPrototypes(prototypes, 0)
+	require.Equal(t, []*Prototype{read, other}, early)
+	require.Equal(t, []*Prototype{set, get}, late)
+
+	early, late = parser.SplitPrototypes(prototypes, 2)
+	require.Equal(t, prototypes, early)
+	require.Empty(t, late)
+}
+
 func TestCTagsParserShouldListPrototypes(t *testing.T) {
 	tags := produceTags(t, "TestCTagsParserShouldListPrototypes.txt")
 
