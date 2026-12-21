@@ -618,6 +618,9 @@ msgid ""
 "Delete contents of the downloads cache folder, where archive files are "
 "staged during installation of libraries and boards platforms."
 msgstr ""
+"Eliminar el contenido de la carpeta de caché de descargas, donde los "
+"archivos comprimidos están organizados durante la instalación de librerías y"
+" plataformas de las placas."
 
 #: internal/cli/config/delete.go:32 internal/cli/config/delete.go:33
 msgid "Deletes a settings key and all its sub keys."
@@ -874,7 +877,7 @@ msgstr "Error durante la carga: %v"
 
 #: internal/cli/arguments/port.go:144
 msgid "Error during board detection"
-msgstr ""
+msgstr "Error durante la detección de la placa"
 
 #: internal/cli/compile/compile.go:397
 msgid "Error during build: %v"
@@ -1032,7 +1035,7 @@ msgstr "Error eliminando la librería %[1]s desde el perfil"
 
 #: internal/cli/lib/check_deps.go:73
 msgid "Error resolving dependencies for %[1]s: %[2]s"
-msgstr ""
+msgstr "Error resolviendo dependencias para %[1]s: %[2]s"
 
 #: internal/cli/core/upgrade.go:68
 msgid "Error retrieving core list: %v"
@@ -1263,7 +1266,7 @@ msgstr "Se encontraron %d plataformas que coinciden con \"%s\": %s"
 
 #: internal/cli/arguments/fqbn.go:39
 msgid "Fully Qualified Board Name, e.g.: arduino:avr:uno"
-msgstr ""
+msgstr "Nombre de Placa Completamente Calificada, p.ej.: arduino:avr:uno"
 
 #: commands/service_debug.go:323
 msgid "GDB server '%s' is not supported"
@@ -1393,7 +1396,7 @@ msgstr "FQBN inválido"
 
 #: internal/cli/daemon/daemon.go:166
 msgid "Invalid TCP address: port is missing"
-msgstr ""
+msgstr "Dirección TCP inválida: puerto faltante"
 
 #: commands/cmderrors/cmderrors.go:82
 msgid "Invalid URL"
@@ -1406,6 +1409,8 @@ msgstr "URL adicional inválida: %v"
 #: internal/arduino/resources/index.go:145
 msgid "Invalid archive: file %[1]s not found in archive %[2]s"
 msgstr ""
+"El archivo comprimido no es válido: el archivo %[1]s no fue encontrado en el"
+" archivo comprimido %[2]s"
 
 #: internal/cli/core/download.go:59 internal/cli/core/install.go:66
 #: internal/cli/core/uninstall.go:58 internal/cli/core/upgrade.go:108
@@ -1455,7 +1460,7 @@ msgstr ""
 
 #: internal/cli/configuration/network.go:89
 msgid "Invalid network.proxy '%[1]s': %[2]s"
-msgstr ""
+msgstr "No es válido el network.proxy '%[1]s': %[2]s"
 
 #: internal/cli/cli.go:224
 msgid "Invalid output format: %s"
@@ -1487,7 +1492,7 @@ msgstr "Valor inválido para build.warn_data_percentage: %s"
 
 #: main.go:86
 msgid "Invalid value in configuration"
-msgstr ""
+msgstr "Valor inválido en la configuración"
 
 #: commands/cmderrors/cmderrors.go:118
 msgid "Invalid version"
@@ -1563,6 +1568,8 @@ msgstr ""
 #: commands/instances.go:404
 msgid "Library directory %s in sketch project is outside the sketch folder"
 msgstr ""
+"El directorio de la librería %s en el proyecto sketch, está fuera de la "
+"carpeta sketch"
 
 #: commands/cmderrors/cmderrors.go:612
 msgid "Library install failed"
@@ -1824,6 +1831,8 @@ msgstr "Opción:"
 msgid ""
 "Optional, can be: %s. Used to tell gcc which warning level to use (-W flag)."
 msgstr ""
+"Opcional, puede ser: %s. Solía decirle a gcc qué nivel de advertencia usar "
+"(bandera -W)."
 
 #: internal/cli/compile/compile.go:134
 msgid "Optional, cleanup the build folder and do not use any cached build."
@@ -1865,6 +1874,8 @@ msgid ""
 "Override an debug property with a custom value. Can be used multiple times "
 "for multiple properties."
 msgstr ""
+"Sobrescribe una propiedad para depurar con un valor personalizado. Puede ser"
+" utilizado múltiples veces para múltiples propiedades."
 
 #: internal/cli/burnbootloader/burnbootloader.go:61
 #: internal/cli/upload/upload.go:77
@@ -1872,6 +1883,8 @@ msgid ""
 "Override an upload property with a custom value. Can be used multiple times "
 "for multiple properties."
 msgstr ""
+"Sobrescribe una propiedad de carga con un valor personalizado. Puede ser "
+"utilizado múltiples veces para múltiples propiedades."
 
 #: internal/cli/config/init.go:63
 msgid "Overwrite existing config file."
@@ -1967,7 +1980,7 @@ msgstr "Plataforma %s desinstalada"
 
 #: commands/cmderrors/cmderrors.go:444
 msgid "Platform '%s'"
-msgstr ""
+msgstr "Plataforma '%s'"
 
 #: commands/cmderrors/cmderrors.go:520
 msgid "Platform '%s' is already at the latest version"
@@ -1999,7 +2012,7 @@ msgstr ""
 
 #: internal/cli/board/details.go:179
 msgid "Platform checksum:"
-msgstr ""
+msgstr "Checksum de la plataforma:"
 
 #: internal/cli/board/details.go:175
 msgid "Platform file name:"
@@ -2267,6 +2280,8 @@ msgid ""
 "Sets the default data directory (Arduino CLI will look for configuration "
 "file in this directory)."
 msgstr ""
+"Establece el directorio de datos predeterminado (Arduino CLI buscará el "
+"archivo de configuración en este directorio)."
 
 #: internal/cli/board/attach.go:37
 msgid ""
@@ -2277,6 +2292,7 @@ msgstr ""
 #: internal/cli/daemon/daemon.go:93
 msgid "Sets the maximum message size in bytes the daemon can receive"
 msgstr ""
+"Establece el tamaño máximo del mensaje en bytes que daemon puede recibir"
 
 #: internal/cli/config/init.go:61 internal/cli/config/init.go:62
 msgid "Sets where to save the configuration file."
@@ -2563,6 +2579,8 @@ msgstr "La librería %s tiene múltiples instalaciones:"
 msgid ""
 "The list of included libraries has been changed... rebuilding all libraries."
 msgstr ""
+"La lista de librerías incluidas ha cambiado... recompilando todas las "
+"librerías"
 
 #: internal/cli/compile/compile.go:119
 msgid ""
@@ -2854,12 +2872,15 @@ msgstr ""
 #: internal/cli/monitor/monitor.go:257
 msgid "Using default monitor configuration for board: %s"
 msgstr ""
+"Utilizando la configuración de monitor predeterminada para la placa: %s"
 
 #: internal/cli/monitor/monitor.go:259
 msgid ""
 "Using generic monitor configuration.\n"
 "WARNING: Your board may require different settings to work!\n"
 msgstr ""
+"Utilizando la configuración de monitor genérica. \n"
+"ADVERTENCIA: Su placa puede requerir ajustes distintos para funcionar! \n"
 
 #: internal/arduino/builder/libraries.go:340
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
@@ -2970,6 +2991,8 @@ msgstr "No se puede usar la bandera %s mientras se compila usando un perfil."
 msgid ""
 "all platforms in a profile must either require a specific version or not"
 msgstr ""
+"todas las plataformas en un perfil deben requerir una versión específica o "
+"no"
 
 #: internal/arduino/resources/checksums.go:79
 msgid "archive hash differs from hash in index"
@@ -2978,10 +3001,14 @@ msgstr ""
 #: internal/arduino/libraries/librariesmanager/install.go:190
 msgid "archive is not valid: multiple files found in zip file top level"
 msgstr ""
+"el archivo comprimido no es válido: se encontraron múltiples archivos en el "
+"nivel superior del archivo comprimido zip"
 
 #: internal/arduino/libraries/librariesmanager/install.go:193
 msgid "archive is not valid: no files found in zip file top level"
 msgstr ""
+"el archivo comprimido no es válido: no se encontraron archivos en el nivel "
+"superior del archivo comprimido zip"
 
 #: internal/cli/sketch/archive.go:36
 msgid "archivePath"
@@ -3191,11 +3218,11 @@ msgstr ""
 
 #: internal/arduino/libraries/librariesmanager/install.go:181
 msgid "extracting archive"
-msgstr ""
+msgstr "extrayendo paquete"
 
 #: internal/arduino/resources/install.go:79
 msgid "extracting archive: %s"
-msgstr ""
+msgstr "extrayendo paquete: %s"
 
 #: internal/arduino/resources/checksums.go:136
 msgid "failed to compute hash of file \"%s\""
@@ -3211,7 +3238,7 @@ msgstr ""
 
 #: internal/arduino/resources/install.go:149
 msgid "files in archive must be placed in a subdirectory"
-msgstr ""
+msgstr "los archivos del paquete deben ser puestos en un subdirectorio"
 
 #: internal/arduino/cores/packagemanager/loader.go:74
 msgid "finding absolute path of %s"
@@ -3253,11 +3280,11 @@ msgstr ""
 
 #: internal/arduino/resources/download.go:55
 msgid "getting archive file info: %s"
-msgstr ""
+msgstr "obteniendo información del archivo comprimido: %s"
 
 #: internal/arduino/resources/checksums.go:93
 msgid "getting archive info: %s"
-msgstr ""
+msgstr "obteniendo información del archivo: %s"
 
 #: internal/arduino/resources/checksums.go:66
 #: internal/arduino/resources/checksums.go:89
@@ -3305,7 +3332,7 @@ msgstr ""
 
 #: internal/arduino/resources/checksums.go:44
 msgid "invalid checksum format: %s"
-msgstr ""
+msgstr "formato de checksum inválido: %s"
 
 #: pkg/fqbn/fqbn.go:75 pkg/fqbn/fqbn.go:80
 msgid "invalid config option: %s"
@@ -3325,7 +3352,7 @@ msgstr ""
 
 #: internal/cli/arguments/reference.go:74
 msgid "invalid empty core reference '%s'"
-msgstr ""
+msgstr "referencia de núcleo vacío inválida '%s'"
 
 #: internal/cli/arguments/reference.go:79
 msgid "invalid empty core version: '%s'"
@@ -3373,7 +3400,7 @@ msgstr "la ubicación de la librería no es válida: %s"
 
 #: commands/service_profile_lib_add.go:58
 msgid "invalid library path"
-msgstr ""
+msgstr "ruta de librería inválida"
 
 #: internal/arduino/sketch/profiles.go:409
 #: internal/arduino/sketch/profiles.go:421
@@ -3483,7 +3510,7 @@ msgstr "librería inválida"
 
 #: internal/arduino/builder/internal/preprocessor/ctags.go:264
 msgid "line too long\n"
-msgstr ""
+msgstr "línea muy larga\n"
 
 #: internal/arduino/cores/packagemanager/loader.go:275
 #: internal/arduino/cores/packagemanager/loader.go:288
@@ -3545,7 +3572,7 @@ msgstr ""
 
 #: internal/arduino/resources/checksums.go:40
 msgid "missing checksum for: %s"
-msgstr ""
+msgstr "falta checksum para: %s"
 
 #: internal/arduino/cores/packagemanager/package_manager.go:438
 msgid "missing package %[1]s referenced by board %[2]s"
@@ -3577,7 +3604,7 @@ msgstr "versión del monitor no fue encontrada: %s"
 #: internal/arduino/libraries/librariesmanager/install.go:250
 #: internal/arduino/resources/install.go:118
 msgid "moving extracted archive to destination dir: %s"
-msgstr ""
+msgstr "moviendo el archivo descomprimido al directorio destino: %s "
 
 #: commands/service_upload.go:858
 msgid "multiple build artifacts found: '%[1]s' and '%[2]s'"
@@ -3586,6 +3613,7 @@ msgstr ""
 #: internal/arduino/sketch/sketch.go:69
 msgid "multiple main sketch files found (%[1]v, %[2]v)"
 msgstr ""
+"se encontraron múltiples archivos principales del sketch (%[1]v, %[2]v)"
 
 #: internal/arduino/cores/packagemanager/install_uninstall.go:296
 msgid ""
@@ -3632,7 +3660,7 @@ msgstr ""
 #: internal/arduino/resources/checksums.go:71
 #: internal/arduino/resources/install.go:71
 msgid "opening archive file: %s"
-msgstr ""
+msgstr "abriendo archivo comprimido: %s"
 
 #: internal/arduino/cores/packagemanager/loader.go:244
 msgid "opening boards.txt"
@@ -3664,6 +3692,7 @@ msgstr ""
 #: internal/arduino/builder/cpp/cpp.go:122
 msgid "path contains characters not allowed in build commands"
 msgstr ""
+"la ruta contiene caracteres que no son permitidos en comandos para compilar"
 
 #: internal/arduino/cores/packagemanager/loader.go:199
 msgid "path is not a platform directory: %s"
@@ -3770,7 +3799,7 @@ msgstr "la versión no puede ser nil"
 
 #: internal/arduino/resources/download.go:46
 msgid "removing corrupted archive file: %s"
-msgstr ""
+msgstr "eliminando archivo comprimido dañado: %s"
 
 #: internal/arduino/libraries/librariesmanager/install.go:154
 msgid "removing library directory: %s"
@@ -3786,7 +3815,7 @@ msgstr ""
 
 #: internal/arduino/security/signatures.go:74
 msgid "retrieving Arduino public keys: %s"
-msgstr ""
+msgstr "recuperando claves públicas de Arduino: %s"
 
 #: internal/arduino/libraries/loader.go:117
 #: internal/arduino/libraries/loader.go:155
@@ -3925,7 +3954,7 @@ msgstr ""
 
 #: internal/arduino/builder/sketch.go:187
 msgid "unable to read contents of the destination item"
-msgstr ""
+msgstr "incapaz de leer el contenido del elemento de destino"
 
 #: internal/arduino/builder/sketch.go:158
 msgid "unable to read contents of the source item"
@@ -3958,7 +3987,7 @@ msgstr "actualizando metadata de la plataforma: %s"
 
 #: internal/arduino/cores/packagemanager/package_manager.go:519
 msgid "upgdating platform metadata: %s"
-msgstr ""
+msgstr "actualizando metadata de la plataforma: %s"
 
 #: internal/cli/core/upgrade.go:44
 msgid "upgrade arduino:samd to the latest version"
