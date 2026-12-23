@@ -342,6 +342,41 @@ func TestResolveFQBN(t *testing.T) {
 		require.Equal(t, "atmega1280", props.Get("build.mcu"))
 		require.Equal(t, "MYMEGA1280", props.Get("build.board"))
 	})
+
+	t.Run("ToolsAvrdudePath", func(t *testing.T) {
+		resolve := func(t *testing.T, hardwarePath *paths.Path, fqbnStr string) *properties.Map {
+			t.Helper()
+			pmb := NewBuilder(nil, nil, nil, nil, nil, "test", downloader.GetDefaultConfig())
+			require.Empty(t, pmb.LoadHardwareFromDirectory(hardwarePath))
+			pm := pmb.Build()
+			pme, release := pm.NewExplorer()
+			defer release()
+			fqbn, err := fqbn.Parse(fqbnStr)
+			require.NoError(t, err)
+			_, _, _, props, _, err := pme.ResolveFQBN(fqbn)
+			require.NoError(t, err)
+			require.NotNil(t, props)
+			return props
+		}
+
+		hardwarePath := paths.New("testdata", "avrdude_path_hardware")
+		t.Run("PlatformDefined", func(t *testing.T) {
+			props := resolve(t, hardwarePath, "defined:avr:platform_board")
+			require.Equal(t, "/usr", props.Get("tools.avrdude.path"))
+		})
+		t.Run("BoardDefined", func(t *testing.T) {
+			props := resolve(t, hardwarePath, "defined:avr:board_board")
+			require.Equal(t, "/board/avr", props.Get("tools.avrdude.path"))
+		})
+		t.Run("UndefinedFallback", func(t *testing.T) {
+			props := resolve(t, hardwarePath, "undefined:avr:legacy_board")
+			require.Equal(t, "{runtime.tools.avrdude.path}", props.Get("tools.avrdude.path"))
+		})
+		t.Run("CustomGlobalOverride", func(t *testing.T) {
+			props := resolve(t, paths.New("testdata", "avrdude_path_global_hardware"), "globalpkg:avr:global_board")
+			require.Equal(t, "/global/avr", props.Get("tools.avrdude.path"))
+		})
+	})
 }
 
 func TestBoardOptionsFunctions(t *testing.T) {
