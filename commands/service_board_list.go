@@ -54,9 +54,10 @@ func (s *arduinoCoreServerImpl) BoardList(ctx context.Context, req *rpc.BoardLis
 
 	ports := []*rpc.DetectedPort{}
 	for _, port := range dm.List() {
+		rpcPort := rpc.DiscoveryPortToRPC(port)
 		resp, err := s.BoardIdentify(ctx, &rpc.BoardIdentifyRequest{
 			Instance:                            req.GetInstance(),
-			Properties:                          port.Properties.CloneAsMap(),
+			Properties:                          rpcPort.GetProperties(),
 			UseCloudApiForUnknownBoardDetection: !req.GetSkipCloudApiForBoardDetection(),
 		})
 		if err != nil {
@@ -66,7 +67,7 @@ func (s *arduinoCoreServerImpl) BoardList(ctx context.Context, req *rpc.BoardLis
 		// boards slice can be empty at this point if neither the cores nor the
 		// API managed to recognize the connected board
 		b := &rpc.DetectedPort{
-			Port:           rpc.DiscoveryPortToRPC(port),
+			Port:           rpcPort,
 			MatchingBoards: resp.GetBoards(),
 		}
 
@@ -135,7 +136,7 @@ func (s *arduinoCoreServerImpl) BoardListWatch(req *rpc.BoardListWatchRequest, s
 			if event.Type == "add" {
 				resp, err := s.BoardIdentify(context.Background(), &rpc.BoardIdentifyRequest{
 					Instance:                            req.GetInstance(),
-					Properties:                          event.Port.Properties.CloneAsMap(),
+					Properties:                          port.GetPort().GetProperties(),
 					UseCloudApiForUnknownBoardDetection: !req.GetSkipCloudApiForBoardDetection(),
 				})
 				if err != nil {
