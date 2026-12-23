@@ -24,6 +24,42 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestDumpProfileLocalLibraries(t *testing.T) {
+	env, cli := integrationtest.CreateArduinoCLIWithEnvironment(t)
+	t.Cleanup(env.CleanUp)
+
+	_, _, err := cli.Run("core", "install", "arduino:avr@1.8.6")
+	require.NoError(t, err)
+	_, _, err = cli.Run("lib", "install", "Servo@1.2.2")
+	require.NoError(t, err)
+
+	// Stepper is indexed, but the local version is not.
+	for _, name := range []string{"LocalOnly3017", "Stepper"} {
+		dir := cli.SketchbookDir().Join("libraries", name+" #local")
+		require.NoError(t, dir.MkdirAll())
+		require.NoError(t, dir.Join("library.properties").WriteFile([]byte("name="+name+"\nversion=99.0.0\narchitectures=*\n")))
+		require.NoError(t, dir.Join(name+".h").WriteFile(nil))
+	}
+	sketch := cli.WorkingDir().Join("ProfileTest")
+	require.NoError(t, sketch.MkdirAll())
+	require.NoError(t, sketch.Join("ProfileTest.ino").WriteFile([]byte(`#include <LocalOnly3017.h>
+#include <Stepper.h>
+#include <Servo.h>
+void setup() {}
+void loop() {}
+`)))
+
+	stdout, stderr, err := cli.Run("compile", "-b", "arduino:avr:uno", "--dump-profile", sketch.String())
+	require.NoError(t, err, string(stderr))
+	require.Contains(t, string(stdout), "- Servo (1.2.2)")
+	for _, name := range []string{"LocalOnly3017", "Stepper"} {
+		require.Contains(t, string(stdout), cli.SketchbookDir().Join("libraries", name+" #local").String())
+	}
+	require.NoError(t, sketch.Join("sketch.yaml").WriteFile(stdout))
+	_, stderr, err = cli.Run("compile", "--profile", "uno", sketch.String())
+	require.NoError(t, err, string(stderr))
+}
+
 func TestDumpProfileClean(t *testing.T) {
 	env, cli := integrationtest.CreateArduinoCLIWithEnvironment(t)
 	t.Cleanup(env.CleanUp)
