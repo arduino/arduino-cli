@@ -62,6 +62,16 @@ func directoryContainsFile(folder *paths.Path) bool {
 	return false
 }
 
+// flagValueOr returns the trimmed value of a "-flag=value" compiler argument,
+// or def if the argument does not contain a "=".
+func flagValueOr(arg, def string) string {
+	parts := strings.Split(arg, "=")
+	if len(parts) > 1 {
+		return strings.TrimSpace(parts[1])
+	}
+	return def
+}
+
 func (b *Builder) findExpectedPrecompiledLibFolder(
 	library *libraries.Library,
 	buildProperties *properties.Map,
@@ -76,6 +86,10 @@ func (b *Builder) findExpectedPrecompiledLibFolder(
 	fpu, hasFpu := buildProperties.GetOk("build.fpu")
 	floatAbi, hasFloatAbi := buildProperties.GetOk("build.float-abi")
 	if hasFpu && hasFloatAbi {
+		// Some platforms define these properties as full compiler flags
+		// (e.g. "-mfpu=fpv5-d16"): keep only the value in that case.
+		fpu = flagValueOr(fpu, fpu)
+		floatAbi = flagValueOr(floatAbi, floatAbi)
 		fpuSpecs = fpu + "-" + floatAbi
 	} else {
 		// Fallback: resolve recipe.cpp.o.pattern and scan the resulting arguments.
@@ -84,18 +98,16 @@ func (b *Builder) findExpectedPrecompiledLibFolder(
 		floatAbiPart := ""
 		for _, el := range command.GetArgs() {
 			if strings.Contains(el, FpuCflag) {
-				toAdd := strings.Split(el, "=")
-				if len(toAdd) > 1 {
-					fpuPart = strings.TrimSpace(toAdd[1])
+				if v := flagValueOr(el, ""); v != "" {
+					fpuPart = v
 					break
 				}
 			}
 		}
 		for _, el := range command.GetArgs() {
 			if strings.Contains(el, FloatAbiCflag) {
-				toAdd := strings.Split(el, "=")
-				if len(toAdd) > 1 {
-					floatAbiPart = strings.TrimSpace(toAdd[1])
+				if v := flagValueOr(el, ""); v != "" {
+					floatAbiPart = v
 					break
 				}
 			}
