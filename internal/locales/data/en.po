@@ -1039,6 +1039,14 @@ msgstr "Failed to listen on TCP port: %[1]s. Unexpected error: %[2]v"
 msgid "Failed to listen on TCP port: %s. Address already in use."
 msgstr "Failed to listen on TCP port: %s. Address already in use."
 
+#: arduino/builder/internal/detector/detector.go:291
+msgid "Failed to load cached libraries resolution from %[1]s: %[2]s. Delete the build path or re-run without --skip-libraries-discovery to rebuild the cache."
+msgstr "Failed to load cached libraries resolution from %[1]s: %[2]s. Delete the build path or re-run without --skip-libraries-discovery to rebuild the cache."
+
+#: arduino/builder/internal/detector/detector.go:293
+msgid "Failed to load libraries resolution cache %[1]s: %[2]s. Rebuilding."
+msgstr "Failed to load libraries resolution cache %[1]s: %[2]s. Rebuilding."
+
 #: commands/upload/upload.go:547
 msgid "Failed uploading"
 msgstr "Failed uploading"

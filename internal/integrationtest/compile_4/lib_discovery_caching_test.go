@@ -87,6 +87,40 @@ void loop() {}`)))
 		}
 	})
 
+	t.Run("CorruptCachesAreRebuilt", func(t *testing.T) {
+		// A corrupted libraries.cache (e.g. left behind by an interrupted
+		// build) must not break the build: it is ignored with a warning and
+		// rebuilt. See https://github.com/arduino/arduino-cli/issues/3368
+		sketchA := sketchbook.Join("SketchA")
+		buildpath, err := sketchA.Join("build").Abs()
+		require.NoError(t, err)
+		t.Cleanup(func() { buildpath.RemoveAll() })
+
+		require.NoError(t, sketchA.Join("SketchA.ino").WriteFile([]byte(`
+#include <SPI.h>
+#include <Ethernet.h>
+void setup() {}
+void loop() {}`)))
+		outjson, _, err := cli.Run("compile", "-v", "-b", "arduino:avr:uno", "--build-path", buildpath.String(), "--json", sketchA.String())
+		require.NoError(t, err)
+		j := requirejson.Parse(t, outjson)
+		j.Query("[.builder_result.used_libraries[].name]").MustEqual(`["SPI", "Ethernet"]`)
+
+		// Corrupt both discovery caches, then recompile: it must succeed.
+		require.NoError(t, buildpath.Join("libraries.cache").WriteFile([]byte{}))
+		require.NoError(t, buildpath.Join("includes.cache").WriteFile([]byte("{corrupted")))
+		outjson, _, err = cli.Run("compile", "-v", "-b", "arduino:avr:uno", "--build-path", buildpath.String(), "--json", sketchA.String())
+		require.NoError(t, err)
+		j = requirejson.Parse(t, outjson)
+		j.Query("[.builder_result.used_libraries[].name]").MustEqual(`["SPI", "Ethernet"]`)
+
+		// A further compile must succeed as well, proving the caches were rebuilt.
+		outjson, _, err = cli.Run("compile", "-v", "-b", "arduino:avr:uno", "--build-path", buildpath.String(), "--json", sketchA.String())
+		require.NoError(t, err)
+		j = requirejson.Parse(t, outjson)
+		j.Query("[.builder_result.used_libraries[].name]").MustEqual(`["SPI", "Ethernet"]`)
+	})
+
 	t.Run("RemoveLibWithError", func(t *testing.T) {
 		sketchA := sketchbook.Join("SketchA")
 		buildpath, err := sketchA.Join("build").Abs()
