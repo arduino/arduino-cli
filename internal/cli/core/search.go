@@ -36,9 +36,10 @@ import (
 func initSearchCommand(srv rpc.ArduinoCoreServiceServer) *cobra.Command {
 	var allVersions bool
 	searchCommand := &cobra.Command{
-		Use:     fmt.Sprintf("search <%s...>", i18n.Tr("keywords")),
-		Short:   i18n.Tr("Search for a core in Boards Manager."),
-		Long:    i18n.Tr("Search for a core in Boards Manager using the specified keywords."),
+		Use:   fmt.Sprintf("search <%s...>", i18n.Tr("keywords")),
+		Short: i18n.Tr("Search for a core in Boards Manager."),
+		Long: i18n.Tr("Search for a core in Boards Manager using the specified keywords.") + "\n\n" +
+			i18n.Tr("In the default table, n/a means no release of that core is compatible with this host. In JSON output, latest_version is empty in this case."),
 		Example: "  " + os.Args[0] + " core search MKRZero -a -v",
 		Args:    cobra.ArbitraryArgs,
 		Run: func(cmd *cobra.Command, args []string) {
