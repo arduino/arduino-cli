@@ -96,7 +96,7 @@ func (f *sourceFile) ObjFileIsUpToDate(log *logrus.Entry) (unchanged bool, err e
 	if len(deps.Dependencies) == 0 {
 		return true, nil
 	}
-	if deps.Dependencies[0] != sourceFile.String() {
+	if deps.Dependencies[0] != sourceFile.String() && deps.Dependencies[0] != cpp.ToShortPath(sourceFile.String()) {
 		log.Tracef("[LD] COMPILE-CHECK: REBUILD %v: Depfile is about different source file: %v (expected %v)", f.SourcePath, deps.Dependencies[0], sourceFile)
 		return false, nil
 	}
