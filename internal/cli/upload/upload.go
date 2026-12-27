@@ -72,7 +72,7 @@ func NewCommand(srv rpc.ArduinoCoreServiceServer) *cobra.Command {
 	profileArg.AddToCommand(uploadCommand, srv)
 	uploadCommand.Flags().StringVarP(&importDir, "build-path", "", "", i18n.Tr("Directory containing binaries to upload."))
 	uploadCommand.Flags().StringVarP(&importDir, "input-dir", "", "", i18n.Tr("Directory containing binaries to upload."))
-	uploadCommand.Flags().StringVarP(&importFile, "input-file", "i", "", i18n.Tr("Binary file to upload."))
+	uploadCommand.Flags().StringVarP(&importFile, "input-file", "i", "", i18n.Tr("Path to a compiled sketch binary. The board's upload recipe may need other build artifacts."))
 	uploadCommand.Flags().StringArrayVar(&uploadProperties, "upload-property", []string{},
 		i18n.Tr("Override an upload property with a custom value. Can be used multiple times for multiple properties."))
 	uploadCommand.Flags().BoolVarP(&verify, "verify", "t", false, i18n.Tr("Verify uploaded binary after the upload."))

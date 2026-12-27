@@ -270,6 +270,21 @@ done in 0.009 seconds
 CPU reset.
 ```
 
+### Upload an existing build
+
+To reuse a compiled sketch, save its build artifacts to a directory dedicated to that sketch and pass that directory to
+the upload command:
+
+```sh
+arduino-cli compile --fqbn arduino:samd:mkr1000 --output-dir ./build/MyFirstSketch MyFirstSketch
+arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:samd:mkr1000 --input-dir ./build/MyFirstSketch
+```
+
+Use a separate output directory for each sketch. The uploader uses the directory contents to identify the build, so
+sharing one directory between sketches can lead to an ambiguous selection. If you intentionally keep multiple builds in
+one directory, use `--input-file` to select the intended compiled sketch binary. Keep any additional files required by
+the board's upload recipe in the same directory.
+
 ## Add libraries
 
 If you need to add more functionalities to your sketch, chances are some of the libraries available in the Arduino
