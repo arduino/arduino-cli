@@ -93,7 +93,7 @@ msgstr ""
 msgid "(hidden)"
 msgstr "(versteckt)"
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:342
 msgid "(legacy)"
 msgstr "(veraltet)"
 
@@ -463,7 +463,7 @@ msgstr "Kern wird kompiliert ..."
 msgid "Compiling libraries..."
 msgstr "Bibliotheken werden kompiliert ..."
 
-#: internal/arduino/builder/libraries.go:149
+#: internal/arduino/builder/libraries.go:161
 msgid "Compiling library \"%[1]s\""
 msgstr "Bibliothek \"%[1]s\" wird kompiliert"
 
@@ -1548,7 +1548,7 @@ msgstr "BIBLIOTHEKSNAME"
 msgid "Latest"
 msgstr "Neueste"
 
-#: internal/arduino/builder/libraries.go:108
+#: internal/arduino/builder/libraries.go:120
 msgid "Library %[1]s has been declared precompiled:"
 msgstr "Bibliothek %[1]s wurde als vorkompiliert angegeben:"
 
@@ -2089,8 +2089,8 @@ msgstr "Port geschlossen: %v"
 msgid "Port monitor error"
 msgstr "Port-Monitor-Fehler"
 
-#: internal/arduino/builder/libraries.go:117
-#: internal/arduino/builder/libraries.go:125
+#: internal/arduino/builder/libraries.go:129
+#: internal/arduino/builder/libraries.go:137
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr "Vorkompilierte Bibliothek in \"%[1]s\" nicht gefunden"
 
@@ -2698,7 +2698,7 @@ msgstr ""
 "Signieren und Verschlüsseln einer Binärdatei gesucht wird. Wird nur von den "
 "Plattformen verwendet, die dies unterstützen."
 
-#: internal/arduino/builder/libraries.go:167
+#: internal/arduino/builder/libraries.go:179
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr ""
 "Die Plattform unterstützt '%[1]s' für vorkompilierte Bibliotheken nicht."
@@ -2988,12 +2988,12 @@ msgstr ""
 "Die Monitorkonfiguration ist unspezifisch.\n"
 "HINWEIS: Dein Board erfordert möglicherweise andere Einstellungen!\n"
 
-#: internal/arduino/builder/libraries.go:340
+#: internal/arduino/builder/libraries.go:352
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr ""
 "Bibliothek %[1]s in Version %[2]s im Ordner: %[3]s %[4]s wird verwendet"
 
-#: internal/arduino/builder/libraries.go:334
+#: internal/arduino/builder/libraries.go:346
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "Bibliothek %[1]s im Ordner: %[2]s %[3]s wird verwendet"
 
@@ -3001,8 +3001,8 @@ msgstr "Bibliothek %[1]s im Ordner: %[2]s %[3]s wird verwendet"
 msgid "Using precompiled core: %[1]s"
 msgstr "Verwendung des vorkompilierten Kerns: %[1]s"
 
-#: internal/arduino/builder/libraries.go:114
-#: internal/arduino/builder/libraries.go:122
+#: internal/arduino/builder/libraries.go:126
+#: internal/arduino/builder/libraries.go:134
 msgid "Using precompiled library in %[1]s"
 msgstr "Benutze vorkompilierte Bibliothek in %[1]s"
 
@@ -3056,7 +3056,7 @@ msgstr ""
 msgid "WARNING: cannot run uninstall script"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:311
+#: internal/arduino/builder/libraries.go:323
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -3735,7 +3735,7 @@ msgstr ""
 "Keine kompatible Version von %[1]s Tools für das aktuelle Betriebssystem "
 "gefunden wurde, kontaktiere bitte %[2]s"
 
-#: commands/service_board_list.go:106
+#: commands/service_board_list.go:107
 msgid "no instance specified"
 msgstr "Keine Instanz angegeben"
 

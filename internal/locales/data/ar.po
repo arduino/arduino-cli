@@ -84,7 +84,7 @@ msgstr "'build.core' و 'build.variant' تشيران الى منصة مختلف�
 msgid "(hidden)"
 msgstr "(مخفي)"
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:342
 msgid "(legacy)"
 msgstr "(الشكل القديم)"
 
@@ -451,7 +451,7 @@ msgstr "يتم ترجمة النواة"
 msgid "Compiling libraries..."
 msgstr "يتم ترجمة المكتبات"
 
-#: internal/arduino/builder/libraries.go:149
+#: internal/arduino/builder/libraries.go:161
 msgid "Compiling library \"%[1]s\""
 msgstr "يتم ترجمة المكتبة \"%[1]s\""
 
@@ -1506,7 +1506,7 @@ msgstr "اسم المكتبة"
 msgid "Latest"
 msgstr "الأخير"
 
-#: internal/arduino/builder/libraries.go:108
+#: internal/arduino/builder/libraries.go:120
 msgid "Library %[1]s has been declared precompiled:"
 msgstr "المكتبة %[1]s تم تحديدها بانها precompiled"
 
@@ -2031,8 +2031,8 @@ msgstr "المنفذ %v مغلق"
 msgid "Port monitor error"
 msgstr "خطا في مراقب المنفذ"
 
-#: internal/arduino/builder/libraries.go:117
-#: internal/arduino/builder/libraries.go:125
+#: internal/arduino/builder/libraries.go:129
+#: internal/arduino/builder/libraries.go:137
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr "تعذر ايجاد المكتبة التي تمت ترجمتها مسبقا في \"%[1]s\""
 
@@ -2572,7 +2572,7 @@ msgstr ""
 "المسار الى المجلد للبحث عن مفتاح خاص لتوقيع و تشفير الملف الثنائي , يتم "
 "استخدامه من قبل المنصات التي تدعم ذلك فقط"
 
-#: internal/arduino/builder/libraries.go:167
+#: internal/arduino/builder/libraries.go:179
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr "المنصة لا تدعم '%[1]s' من اجل المكتبات الغير مترجمة"
 
@@ -2840,11 +2840,11 @@ msgid ""
 "WARNING: Your board may require different settings to work!\n"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:340
+#: internal/arduino/builder/libraries.go:352
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr "استخدام المكتبة %[1]s الإصدار %[2]s في المجلد:  %[3]s %[4]s"
 
-#: internal/arduino/builder/libraries.go:334
+#: internal/arduino/builder/libraries.go:346
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "استخدام المكتبة %[1]s في المجلد:  %[2]s %[3]s"
 
@@ -2852,8 +2852,8 @@ msgstr "استخدام المكتبة %[1]s في المجلد:  %[2]s %[3]s"
 msgid "Using precompiled core: %[1]s"
 msgstr "يتم استخدام النواة التي تم ترجمتها مسبقا %[1]s"
 
-#: internal/arduino/builder/libraries.go:114
-#: internal/arduino/builder/libraries.go:122
+#: internal/arduino/builder/libraries.go:126
+#: internal/arduino/builder/libraries.go:134
 msgid "Using precompiled library in %[1]s"
 msgstr "يتم استخدام المكتبة التي تم ترجمتها مسبقا %[1]s"
 
@@ -2907,7 +2907,7 @@ msgstr ""
 msgid "WARNING: cannot run uninstall script"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:311
+#: internal/arduino/builder/libraries.go:323
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -3579,7 +3579,7 @@ msgstr ""
 "لا يوجد نسخة متوافقة من الاداة %[1]s من اجل نظام التشغيل الحالي , جرب "
 "التواصل مع %[2]s"
 
-#: commands/service_board_list.go:106
+#: commands/service_board_list.go:107
 msgid "no instance specified"
 msgstr "لا يوجد نسخ محددة"
 

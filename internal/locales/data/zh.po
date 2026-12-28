@@ -83,7 +83,7 @@ msgstr "‘build.core’ 和 ‘build.variant’ 指的是不同的平台：%[1]
 msgid "(hidden)"
 msgstr "（隐藏）"
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:342
 msgid "(legacy)"
 msgstr "（遗留）"
 
@@ -437,7 +437,7 @@ msgstr "正在编译内核。。。"
 msgid "Compiling libraries..."
 msgstr "正在编译库。。。"
 
-#: internal/arduino/builder/libraries.go:149
+#: internal/arduino/builder/libraries.go:161
 msgid "Compiling library \"%[1]s\""
 msgstr "正在编译 “%[1]s” 库"
 
@@ -1466,7 +1466,7 @@ msgstr "库_名"
 msgid "Latest"
 msgstr "最新的"
 
-#: internal/arduino/builder/libraries.go:108
+#: internal/arduino/builder/libraries.go:120
 msgid "Library %[1]s has been declared precompiled:"
 msgstr "%[1]s 库已声明为预编译："
 
@@ -1965,8 +1965,8 @@ msgstr "端口关闭：%v"
 msgid "Port monitor error"
 msgstr "端口监视器错误"
 
-#: internal/arduino/builder/libraries.go:117
-#: internal/arduino/builder/libraries.go:125
+#: internal/arduino/builder/libraries.go:129
+#: internal/arduino/builder/libraries.go:137
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr "在 “%[1]s” 中找不到预编译库"
 
@@ -2526,7 +2526,7 @@ msgid ""
 "binary. Used only by the platforms that support it."
 msgstr "搜索自定义密钥以签署和加密二进制文件的文件夹的路径。只在支持它的平台上使用。"
 
-#: internal/arduino/builder/libraries.go:167
+#: internal/arduino/builder/libraries.go:179
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr "该平台不支持预编译库的 ‘%[1]s’。"
 
@@ -2787,11 +2787,11 @@ msgid ""
 "WARNING: Your board may require different settings to work!\n"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:340
+#: internal/arduino/builder/libraries.go:352
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr "使用 %[2]s 版本的 %[1]s 库，在列出的文件夹中：%[3]s%[4]s"
 
-#: internal/arduino/builder/libraries.go:334
+#: internal/arduino/builder/libraries.go:346
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "使用的 %[1]s 库，在列出的文件夹中：%[2]s%[3]s"
 
@@ -2799,8 +2799,8 @@ msgstr "使用的 %[1]s 库，在列出的文件夹中：%[2]s%[3]s"
 msgid "Using precompiled core: %[1]s"
 msgstr "使用预编译代码：%[1]s"
 
-#: internal/arduino/builder/libraries.go:114
-#: internal/arduino/builder/libraries.go:122
+#: internal/arduino/builder/libraries.go:126
+#: internal/arduino/builder/libraries.go:134
 msgid "Using precompiled library in %[1]s"
 msgstr "在 %[1]s 中使用预编译库"
 
@@ -2854,7 +2854,7 @@ msgstr ""
 msgid "WARNING: cannot run uninstall script"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:311
+#: internal/arduino/builder/libraries.go:323
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -3507,7 +3507,7 @@ msgid ""
 "contacting %[2]s"
 msgstr "没有找到适用于当前操作系统的 %[1]s 工具的兼容版本，请尝试联系 %[2]s"
 
-#: commands/service_board_list.go:106
+#: commands/service_board_list.go:107
 msgid "no instance specified"
 msgstr "没有指定实例"
 

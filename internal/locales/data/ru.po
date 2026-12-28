@@ -86,7 +86,7 @@ msgstr ""
 msgid "(hidden)"
 msgstr "(скрытый)"
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:342
 msgid "(legacy)"
 msgstr "(устаревшее)"
 
@@ -456,7 +456,7 @@ msgstr "Компиляция ядра..."
 msgid "Compiling libraries..."
 msgstr "Компиляция библиотек..."
 
-#: internal/arduino/builder/libraries.go:149
+#: internal/arduino/builder/libraries.go:161
 msgid "Compiling library \"%[1]s\""
 msgstr "Компиляция библиотеки \"%[1]s\""
 
@@ -1528,7 +1528,7 @@ msgstr "LIBRARY_NAME"
 msgid "Latest"
 msgstr "Последняя"
 
-#: internal/arduino/builder/libraries.go:108
+#: internal/arduino/builder/libraries.go:120
 msgid "Library %[1]s has been declared precompiled:"
 msgstr "Библиотека %[1]s объявлена ​​предварительно скомпилированной::"
 
@@ -2065,8 +2065,8 @@ msgstr "Порт закрыт: %v"
 msgid "Port monitor error"
 msgstr "Ошибка монитора порта"
 
-#: internal/arduino/builder/libraries.go:117
-#: internal/arduino/builder/libraries.go:125
+#: internal/arduino/builder/libraries.go:129
+#: internal/arduino/builder/libraries.go:137
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr "Предварительно скомпилированная библиотека не найдена в \"%[1]s\""
 
@@ -2675,7 +2675,7 @@ msgstr ""
 "Путь к каталогу для поиска пользовательских ключей для подписи и шифрования "
 "двоичного файла. Используется только платформами, которые это поддерживают."
 
-#: internal/arduino/builder/libraries.go:167
+#: internal/arduino/builder/libraries.go:179
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr ""
 "Платформа не поддерживает '%[1]s' для предварительно скомпилированных "
@@ -2952,11 +2952,11 @@ msgstr ""
 "Использование обобщенной конфигурации монитора.\n"
 "ВНИМАНИЕ: для работы вашей платы могут потребоваться другие настройки!\n"
 
-#: internal/arduino/builder/libraries.go:340
+#: internal/arduino/builder/libraries.go:352
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr "Используем библиотеку %[1]s версии %[2]s из папки: %[3]s %[4]s"
 
-#: internal/arduino/builder/libraries.go:334
+#: internal/arduino/builder/libraries.go:346
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "Используем библиотеку %[1]s в папке: %[2]s %[3]s"
 
@@ -2964,8 +2964,8 @@ msgstr "Используем библиотеку %[1]s в папке: %[2]s %[3
 msgid "Using precompiled core: %[1]s"
 msgstr "Использование предварительно скомпилированного ядра: %[1]s"
 
-#: internal/arduino/builder/libraries.go:114
-#: internal/arduino/builder/libraries.go:122
+#: internal/arduino/builder/libraries.go:126
+#: internal/arduino/builder/libraries.go:134
 msgid "Using precompiled library in %[1]s"
 msgstr "Использование предварительно скомпилированной библиотеки в %[1]s"
 
@@ -3019,7 +3019,7 @@ msgstr ""
 msgid "WARNING: cannot run uninstall script"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:311
+#: internal/arduino/builder/libraries.go:323
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -3687,7 +3687,7 @@ msgstr ""
 "для текущей ОС не найдена совместимая версия инструмента %[1]s, обратитесь к"
 " %[2]s"
 
-#: commands/service_board_list.go:106
+#: commands/service_board_list.go:107
 msgid "no instance specified"
 msgstr "не указан экземпляр"
 

@@ -84,7 +84,7 @@ msgstr ""
 msgid "(hidden)"
 msgstr "‎(oculto)‎"
 
-#: internal/arduino/builder/libraries.go:330
+#: internal/arduino/builder/libraries.go:342
 msgid "(legacy)"
 msgstr "‎(legado)‎"
 
@@ -453,7 +453,7 @@ msgstr "Compilando núcleo..."
 msgid "Compiling libraries..."
 msgstr "Compilando bibliotecas..."
 
-#: internal/arduino/builder/libraries.go:149
+#: internal/arduino/builder/libraries.go:161
 msgid "Compiling library \"%[1]s\""
 msgstr "%[1]s‎Biblioteca de compilação‎ \"\""
 
@@ -1514,7 +1514,7 @@ msgstr "NOME_BIBLIOTECA"
 msgid "Latest"
 msgstr "Mais recente"
 
-#: internal/arduino/builder/libraries.go:108
+#: internal/arduino/builder/libraries.go:120
 msgid "Library %[1]s has been declared precompiled:"
 msgstr "A biblioteca %[1]s foi declarada como pré-compilada:"
 
@@ -2047,8 +2047,8 @@ msgstr "Porta fechada: %v"
 msgid "Port monitor error"
 msgstr "Erro no monitor de portas"
 
-#: internal/arduino/builder/libraries.go:117
-#: internal/arduino/builder/libraries.go:125
+#: internal/arduino/builder/libraries.go:129
+#: internal/arduino/builder/libraries.go:137
 msgid "Precompiled library in \"%[1]s\" not found"
 msgstr "Biblioteca pré-compilada em \"%[1]s\" não foi encontrada"
 
@@ -2610,7 +2610,7 @@ msgstr ""
 "e criptografar um resultado binário. Usado apenas por plataformas que "
 "possuem suporte."
 
-#: internal/arduino/builder/libraries.go:167
+#: internal/arduino/builder/libraries.go:179
 msgid "The platform does not support '%[1]s' for precompiled libraries."
 msgstr "A plataforma não suporta '%[1]s' para bibliotecas pré-compiladas."
 
@@ -2876,11 +2876,11 @@ msgid ""
 "WARNING: Your board may require different settings to work!\n"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:340
+#: internal/arduino/builder/libraries.go:352
 msgid "Using library %[1]s at version %[2]s in folder: %[3]s %[4]s"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:334
+#: internal/arduino/builder/libraries.go:346
 msgid "Using library %[1]s in folder: %[2]s %[3]s"
 msgstr "A usar a biblioteca %[1]s na directoria: %[2]s %[3]s"
 
@@ -2888,8 +2888,8 @@ msgstr "A usar a biblioteca %[1]s na directoria: %[2]s %[3]s"
 msgid "Using precompiled core: %[1]s"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:114
-#: internal/arduino/builder/libraries.go:122
+#: internal/arduino/builder/libraries.go:126
+#: internal/arduino/builder/libraries.go:134
 msgid "Using precompiled library in %[1]s"
 msgstr ""
 
@@ -2943,7 +2943,7 @@ msgstr ""
 msgid "WARNING: cannot run uninstall script"
 msgstr ""
 
-#: internal/arduino/builder/libraries.go:311
+#: internal/arduino/builder/libraries.go:323
 msgid ""
 "WARNING: library %[1]s claims to run on %[2]s architecture(s) and may be "
 "incompatible with your current board which runs on %[3]s architecture(s)."
@@ -3599,7 +3599,7 @@ msgid ""
 "contacting %[2]s"
 msgstr ""
 
-#: commands/service_board_list.go:106
+#: commands/service_board_list.go:107
 msgid "no instance specified"
 msgstr ""
 
