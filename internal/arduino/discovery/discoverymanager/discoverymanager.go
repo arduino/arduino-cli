@@ -164,7 +164,11 @@ func (dm *DiscoveryManager) Watch() (*PortWatcher, error) {
 	watcher := &PortWatcher{
 		feed: make(chan *discovery.Event, 10),
 	}
+	closed := make(chan struct{})
 	watcher.closeCB = func() {
+		// Signal the closing before taking the lock: the goroutine below holds it while
+		// sending the active ports, and it may be blocked if nobody is reading the feed.
+		close(closed)
 		dm.watchersMutex.Lock()
 		defer dm.watchersMutex.Unlock()
 		delete(dm.watchers, watcher)
@@ -183,7 +187,11 @@ func (dm *DiscoveryManager) Watch() (*PortWatcher, error) {
 		// When a watcher is started, send all the current active ports first...
 		for _, cache := range dm.watchersCache {
 			for _, ev := range cache {
-				watcher.feed <- ev
+				select {
+				case watcher.feed <- ev:
+				case <-closed:
+					return
+				}
 			}
 		}
 		// ...and after that add the watcher to the list of watchers receiving events
