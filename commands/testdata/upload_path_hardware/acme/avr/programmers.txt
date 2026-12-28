@@ -1,0 +1,4 @@
+progr_path.name=Path Programmer
+progr_path.program.tool=echo-path
+progr_path.program.protocol=serial
+progr_path.tools.avrdude.path=/programmer/avrdude

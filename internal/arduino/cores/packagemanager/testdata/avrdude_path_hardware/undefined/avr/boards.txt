@@ -1,0 +1,1 @@
+legacy_board.name=Legacy AVR Board

@@ -357,3 +357,37 @@ func TestOverrideProtocolProperties(t *testing.T) {
 	require.Equal(t, res.Get("upload.unrelated_property"), "ok")
 
 }
+
+func TestUploadPropertiesToolsAvrdudePath(t *testing.T) {
+	pmb := packagemanager.NewBuilder(nil, nil, nil, nil, nil, "test", downloader.GetDefaultConfig())
+	require.Empty(t, pmb.LoadHardwareFromDirectory(paths.New("testdata", "upload_path_hardware")))
+	pm := pmb.Build()
+	pme, release := pm.NewExplorer()
+	defer release()
+
+	srv := NewArduinoCoreServer().(*arduinoCoreServerImpl)
+	buildPath := paths.New("testdata", "upload", "build_path_1")
+	for _, tc := range []struct {
+		name       string
+		fqbn       string
+		programmer string
+		want       string
+	}{
+		{"PlatformDefined", "acme:avr:platform_board", "", "/platform/avrdude"},
+		{"BoardDefined", "acme:avr:board_board", "", "/board/avrdude"},
+		{"ProgrammerOverridesBoard", "acme:avr:board_board", "progr_path", "/programmer/avrdude"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			outStream := &bytes.Buffer{}
+			errStream := &bytes.Buffer{}
+			_, err := srv.runProgramAction(
+				context.Background(), pme, nil, "", buildPath.String(), tc.fqbn,
+				&rpc.Port{Address: "port", Protocol: "serial"}, tc.programmer,
+				false, false, false, outStream, errStream, false, map[string]string{}, nil,
+			)
+			require.NoError(t, err, errStream.String())
+			require.Contains(t, outStream.String(), tc.want)
+			require.NotContains(t, outStream.String(), "{runtime.tools.avrdude.path}")
+		})
+	}
+}

@@ -1,0 +1,17 @@
+name=Upload Path Test Platform
+version=1.0.0
+tools.avrdude.path=/platform/avrdude
+tools.echo-path.cmd.path=echo
+tools.echo-path.conf.path={tools.avrdude.path}
+tools.echo-path.upload.conf.path={tools.avrdude.path}
+tools.echo-path.upload.params.verbose=verbose
+tools.echo-path.upload.params.quiet=quiet
+tools.echo-path.upload.params.verify=verify
+tools.echo-path.upload.params.noverify=noverify
+tools.echo-path.upload.pattern={cmd.path} {conf.path} {upload.conf.path}
+tools.echo-path.program.conf.path={tools.avrdude.path}
+tools.echo-path.program.params.verbose=verbose
+tools.echo-path.program.params.quiet=quiet
+tools.echo-path.program.params.verify=verify
+tools.echo-path.program.params.noverify=noverify
+tools.echo-path.program.pattern={cmd.path} {conf.path} {program.conf.path}
