@@ -33,6 +33,12 @@ import (
 
 // ProfileLibAdd adds a library to the specified profile or to the default profile.
 func (s *arduinoCoreServerImpl) ProfileLibAdd(ctx context.Context, req *rpc.ProfileLibAddRequest) (*rpc.ProfileLibAddResponse, error) {
+	return profileLibAdd(req, func() (*librariesindex.Index, error) {
+		return instances.GetLibrariesIndex(req.GetInstance())
+	})
+}
+
+func profileLibAdd(req *rpc.ProfileLibAddRequest, getLibrariesIndex func() (*librariesindex.Index, error)) (*rpc.ProfileLibAddResponse, error) {
 	// Returns an error if the main file is missing from the sketch so there is no need to check if the path exists
 	sk, err := sketch.New(paths.New(req.GetSketchPath()))
 	if err != nil {
@@ -52,6 +58,49 @@ func (s *arduinoCoreServerImpl) ProfileLibAdd(ctx context.Context, req *rpc.Prof
 
 	var addedLibs []*sketch.ProfileLibraryReference
 	var skippedLibs []*sketch.ProfileLibraryReference
+
+	findIndexLibrary := func(name string) *sketch.ProfileLibraryReference {
+		for _, l := range profile.Libraries {
+			if l.InstallDir == nil && l.Library == name {
+				return l
+			}
+		}
+		return nil
+	}
+
+	addIndexRelease := func(libReleaseToAdd *librariesindex.ReleaseReference, isDep bool) {
+		libRefToAdd := &sketch.ProfileLibraryReference{
+			Library:      libReleaseToAdd.GetName(),
+			Version:      libReleaseToAdd.GetVersion(),
+			IsDependency: isDep,
+		}
+		existingLibRef := findIndexLibrary(libReleaseToAdd.GetName())
+		if existingLibRef == nil {
+			profile.Libraries = append(profile.Libraries, libRefToAdd)
+			addedLibs = append(addedLibs, libRefToAdd)
+			return
+		}
+
+		// The library is already present in the profile.
+
+		// If the existing library was a dependency, and we are adding a non-dependency,
+		// update the flag to indicate that it's not a dependency anymore.
+		if !isDep && existingLibRef.IsDependency {
+			existingLibRef.IsDependency = false
+		}
+
+		// If no-overwrite is specified, skip updating the library version.
+		// If the same version of the library has been already added to the profile, skip it.
+		if req.GetNoOverwrite() || existingLibRef.Version.Equal(libReleaseToAdd.GetVersion()) {
+			skippedLibs = append(skippedLibs, libRefToAdd)
+			return
+		}
+
+		// otherwise update the version of the library
+		existingLibRef.Version = libReleaseToAdd.GetVersion()
+		addedLibs = append(addedLibs, existingLibRef)
+	}
+
 	if reqLocalLib := req.GetLibrary().GetLocalLibrary(); reqLocalLib != nil {
 		// Add a local library
 		if err := sketch.ValidateLibraryDir(reqLocalLib.GetPath()); err != nil {
@@ -61,12 +110,30 @@ func (s *arduinoCoreServerImpl) ProfileLibAdd(ctx context.Context, req *rpc.Prof
 		if path == nil {
 			return nil, &cmderrors.InvalidArgumentError{Message: "invalid library path"}
 		}
+
+		var deps []*librariesindex.ReleaseReference
+		if req.GetAddDependencies() {
+			li, err := getLibrariesIndex()
+			if err != nil {
+				return nil, err
+			}
+			deps, err = resolveLocalLibraryDependencies(li, sk, profile, path)
+			if err != nil {
+				return nil, err
+			}
+			// sort to make the output order deterministic
+			slices.SortFunc(deps, librariesindex.ReleaseReferenceCompare)
+		}
+
 		addedLib := &sketch.ProfileLibraryReference{InstallDir: path}
 		profile.Libraries = append(profile.Libraries, addedLib)
 		addedLibs = append(addedLibs, addedLib)
+		for _, dep := range deps {
+			addIndexRelease(dep, true)
+		}
 	} else if reqIndexLib := req.GetLibrary().GetIndexLibrary(); reqIndexLib != nil {
 		// Obtain the library index from the manager
-		li, err := instances.GetLibrariesIndex(req.GetInstance())
+		li, err := getLibrariesIndex()
 		if err != nil {
 			return nil, err
 		}
@@ -79,39 +146,6 @@ func (s *arduinoCoreServerImpl) ProfileLibAdd(ctx context.Context, req *rpc.Prof
 			return nil, err
 		}
 
-		add := func(libReleaseToAdd *librariesindex.ReleaseReference, isDep bool) {
-			libRefToAdd := &sketch.ProfileLibraryReference{
-				Library:      libReleaseToAdd.GetName(),
-				Version:      libReleaseToAdd.GetVersion(),
-				IsDependency: isDep,
-			}
-			existingLibRef, _ := profile.GetLibrary(libReleaseToAdd.GetName())
-			if existingLibRef == nil {
-				profile.Libraries = append(profile.Libraries, libRefToAdd)
-				addedLibs = append(addedLibs, libRefToAdd)
-				return
-			}
-
-			// The library is already present in the profile.
-
-			// If the existing library was a dependency, and we are adding a non-dependency,
-			// update the flag to indicate that it's not a dependency anymore.
-			if !isDep && existingLibRef.IsDependency {
-				existingLibRef.IsDependency = false
-			}
-
-			// If no-overwrite is specified, skip updating the library version.
-			// If the same version of the library has been already added to the profile, skip it.
-			if req.GetNoOverwrite() || existingLibRef.Version.Equal(libReleaseToAdd.GetVersion()) {
-				skippedLibs = append(skippedLibs, libRefToAdd)
-				return
-			}
-
-			// otherwise update the version of the library
-			existingLibRef.Version = libReleaseToAdd.GetVersion()
-			addedLibs = append(addedLibs, existingLibRef)
-		}
-
 		if req.GetAddDependencies() {
 			libWithDeps, err := libraryResolveDependencies(li, libRelease.GetName(), libRelease.GetVersion().String(), nil)
 			// deps contains the main library as well, so we skip it when adding dependencies
@@ -122,10 +156,10 @@ func (s *arduinoCoreServerImpl) ProfileLibAdd(ctx context.Context, req *rpc.Prof
 			slices.SortFunc(libWithDeps, librariesindex.ReleaseReferenceCompare)
 			for _, lib := range libWithDeps {
 				isDep := libRelease.GetName() != lib.GetName()
-				add(lib, isDep)
+				addIndexRelease(lib, isDep)
 			}
 		} else {
-			add(libRelease.AsReleaseReference(), false)
+			addIndexRelease(libRelease.AsReleaseReference(), false)
 		}
 	} else {
 		return nil, &cmderrors.InvalidArgumentError{Message: "library must be specified"}
