@@ -224,6 +224,28 @@ depends=DepMid, DepLeaf (=1.0.0)
 	require.True(t, prof.Libraries[2].IsDependency)
 }
 
+func TestProfileLibAddFolderLibraryWithGroupedConstraint(t *testing.T) {
+	li := createProfileTestIndex(t)
+	getIdx := func() (*librariesindex.Index, error) { return li, nil }
+	skDir := createTestSketchWithProfile(t)
+
+	createFolderLib(t, skDir.Join("libs", "GroupedLib"), `name=GroupedLib
+version=1.0.0
+depends=DepLeaf ((>0.1.0 && <2.0.0) || >2.1.0)
+`)
+
+	resp, err := profileLibAdd(&rpc.ProfileLibAddRequest{
+		SketchPath:      skDir.String(),
+		ProfileName:     "test",
+		Library:         localLibRPC("libs/GroupedLib"),
+		AddDependencies: new(true),
+	}, getIdx)
+	require.NoError(t, err)
+	require.Len(t, resp.GetAddedLibraries(), 2)
+	require.Equal(t, "DepLeaf", resp.GetAddedLibraries()[1].GetIndexLibrary().GetName())
+	require.Equal(t, "1.0.0", resp.GetAddedLibraries()[1].GetIndexLibrary().GetVersion())
+}
+
 func TestProfileLibAddFolderLibraryMissingDependencyDoesNotMutateSketch(t *testing.T) {
 	li := createProfileTestIndex(t)
 	getIdx := func() (*librariesindex.Index, error) { return li, nil }

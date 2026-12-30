@@ -67,7 +67,7 @@ func parseLibraryPropertiesDepends(raw string) ([]*librariesindex.Dependency, er
 		}
 		name := entry
 		constraintStr := ""
-		if openIdx := strings.LastIndex(entry, "("); openIdx != -1 && strings.HasSuffix(entry, ")") {
+		if openIdx := strings.Index(entry, "("); openIdx != -1 && strings.HasSuffix(entry, ")") {
 			name = strings.TrimSpace(entry[:openIdx])
 			constraintStr = strings.TrimSpace(entry[openIdx+1 : len(entry)-1])
 		}
