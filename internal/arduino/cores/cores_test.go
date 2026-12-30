@@ -16,6 +16,7 @@
 package cores
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -113,4 +114,28 @@ func TestPlatformReleaseToRPCLibraryDependencies(t *testing.T) {
 
 	noLibs := &PlatformRelease{Platform: platform, Version: semver.MustParse("1.0.0")}
 	require.Empty(t, noLibs.ToRPC().GetLibraryDependencies())
+}
+
+func TestPlatformReleaseToRPCBoardsOrder(t *testing.T) {
+	platform := &Platform{
+		Architecture: "avr",
+		Package:      &Package{Name: "arduino"},
+		Releases:     map[semver.NormalizedString]*PlatformRelease{},
+	}
+	release := platform.GetOrCreateRelease(semver.MustParse("1.0.0"))
+
+	// Many boards, so that a random order can't match by chance, and not in
+	// alphabetical order, since the order of the boards.txt must be kept.
+	expected := []string{}
+	for i := 20; i > 0; i-- {
+		boardID := fmt.Sprintf("board%d", i)
+		release.GetOrCreateBoard(boardID)
+		expected = append(expected, "arduino:avr:"+boardID)
+	}
+
+	res := []string{}
+	for _, board := range release.ToRPC().GetBoards() {
+		res = append(res, board.GetFqbn())
+	}
+	require.Equal(t, expected, res)
 }

@@ -20,10 +20,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"maps"
 	"net/url"
 	"path/filepath"
-	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -507,7 +505,7 @@ func (release *PlatformRelease) ToRPC() *rpc.PlatformRelease {
 	// In such case, we have to use the `release.BoardsManifest` instead, so that we can retrieve the name of the boards at least.
 	var boards []*rpc.Board
 	if len(release.Boards) > 0 {
-		boards = f.Map(slices.Collect(maps.Values(release.Boards)), func(board *Board) *rpc.Board {
+		boards = f.Map(release.GetBoards(), func(board *Board) *rpc.Board {
 			return &rpc.Board{Name: board.Name(), Fqbn: board.FQBN()}
 		})
 	} else {
