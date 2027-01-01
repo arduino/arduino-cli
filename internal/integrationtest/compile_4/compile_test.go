@@ -102,6 +102,7 @@ func TestCompileOfProblematicSketches(t *testing.T) {
 		{"SketchWithStringWithComment", testBuilderSketchWithStringWithComment},
 		{"SketchWithStruct", testBuilderSketchWithStruct},
 		{"SketchNoFunctionsTwoFiles", testBuilderSketchNoFunctionsTwoFiles},
+		{"SketchWithTypeInMainFile", tryBuildAvrLeonardo},
 		{"SketchWithClassAndMethodSubstring", testBuilderSketchWithClassAndMethodSubstring},
 		{"SketchThatChecksIfSPIHasTransactions", tryBuildAvrLeonardo},
 		{"SketchThatChecksIfSPIHasTransactionsAndIncludesMissingEthernet", testBuilderSketchThatChecksIfSPIHasTransactionsAndIncludesMissingEthernet},
