@@ -364,6 +364,8 @@ Two properties can be used to define the total available memory:
 - `{upload.maximum_size}`: available program storage space
 - `{upload.maximum_data_size}`: available dynamic memory for global variables
 
+Specify either limit in bytes using decimal (e.g., `32256`) or hexadecimal with a `0x` or `0X` prefix (e.g., `0x7E00`).
+
 If the binary sketch size exceeds the value of these properties, the compilation process fails.
 
 This information is displayed in the console output after compiling a sketch, along with the relative memory usage

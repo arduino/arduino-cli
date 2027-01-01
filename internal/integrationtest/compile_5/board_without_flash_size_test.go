@@ -37,3 +37,23 @@ func TestCompileBoardWithoutFlashSizeDefined(t *testing.T) {
 	_, _, err = cli.Run("compile", "-b", "arduino:avr:uno", sketch.String(), "--build-property", "upload.maximum_size=0")
 	require.NoError(t, err)
 }
+
+func TestCompileBoardWithHexadecimalSizeLimits(t *testing.T) {
+	env, cli := integrationtest.CreateArduinoCLIWithEnvironment(t)
+	t.Cleanup(env.CleanUp)
+
+	_, _, err := cli.Run("core", "install", "arduino:avr@1.8.6")
+	require.NoError(t, err)
+
+	sketch, err := paths.New("testdata", "EmptySketch").Abs()
+	require.NoError(t, err)
+
+	buildPath := cli.DataDir().Join("build")
+	out, _, err := cli.Run("compile", "-b", "arduino:avr:uno", sketch.String(), "--build-path", buildPath.String(),
+		"--build-property", "upload.maximum_size=0x7800",
+		"--build-property", "upload.maximum_data_size=0X400")
+	require.NoError(t, err)
+	require.Contains(t, string(out), "Maximum is 30720 bytes.")
+	require.Contains(t, string(out), "Maximum is 1024 bytes.")
+	require.FileExists(t, buildPath.Join("EmptySketch.ino.with_bootloader.bin").String())
+}
