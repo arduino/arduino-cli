@@ -12,3 +12,4 @@ void setup() {
 }
 void loop() {}
 void __attribute__(()) foo() {}
+
