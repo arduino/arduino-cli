@@ -1,0 +1,15 @@
+#include <Arduino.h>
+#line 1 {{QuoteCppString .sketchMainFile}}
+#line 1 {{QuoteCppString .sketchMainFile}}
+void setup();
+#line 4 {{QuoteCppString .sketchMainFile}}
+void loop();
+#line 5 {{QuoteCppString .sketchMainFile}}
+void foo();
+#line 1 {{QuoteCppString .sketchMainFile}}
+void setup() {
+  foo();
+}
+void loop() {}
+void __attribute__(()) foo() {}
+

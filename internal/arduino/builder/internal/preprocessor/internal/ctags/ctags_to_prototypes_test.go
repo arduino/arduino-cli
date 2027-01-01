@@ -172,6 +172,57 @@ func TestCTagsToPrototypesStatic(t *testing.T) {
 	require.Equal(t, 2, line)
 }
 
+func TestCTagsToPrototypesAttributeBetweenTypeAndName(t *testing.T) {
+	prototypes, line := producePrototypes(t, "TestCTagsParserAttributeBetweenTypeAndName.txt", "/tmp/test269700000/preproc/ctags_target.cpp")
+
+	require.Equal(t, 3, len(prototypes))
+	require.Equal(t, "void loop();", prototypes[0].Prototype)
+	require.Equal(t, "void setup();", prototypes[1].Prototype)
+	require.Equal(t, "void foo();", prototypes[2].Prototype)
+	require.Equal(t, "/tmp/test269700000/preproc/ctags_target.cpp", prototypes[2].File)
+
+	require.Equal(t, 2, line)
+}
+
+func TestRemoveGNUAttributes(t *testing.T) {
+	testCases := []struct {
+		name     string
+		code     string
+		expected string
+	}{
+		{
+			name:     "attribute between return type and function name",
+			code:     "void__attribute__(())foo(){}",
+			expected: "voidfoo(){}",
+		},
+		{
+			name:     "attribute before return type",
+			code:     "__attribute__((always_inline))uint8_ttestAttribute(){}",
+			expected: "uint8_ttestAttribute(){}",
+		},
+		{
+			name:     "multiple attributes with nested parentheses",
+			code:     "void__attribute__((section(\".text\"),used))__attribute__((noinline))foo(){}",
+			expected: "voidfoo(){}",
+		},
+		{
+			name:     "code without attributes",
+			code:     "voidfoo(){}",
+			expected: "voidfoo(){}",
+		},
+		{
+			name:     "unbalanced attribute parentheses",
+			code:     "void__attribute__((foo(){}",
+			expected: "void__attribute__((foo(){}",
+		},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.expected, removeGNUAttributes(tc.code))
+		})
+	}
+}
+
 func TestCTagsToPrototypesFunctionPointer(t *testing.T) {
 	prototypes, line := producePrototypes(t, "TestCTagsParserFunctionPointer.txt", "/tmp/test547238273/preproc/ctags_target.cpp")
 

@@ -37,7 +37,7 @@ func (p *Parser) prototypeAndCodeDontMatch(tag *Tag) bool {
 		return true
 	}
 
-	code := removeSpacesAndTabs(tag.Code)
+	code := removeGNUAttributes(removeSpacesAndTabs(tag.Code))
 
 	if !strings.Contains(code, ")") {
 		// Add to code non-whitespace non-comments tokens until we find a closing round bracket
@@ -65,7 +65,10 @@ func (p *Parser) prototypeAndCodeDontMatch(tag *Tag) bool {
 		}
 	}
 
-	code = removeSpacesAndTabs(code)
+	// GNU function attributes (e.g. "__attribute__((always_inline))") may be
+	// placed between the return type and the function name, so ignore them
+	// when matching the code against the prototype.
+	code = removeGNUAttributes(removeSpacesAndTabs(code))
 
 	prototype := removeSpacesAndTabs(tag.Prototype)
 	prototype = removeTralingSemicolon(prototype)
@@ -87,6 +90,7 @@ func (p *Parser) prototypeAndCodeDontMatch(tag *Tag) bool {
 		line := 0
 		// Add these characters to "code" string
 		code, line = getFunctionProtoWithNPreviousCharacters(tag, code, n)
+		code = removeGNUAttributes(code)
 		// Check again for perfect matching
 		ret = strings.Index(code, prototype)
 		if ret != -1 {
@@ -95,6 +99,45 @@ func (p *Parser) prototypeAndCodeDontMatch(tag *Tag) bool {
 	}
 
 	return ret == -1
+}
+
+// removeGNUAttributes removes GNU-style function attributes (for example
+// "__attribute__((always_inline))") from code, including attributes with
+// nested parentheses in their arguments. Unbalanced attribute parentheses are
+// left untouched.
+func removeGNUAttributes(code string) string {
+	const attributeKeyword = "__attribute__"
+	for {
+		startIdx := strings.Index(code, attributeKeyword)
+		if startIdx == -1 {
+			return code
+		}
+		openIdx := startIdx + len(attributeKeyword)
+		if openIdx >= len(code) || code[openIdx] != '(' {
+			return code
+		}
+		depth := 0
+		closeIdx := -1
+		for i := openIdx; i < len(code); i++ {
+			switch code[i] {
+			case '(':
+				depth++
+			case ')':
+				depth--
+				if depth == 0 {
+					closeIdx = i + 1
+				}
+			}
+			if closeIdx != -1 {
+				break
+			}
+		}
+		if closeIdx == -1 {
+			// Unbalanced parentheses: leave the code unchanged.
+			return code
+		}
+		code = code[:startIdx] + code[closeIdx:]
+	}
 }
 
 func findTemplateMultiline(tag *Tag) string {

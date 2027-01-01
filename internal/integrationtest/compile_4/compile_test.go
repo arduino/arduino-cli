@@ -76,6 +76,7 @@ func TestCompileOfProblematicSketches(t *testing.T) {
 
 	integrationtest.CLISubtests{
 		{"SketchWithInlineFunction", testBuilderSketchWithInlineFunction},
+		{"SketchWithAttributeBetweenTypeAndName", testBuilderSketchWithAttributeBetweenTypeAndName},
 		{"SketchWithConst", testBuilderSketchWithConst},
 		{"SketchWithFunctionSignatureInsideIfdef", testBuilderSketchWithFunctionSignatureInsideIfdef},
 		{"SketchWithOldLibrary", testBuilderSketchWithOldLibrary},
@@ -240,6 +241,17 @@ func testBuilderSketchWithDefaultArgs(t *testing.T, env *integrationtest.Environ
 }
 
 func testBuilderSketchWithInlineFunction(t *testing.T, env *integrationtest.Environment, cli *integrationtest.ArduinoCLI) {
+	// Build
+	_, err := tryBuild(t, env, cli, "arduino:avr:leonardo")
+	require.NoError(t, err)
+
+	// Preprocess
+	sketchPath, preprocessedSketch, err := tryPreprocess(t, env, cli, "arduino:avr:leonardo")
+	require.NoError(t, err)
+	comparePreprocessGoldenFile(t, sketchPath, preprocessedSketch)
+}
+
+func testBuilderSketchWithAttributeBetweenTypeAndName(t *testing.T, env *integrationtest.Environment, cli *integrationtest.ArduinoCLI) {
 	// Build
 	_, err := tryBuild(t, env, cli, "arduino:avr:leonardo")
 	require.NoError(t, err)
