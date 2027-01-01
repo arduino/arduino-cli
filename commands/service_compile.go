@@ -29,6 +29,7 @@ import (
 	"github.com/arduino/arduino-cli/commands/internal/instances"
 	"github.com/arduino/arduino-cli/internal/arduino/builder"
 	"github.com/arduino/arduino-cli/internal/arduino/builder/logger"
+	"github.com/arduino/arduino-cli/internal/arduino/libraries/librariesindex"
 	"github.com/arduino/arduino-cli/internal/arduino/libraries/librariesmanager"
 	"github.com/arduino/arduino-cli/internal/arduino/sketch"
 	"github.com/arduino/arduino-cli/internal/arduino/utils"
@@ -40,6 +41,34 @@ import (
 	paths "github.com/arduino/go-paths-helper"
 	"github.com/sirupsen/logrus"
 )
+
+// UnindexedUserLibraries returns versioned user libraries that a build profile cannot
+// restore by name and version from the installed index.
+func UnindexedUserLibraries(inst *rpc.Instance, libs []*rpc.Library) map[*rpc.Library]bool {
+	index, err := instances.GetLibrariesIndex(inst)
+	if err != nil || index == nil || index == librariesindex.EmptyIndex {
+		// Without an index, keep the original version references.
+		return nil
+	}
+
+	local := make(map[*rpc.Library]bool)
+	var names []string
+	for _, lib := range libs {
+		if lib.GetLocation() == rpc.LibraryLocation_LIBRARY_LOCATION_USER && lib.GetVersion() != "" {
+			local[lib] = true
+			names = append(names, lib.GetName())
+		}
+	}
+	indexed := index.FindIndexedLibraries(names)
+	for lib := range local {
+		indexLib := indexed[lib.GetName()]
+		version, err := parseVersion(lib.GetVersion())
+		if err == nil && indexLib != nil && indexLib.Releases[version.NormalizedString()] != nil {
+			delete(local, lib)
+		}
+	}
+	return local
+}
 
 // CompilerServerToStreams creates a gRPC CompileServer that sends the responses to the provided streams.
 // The returned callback function can be used to retrieve the builder result after the compilation is done.

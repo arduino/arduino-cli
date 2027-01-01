@@ -38,6 +38,7 @@ import (
 	"github.com/fatih/color"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
+	"gopkg.in/yaml.v3"
 )
 
 var (
@@ -322,23 +323,20 @@ func runCompileCommand(cmd *cobra.Command, args []string, srv rpc.ArduinoCoreSer
 	if dumpProfile {
 		if successful {
 			// Output profile
+			localLibraries := commands.UnindexedUserLibraries(inst, builderRes.GetUsedLibraries())
+			sketchDir := paths.New(sk.LocationPath)
 
 			var libs strings.Builder
 			for _, lib := range builderRes.GetUsedLibraries() {
 				if lib.GetLocation() != rpc.LibraryLocation_LIBRARY_LOCATION_USER && lib.GetLocation() != rpc.LibraryLocation_LIBRARY_LOCATION_UNMANAGED {
 					continue
 				}
-				if lib.GetVersion() == "" || lib.Location == rpc.LibraryLocation_LIBRARY_LOCATION_UNMANAGED {
-					libDir := paths.New(lib.GetInstallDir())
-					// If the library is installed in the sketch path, we want to output the relative path
-					// to the sketch path, so that the sketch is portable.
-					sketchDir := paths.New(sk.LocationPath)
-					if ok, err := libDir.IsInsideDir(sketchDir); err == nil && ok {
-						if ref, err := libDir.RelFrom(sketchDir); err == nil {
-							libDir = paths.New(filepath.ToSlash(ref.String()))
-						}
+				if path := profileLibraryDir(lib, sketchDir, profile, localLibraries[lib]); path != "" {
+					dir, err := yaml.Marshal(path)
+					if err != nil {
+						feedback.FatalError(err, feedback.ErrGeneric)
 					}
-					fmt.Fprintln(&libs, "      - dir: "+libDir.String())
+					fmt.Fprintf(&libs, "      - dir: %s", dir)
 				} else {
 					fmt.Fprintln(&libs, "      - "+lib.GetName()+" ("+lib.GetVersion()+")")
 				}
@@ -423,6 +421,32 @@ func runCompileCommand(cmd *cobra.Command, args []string, srv rpc.ArduinoCoreSer
 		feedback.FatalResult(res, feedback.ErrGeneric)
 	}
 	feedback.PrintResult(res)
+}
+
+// profileLibraryDir returns an empty string for a name-and-version reference.
+func profileLibraryDir(lib *rpc.Library, sketchDir *paths.Path, profile *rpc.SketchProfile, unindexed bool) string {
+	dir := paths.New(lib.GetInstallDir())
+	// An explicit directory takes precedence even if the release is published.
+	for _, ref := range profile.GetLibraries() {
+		if local := ref.GetLocalLibrary(); local != nil {
+			resolved := paths.New(local.GetPath())
+			if !resolved.IsAbs() {
+				resolved = sketchDir.JoinPath(resolved)
+			}
+			if resolved.EquivalentTo(dir) {
+				return local.GetPath()
+			}
+		}
+	}
+	if !unindexed && lib.GetVersion() != "" && lib.GetLocation() != rpc.LibraryLocation_LIBRARY_LOCATION_UNMANAGED {
+		return ""
+	}
+	if inside, err := dir.IsInsideDir(sketchDir); err == nil && inside {
+		if rel, err := dir.RelFrom(sketchDir); err == nil {
+			return filepath.ToSlash(rel.String())
+		}
+	}
+	return dir.String()
 }
 
 type updatedUploadPortResult struct {
