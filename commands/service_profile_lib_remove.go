@@ -31,6 +31,12 @@ import (
 
 // ProfileLibRemove removes a library from the specified profile or from the default profile.
 func (s *arduinoCoreServerImpl) ProfileLibRemove(ctx context.Context, req *rpc.ProfileLibRemoveRequest) (*rpc.ProfileLibRemoveResponse, error) {
+	return profileLibRemove(req, func() (*librariesindex.Index, error) {
+		return instances.GetLibrariesIndex(req.GetInstance())
+	})
+}
+
+func profileLibRemove(req *rpc.ProfileLibRemoveRequest, getLibrariesIndex func() (*librariesindex.Index, error)) (*rpc.ProfileLibRemoveResponse, error) {
 	// Returns an error if the main file is missing from the sketch so there is no need to check if the path exists
 	sk, err := sketch.New(paths.New(req.GetSketchPath()))
 	if err != nil {
@@ -49,31 +55,28 @@ func (s *arduinoCoreServerImpl) ProfileLibRemove(ctx context.Context, req *rpc.P
 	}
 
 	var removedLibraries []*rpc.ProfileLibraryReference
-	remove := func(libraryToRemove *sketch.ProfileLibraryReference) error {
+	remove := func(libraryToRemove *sketch.ProfileLibraryReference) (*sketch.ProfileLibraryReference, error) {
 		removedLibrary, err := profile.RemoveLibrary(libraryToRemove)
 		if err != nil {
-			return &cmderrors.InvalidArgumentError{Message: "could not remove library", Cause: err}
+			return nil, &cmderrors.InvalidArgumentError{Message: "could not remove library", Cause: err}
 		}
 		removedLibraries = append(removedLibraries, removedLibrary.ToRPC())
-		return nil
+		return removedLibrary, nil
 	}
 
 	libToRemove, err := sketch.FromRpcProfileLibraryReference(req.GetLibrary())
 	if err != nil {
 		return nil, &cmderrors.InvalidArgumentError{Message: "invalid library reference", Cause: err}
 	}
-	if err := remove(libToRemove); err != nil {
+	removedLib, err := remove(libToRemove)
+	if err != nil {
 		return nil, err
 	}
 
 	// Get the dependencies of the libraries to see if any of them could be removed as well
 	if req.GetRemoveDependencies() {
-		if req.GetLibrary().GetIndexLibrary() == nil {
-			// No dependencies to remove
-			return nil, &cmderrors.InvalidArgumentError{Message: "automatic dependency removal is supported only for IndexLibraries"}
-		}
 		// Obtain the library index from the manager
-		li, err := instances.GetLibrariesIndex(req.GetInstance())
+		li, err := getLibrariesIndex()
 		if err != nil {
 			return nil, err
 		}
@@ -84,10 +87,10 @@ func (s *arduinoCoreServerImpl) ProfileLibRemove(ctx context.Context, req *rpc.P
 			if profLib.IsDependency {
 				continue
 			}
-			if profLib.Library == "" {
+			if profLib.InstallDir == nil && profLib.Library == "" {
 				continue
 			}
-			deps, err := libraryResolveDependencies(li, profLib.Library, profLib.Version.String(), nil)
+			deps, err := resolveProfileLibraryDependencies(li, sk, profile, profLib)
 			if err != nil {
 				return nil, &cmderrors.InvalidArgumentError{Cause: err, Message: "cannot resolve dependencies for installed libraries"}
 			}
@@ -96,7 +99,7 @@ func (s *arduinoCoreServerImpl) ProfileLibRemove(ctx context.Context, req *rpc.P
 			}
 		}
 
-		candidateDepsToRemove, err := libraryResolveDependencies(li, libToRemove.Library, libToRemove.Version.String(), nil)
+		candidateDepsToRemove, err := resolveProfileLibraryDependencies(li, sk, profile, removedLib)
 		if err != nil {
 			return nil, &cmderrors.InvalidArgumentError{Cause: err, Message: "cannot resolve dependencies for installed libraries"}
 		}
@@ -106,7 +109,7 @@ func (s *arduinoCoreServerImpl) ProfileLibRemove(ctx context.Context, req *rpc.P
 			if requiredDeps[depToRemove.GetName()] {
 				continue
 			}
-			_ = remove(&sketch.ProfileLibraryReference{Library: depToRemove.GetName(), Version: depToRemove.GetVersion()})
+			_, _ = remove(&sketch.ProfileLibraryReference{Library: depToRemove.GetName(), Version: depToRemove.GetVersion()})
 		}
 	}
 
