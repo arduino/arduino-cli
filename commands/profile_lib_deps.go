@@ -47,15 +47,19 @@ func parseLibraryPropertiesDepends(raw string) ([]*librariesindex.Dependency, er
 		case '(':
 			depth++
 		case ')':
-			if depth > 0 {
-				depth--
+			if depth == 0 {
+				return nil, fmt.Errorf("unmatched ')' in dependency list %q", raw)
 			}
+			depth--
 		case ',':
 			if depth == 0 {
 				parts = append(parts, raw[start:i])
 				start = i + 1
 			}
 		}
+	}
+	if depth != 0 {
+		return nil, fmt.Errorf("unmatched '(' in dependency list %q", raw)
 	}
 	parts = append(parts, raw[start:])
 
@@ -67,7 +71,10 @@ func parseLibraryPropertiesDepends(raw string) ([]*librariesindex.Dependency, er
 		}
 		name := entry
 		constraintStr := ""
-		if openIdx := strings.Index(entry, "("); openIdx != -1 && strings.HasSuffix(entry, ")") {
+		if openIdx := strings.Index(entry, "("); openIdx != -1 {
+			if !strings.HasSuffix(entry, ")") {
+				return nil, fmt.Errorf("unexpected text after dependency constraint in %q", entry)
+			}
 			name = strings.TrimSpace(entry[:openIdx])
 			constraintStr = strings.TrimSpace(entry[openIdx+1 : len(entry)-1])
 		}

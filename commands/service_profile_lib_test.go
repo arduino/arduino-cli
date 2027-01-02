@@ -186,6 +186,21 @@ func TestParseLibraryPropertiesDepends(t *testing.T) {
 	require.Error(t, err)
 }
 
+func TestParseLibraryPropertiesDependsRejectsMalformedGroups(t *testing.T) {
+	for _, raw := range []string{
+		"DepLeaf (>=1.0.0, SharedDep",
+		"DepLeaf (>=1.0.0)), SharedDep",
+		"DepLeaf )(, SharedDep",
+		"DepLeaf (>=1.0.0) trailing, SharedDep",
+	} {
+		t.Run(raw, func(t *testing.T) {
+			deps, err := parseLibraryPropertiesDepends(raw)
+			require.Error(t, err)
+			require.Nil(t, deps)
+		})
+	}
+}
+
 func TestProfileLibAddFolderLibraryWithDependencies(t *testing.T) {
 	li := createProfileTestIndex(t)
 	getIdx := func() (*librariesindex.Index, error) { return li, nil }
